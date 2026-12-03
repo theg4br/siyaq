@@ -1,0 +1,37 @@
+"""Keep review notebooks valid and their explanatory text in English."""
+
+import ast
+import re
+import unittest
+from pathlib import Path
+
+import nbformat
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class NotebookDocumentationTests(unittest.TestCase):
+    def test_notebooks_validate_and_all_code_cells_parse(self):
+        paths = sorted((ROOT / "notebooks").glob("*.ipynb"))
+        self.assertEqual(len(paths), 3)
+        for path in paths:
+            notebook = nbformat.read(path, as_version=4)
+            nbformat.validate(notebook)
+            self.assertEqual(notebook.metadata.kernelspec.language, "python")
+            self.assertIn(notebook.metadata.kernelspec.name, {"siyaq", "python3"})
+            for cell in notebook.cells:
+                if cell.cell_type == "code":
+                    ast.parse(cell.source)
+                else:
+                    self.assertNotRegex(cell.source, r"[\u0600-\u06ff]", str(path))
+
+    def test_markdown_documentation_is_english(self):
+        paths = list((ROOT / "docs").rglob("*.md"))
+        if (ROOT / "README.md").is_file():
+            paths.append(ROOT / "README.md")
+        for path in paths:
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r"[\u0600-\u06ff]", str(path))
+
+
+if __name__ == "__main__":
+    unittest.main()
