@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from datetime import datetime, timezone
 from importlib.metadata import version
 from pathlib import Path
@@ -38,9 +39,14 @@ def _validate_release(config: dict[str, Any]) -> dict[str, Any]:
         path = root / file["path"]
         check(f"clean_hash:{file['path']}", sha256_file(path) == file["sha256"])
         check(f"clean_rows:{file['path']}", pq.read_metadata(path).num_rows == file["rows"])
+    for split in ("train", "validation", "test"):
+        check(f"clean_manifest_count:{split}",
+              sum(file["rows"] for file in clean["files"] if file["split"] == split)
+              == clean["split_counts"][split])
     check("tokenizer_uses_this_release", tokenizer["clean_manifest_sha256"] == sha256_file(root / "clean_manifest.json"))
     check("tokenizer_model_hash", tokenizer["model_sha256"] == sha256_file(root / "tokenizer/shared_bpe.model"))
     check("training_sample_ids_hash", tokenizer["training_pair_ids_sha256"] == sha256_file(root / "tokenizer/training_pair_ids.parquet"))
+    check("training_sample_text_hash", tokenizer["training_sample_sha256"] == sha256_file(root / "tokenizer/training_sample.txt"))
     processor = spm.SentencePieceProcessor(model_file=str(root / "tokenizer/shared_bpe.model"))
     check("vocabulary_size", processor.vocab_size() == config["tokenizer_vocab_size"])
     for name in ("pad", "unk", "bos", "eos"):
@@ -102,6 +108,9 @@ def _validate_release(config: dict[str, Any]) -> dict[str, Any]:
     finally:
         con.close()
     report = {"status": "PASS", "checked_at_utc": datetime.now(timezone.utc).isoformat(), "checks": checks,
+              "python_version": sys.version.split()[0],
+              "software_versions": {name: version(name) for name in
+                                    ("torch", "pyarrow", "duckdb", "fsspec", "aiohttp", "sentencepiece")},
               "scope": "full local clean and encoded release, all rows and all artifact hashes",
               "semantic_equivalence_certified": False,
               "limitations": ["Formal UN domain", "Rule-based filters cannot prove semantic alignment",

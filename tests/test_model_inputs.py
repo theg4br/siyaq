@@ -55,6 +55,7 @@ class ModelInputTests(unittest.TestCase):
     def test_full_release_and_train_only_vocabulary(self):
         self.assertEqual(self.validation["status"], "PASS")
         self.assertTrue(all(self.validation["checks"].values()))
+        self.assertIn("duckdb", self.validation["software_versions"])
         self.assertEqual(self.tokenizer["training_pairs"], 100)
         self.assertEqual(self.tokenizer["training_split"], "train")
         self.assertEqual(train_tokenizer(self.config), self.tokenizer)
@@ -119,6 +120,18 @@ class ModelInputTests(unittest.TestCase):
                 EncodedTranslationDataset(self.root)
         finally:
             shard.write_bytes(original)
+            validate_release(self.config)
+
+    def test_tokenizer_training_text_is_hash_checked(self):
+        sample = self.root / "tokenizer/training_sample.txt"
+        original = sample.read_bytes()
+        try:
+            sample.write_bytes(original + b"unexpected text\n")
+            with self.assertRaisesRegex(ValueError, "training_sample_text_hash"):
+                validate_release(self.config)
+            self.assertEqual(json.loads((self.root / "release_manifest.json").read_text())["status"], "failed")
+        finally:
+            sample.write_bytes(original)
             validate_release(self.config)
 
 
