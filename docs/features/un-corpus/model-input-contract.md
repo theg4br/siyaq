@@ -78,6 +78,8 @@ python -m unittest discover -s tests -v
 ```
 
 Read `release_manifest.json` for actual accepted counts, the vocabulary, IDs,
-source revision and validation-report hash. The loader requires a ready release.
+source revision and validation-report hash. The loader requires a ready release
+and verifies each shard's SHA-256 before reading it by default. A failed
+validation run revokes the readiness marker.
 Local data artifacts and tokenizer models are ignored by Git; scripts, policies,
 tests, configuration and executed notebook evidence are committed.

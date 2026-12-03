@@ -104,6 +104,23 @@ class ModelInputTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 EncodedTranslationDataset(folder)
 
+    def test_validation_failure_revokes_readiness_and_corruption_is_detected(self):
+        shard = next((self.root / "encoded/train").glob("*.parquet"))
+        original = shard.read_bytes()
+        try:
+            shard.write_bytes(original + b"corrupt")
+            dataset = EncodedTranslationDataset(self.root, "train", shuffle=False)
+            with self.assertRaises(ValueError):
+                list(dataset)
+            with self.assertRaises(ValueError):
+                validate_release(self.config)
+            self.assertEqual(json.loads((self.root / "release_manifest.json").read_text())["status"], "failed")
+            with self.assertRaises(ValueError):
+                EncodedTranslationDataset(self.root)
+        finally:
+            shard.write_bytes(original)
+            validate_release(self.config)
+
 
 if __name__ == "__main__":
     unittest.main()

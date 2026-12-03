@@ -18,7 +18,7 @@ class EncodedTranslationDataset(IterableDataset):
     """Read verified local token shards with bounded optional training shuffle."""
 
     def __init__(self, root: str | Path, split: str = "train", *, shuffle: bool | None = None,
-                 seed: int = 42, shuffle_buffer: int = 4096):
+                 seed: int = 42, shuffle_buffer: int = 4096, verify_checksums: bool = True):
         super().__init__()
         if split not in {"train", "validation", "test"}:
             raise ValueError("split must be train, validation or test")
@@ -27,6 +27,7 @@ class EncodedTranslationDataset(IterableDataset):
         self.root, self.split, self.seed = Path(root), split, seed
         self.shuffle = split == "train" if shuffle is None else shuffle
         self.shuffle_buffer, self.epoch = shuffle_buffer, 0
+        self.verify_checksums = verify_checksums
         release = self.root / "release_manifest.json"
         if not release.exists() or json.loads(release.read_text())["status"] != "ready":
             raise ValueError("This data release has not passed validation. Run scripts/validate_data.py first.")
@@ -36,6 +37,7 @@ class EncodedTranslationDataset(IterableDataset):
             raise ValueError("Encoded manifest differs from the validated release.")
         self.manifest = json.loads(manifest_path.read_text())
         self.files = [self.root / "encoded" / split / entry["name"] for entry in self.manifest["files"]]
+        self.file_checksums = {entry["name"]: entry["sha256"] for entry in self.manifest["files"]}
         if not all(path.is_file() for path in self.files):
             raise FileNotFoundError("An encoded data shard is missing.")
 
@@ -59,6 +61,8 @@ class EncodedTranslationDataset(IterableDataset):
         rng.seed(self.seed + 1000003 * self.epoch + worker_id)
         buffer = []
         for path in files:
+            if self.verify_checksums and sha256_file(path) != self.file_checksums[path.name]:
+                raise ValueError(f"Encoded shard differs from the validated release: {path.name}")
             for batch in pq.ParquetFile(path).iter_batches(batch_size=1024, columns=["pair_id", "src_ids", "tgt_ids"], use_threads=False):
                 for row in batch.to_pylist():
                     if not self.shuffle:

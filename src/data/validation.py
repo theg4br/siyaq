@@ -16,7 +16,7 @@ from .common import fingerprint, output_root, sha256_file, sql_string, write_jso
 from .tokenization import ENCODED_SCHEMA
 
 
-def validate_release(config: dict[str, Any]) -> dict[str, Any]:
+def _validate_release(config: dict[str, Any]) -> dict[str, Any]:
     root = output_root(config)
     cleaning = json.loads((root / "cleaning_report.json").read_text())
     clean = json.loads((root / "clean_manifest.json").read_text())
@@ -117,3 +117,14 @@ def validate_release(config: dict[str, Any]) -> dict[str, Any]:
                "encoded_manifests_sha256": {split: sha256_file(root / 'encoded' / f'{split}_manifest.json') for split in encoded_manifests}}
     write_json(root / "release_manifest.json", release)
     return report
+
+
+def validate_release(config: dict[str, Any]) -> dict[str, Any]:
+    """A failed revalidation must never leave an older ready marker usable."""
+    path = output_root(config) / "release_manifest.json"
+    write_json(path, {"status": "validating"})
+    try:
+        return _validate_release(config)
+    except Exception as error:
+        write_json(path, {"status": "failed", "error": str(error)})
+        raise
