@@ -1,8 +1,10 @@
 """Keep review notebooks valid and their explanatory text in English."""
 
 import ast
+import io
 import json
 import re
+import tokenize
 import unittest
 from pathlib import Path
 
@@ -12,6 +14,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class NotebookDocumentationTests(unittest.TestCase):
+    def assert_english_explanations(self, source):
+        tree = ast.parse(source)
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                self.assertNotRegex(ast.get_docstring(node) or "", r"[\u0600-\u06ff]")
+        for token in tokenize.generate_tokens(io.StringIO(source).readline):
+            if token.type == tokenize.COMMENT:
+                self.assertNotRegex(token.string, r"[\u0600-\u06ff]")
+
     def test_notebooks_validate_and_all_code_cells_parse(self):
         paths = sorted((ROOT / "notebooks").glob("*.ipynb"))
         self.assertEqual(len(paths), 3)
@@ -22,9 +33,15 @@ class NotebookDocumentationTests(unittest.TestCase):
             self.assertIn(notebook.metadata.kernelspec.name, {"siyaq", "python3"})
             for cell in notebook.cells:
                 if cell.cell_type == "code":
-                    ast.parse(cell.source)
+                    self.assert_english_explanations(cell.source)
                 else:
                     self.assertNotRegex(cell.source, r"[\u0600-\u06ff]", str(path))
+
+    def test_python_comments_and_docstrings_are_english(self):
+        for folder in ("src", "scripts", "tests"):
+            for path in (ROOT / folder).rglob("*.py"):
+                with self.subTest(path=path):
+                    self.assert_english_explanations(path.read_text(encoding="utf-8"))
 
     def test_markdown_documentation_is_english(self):
         paths = list((ROOT / "docs").rglob("*.md"))
