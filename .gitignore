@@ -1,0 +1,56 @@
+# Project virtual environment
+/.venv/
+
+# Python bytecode and build artifacts
+__pycache__/
+*.py[cod]
+/build/
+/dist/
+*.egg-info/
+
+# Tool caches and coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Local datasets
+/data/raw/
+/data/processed/
+
+# Model weights and checkpoints
+/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Logs and experiment artifacts
+/logs/
+/runs/
+/outputs/
+/artifacts/
+/wandb/
+/mlruns/
+*.log
+events.out.tfevents.*
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# OS and editor temporary files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
