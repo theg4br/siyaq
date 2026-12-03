@@ -1,6 +1,7 @@
 """Keep review notebooks valid and their explanatory text in English."""
 
 import ast
+import json
 import re
 import unittest
 from pathlib import Path
@@ -31,6 +32,15 @@ class NotebookDocumentationTests(unittest.TestCase):
             paths.append(ROOT / "README.md")
         for path in paths:
             self.assertNotRegex(path.read_text(encoding="utf-8"), r"[\u0600-\u06ff]", str(path))
+
+    def test_semantic_review_is_explicit_and_english(self):
+        review = json.loads((ROOT / "docs/features/un-corpus/semantic-review.json").read_text())
+        self.assertEqual(sum(review["judgment_counts"].values()), review["reviewed_pairs"])
+        self.assertIn("before global deduplication", review["scope"])
+        for example in review["examples"]:
+            self.assertEqual(len(example["pair_id"]), 64)
+            for field in ("judgment", "note"):
+                self.assertNotRegex(example[field], r"[\u0600-\u06ff]")
 
 
 if __name__ == "__main__":

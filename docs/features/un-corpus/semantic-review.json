@@ -1,0 +1,66 @@
+{
+  "reviewer": "Bilingual AI-assisted inspection; not independent human certification",
+  "scope": "24 deterministic examples from the exploration notebook's text-rule-accepted diagnostic sample, before global deduplication and token-length filtering",
+  "selection": "One seeded row-group cluster per source shard, up to 128 rows per shard; accepted_sample.sample(24, random_state=61)",
+  "reviewed_pairs": 24,
+  "judgment_counts": {
+    "broadly_aligned": 20,
+    "partial_or_incomplete": 3,
+    "mismatched_detail": 1
+  },
+  "representativeness": "Clustered diagnostic sample, not a probability sample suitable for estimating corpus-wide translation accuracy",
+  "conclusion": "Rule-based acceptance does not establish semantic equivalence. Substantive omissions, fragments and mismatched table content remain possible. Technical model-input readiness must not be confused with semantic certification.",
+  "action": "Keep uncertainty visible. This ledger does not silently repair text, relabel a translation as correct, or claim every reviewed candidate survives global deduplication and encoding. A separately evaluated semantic alignment stage or independent bilingual audit would be needed for a stronger quality guarantee.",
+  "examples_are": "Seven illustrative cases selected from the 24 reviewed examples; not the complete reviewed sample",
+  "examples": [
+    {
+      "pair_id": "577311d6d199313fb895dcefc77b2245934baa5f6d89f5a4af0e20b7ac3c6941",
+      "source": "International dialogue has come to focus on humanitarian issues as we see it now at the United Nations and in other forums such as the 2008 World Conference on Dialogue held in Madrid and other dialogues on religions and cultures.",
+      "target": "فالحوار بات اليوم قضية إنسانية عالمية دائمة الحضور في الأمم المتحدة وغيرها من المحافل الدولية، كحوار الحضارات وحوار الثقافات وحوار الأديان.",
+      "judgment": "Partial or incomplete",
+      "note": "The broad topic is shared, but the Arabic omits the Madrid conference and its 2008 date. The disjoint-year rule cannot catch a date omitted from one side."
+    },
+    {
+      "pair_id": "d5505efb770487ee431d59799602196284d7ef514bc7d4a9df4f60a9c792ed3f",
+      "source": "2. Second, the existence of the \" Special Rapporteur \" has been consistent with",
+      "target": "2- ثانياً، إن وجود \" المقرر الخاص \" مثال نموذجي على المناورات الجائرة.",
+      "judgment": "Partial or incomplete",
+      "note": "The English ends mid-clause, while Arabic supplies a substantive claim. Shared terminology and plausible lengths are not enough to establish alignment."
+    },
+    {
+      "pair_id": "0b5a1d1c55243617e700a9f257299803c2e90a4c756d643bcee886f9523efee7",
+      "source": "P13 Other non-commercial product G.N.P.",
+      "target": "P13 منتجات غير تجارية أخرى",
+      "judgment": "Partial or incomplete",
+      "note": "The product description aligns, but G.N.P. has no counterpart. This appears to be fragmented table content, not a reliable complete sentence pair."
+    },
+    {
+      "pair_id": "02afdccbfe9031c35ffe675f241dd9575371ebdf0797925ad65d60c415c0a203",
+      "source": "Steel, ferrous metal Tin",
+      "target": "الصلب، معدن حديدي 3٪",
+      "judgment": "Mismatched detail",
+      "note": "Steel and ferrous metal align, but Tin is replaced by 3 percent. This is an example of table/alignment noise that passes the current structural gates."
+    },
+    {
+      "pair_id": "ac224692765b8f3b0245b69c8f51c0e51c45936e00031062fb28ebc243cdf052",
+      "source": "This is a typical example of selectivity and double standards and cannot be justified under any circumstances.",
+      "target": "وهذا مثال ساطع على الانتقائية وازدواج المعايير لا يمكن تبريره في أي ظرف من الظروف.",
+      "judgment": "Broadly aligned",
+      "note": "The substantive claim and negative qualification are preserved, with idiomatic wording differences."
+    },
+    {
+      "pair_id": "699e49cd222ee2488d83e681954218062b7da326f753992e902916027f208dd2",
+      "source": "The representative of the International Labour Organization made a statement.",
+      "target": "وأدلى ممثل منظمة العمل الدولية ببيان.",
+      "judgment": "Broadly aligned",
+      "note": "The actor, organization and action correspond. The Arabic discourse conjunction is compatible with contextual translation."
+    },
+    {
+      "pair_id": "d690fb1610802f7ee84d418326e44a01c5d940dbacd41e94bba0ffde9340c426",
+      "source": "* The number of illiterate persons in the 15-45 age bracket was estimated at approximately 31 822 in 1980.",
+      "target": "قُدرت أعداد الأميين من الفئة العمرية 15-45 سنة، بحوالي 31822 في عام 1980.",
+      "judgment": "Broadly aligned",
+      "note": "Population, age bracket, estimate and year correspond. Numeric spacing and the leading bullet differ without changing the proposition."
+    }
+  ]
+}
