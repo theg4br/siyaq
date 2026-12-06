@@ -48,6 +48,7 @@ independence, source-padding invariance, positional capacity and PAD gradients.
 | `scripts/train_smoke.py` | Reproducible CLI with unique output folders and no automatic resume |
 | `scripts/train.py` | Explicit warm start or stateful resume with step and time limits |
 | `scripts/translate.py` | Inference tied to the checkpoint's tokenizer and data release |
+| `src/evaluation/api.py` and `scripts/serve.py` | Local-only HTTP inference with request and concurrency bounds |
 | `configs/smoke_training.json` | Two examples, at most 32 tokens, 20 updates |
 | `notebooks/03_transformer.ipynb` | Executed walkthrough using these same modules |
 
@@ -137,6 +138,10 @@ existing local TCP encryption warning. These warnings must not be confused
 with proof that compiled/JIT training is supported on this environment.
 
 ## Next phase
+
+The [local inference API](../../features/inference/local-api.md) provides
+`GET /health`, `GET /model` and `POST /translate` on loopback port 8765 for
+manual testing. It is a development interface, not a production service.
 
 The bounded real-data runner now adds a learning-rate schedule and stateful
 resume. Full-corpus training still needs a measured token budget, checkpoint
