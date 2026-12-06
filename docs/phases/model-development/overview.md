@@ -68,6 +68,8 @@ fresh experiment; the real-data runner restores optimizer, scheduler, scaler,
 RNG and iterator position. See
 [stateful resume](../../features/training/stateful-resume.md) for commands and
 contracts, and [continuation results](continuation-results.md) for measurements.
+The [extended training report](extended-training-results.md) records 30,000
+updates and a full-validation comparison; basic translation failures remain.
 
 ## Data and experimental limits
 

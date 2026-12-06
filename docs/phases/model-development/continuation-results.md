@@ -6,6 +6,10 @@ on a fixed 128-pair subset decreased from 10.272455 to 6.811233. This is an
 initial bounded training experiment, not a trained general-purpose translator
 or a full-corpus result.
 
+The later [extended training results](extended-training-results.md) cover
+30,000 total updates, full-validation evaluation and remaining generation
+failures. The measurements below remain the historical 10,000-step result.
+
 ## Measured progress
 
 Every row below uses the same 128 validation pairs and 4,148 non-padding

@@ -29,13 +29,14 @@ Start the worker in one terminal with an explicit checkpoint:
 ```bash
 source .venv/bin/activate
 taskset -c 0 python scripts/serve_model.py \
-  --checkpoint checkpoints/training_20261206T120757425210Z/step_0010000.pt \
+  --checkpoint checkpoints/training_20261206T130814946135Z/step_0029600.pt \
   --port 8766
 ```
 
-That path is the original step-10,000 artifact; use the newer best checkpoint
-identified in the latest training report when available. Worker startup
-verifies the checkpoint's tokenizer and validated release identities.
+That is the selected step-29,600 checkpoint from the completed 30,000-update
+run. It has lower validation NLL but still fails the reviewed basic translation
+prompts; see [extended results](../../phases/model-development/extended-training-results.md).
+Worker startup verifies the tokenizer and validated release identities.
 
 Start the app in another terminal. It does not take a checkpoint argument:
 
