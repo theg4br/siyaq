@@ -1,0 +1,822 @@
+{
+  "schema_version": 1,
+  "role": "Recorded historical evidence, not a fresh execution",
+  "recorded_on": "2026-12-06",
+  "source_sha256": {
+    "data/processed/un_pc_en_ar/release_manifest.json": "e3bf69c5f975ec27703d0d68c5266716dc0b3678a3b37c039cd5ec26b4e04ce1",
+    "data/processed/un_pc_en_ar/cleaning_report.json": "03b72c07e7a46769cf8a2e63b0d19dcd612d808136f47296cffe030a409653f7",
+    "data/processed/un_pc_en_ar/clean_manifest.json": "09fe30440b05e08692ef691deeeb57be76566048334e99483d9fdadfbf9984cc",
+    "data/processed/un_pc_en_ar/source_manifest.json": "980499eb9f7bbf6e5cc3524a81b92578436e0193e35e35d699734f69125a8a9f",
+    "data/processed/general_support_en_ar/manifest.json": "9c11947c74c2a02f5b26841e6cfce61323e56b016222454142982572aa397845",
+    "checkpoints/notebook_smoke_20261206T115106828612Z/report.json": "a037f584f8680fdc3bcd3508d2b260cc513c1c390f6fcef7d18104c6a2190f5a",
+    "checkpoints/training_20261206T130814946135Z/report.json": "4024588562a83125d8eac6424a69cea1e350b9f02fe08314ecde7c270bcd92b3",
+    "checkpoints/training_20261206T130814946135Z/post_training_evaluation.json": "b06e28ee78fdda6b152bda54299c4ced253069f2c30195b4ef5c05cbe442331a",
+    "checkpoints/adaptation_20261206T134618762142Z/report.json": "acd95ab19cb8fd0279849da3485e69ab88277f7d6b03abc39c47cb0a32cb52a5"
+  },
+  "measurements": {
+    "un": [
+      {
+        "completed_steps": 10000,
+        "checkpoint_sha256": "234d6c1a7667e4e01f27690e71037648c9528004485e42d751f85f7e083be10d",
+        "examples": [
+          {
+            "source": "how are u",
+            "translation": ":: هذه البلدان النامية",
+            "limit_reached": false
+          },
+          {
+            "source": "How are you?",
+            "translation": ":: هذه البلدان النامية",
+            "limit_reached": false
+          },
+          {
+            "source": "Hello.",
+            "translation": ":: تعزيز السلام",
+            "limit_reached": false
+          },
+          {
+            "source": "Thank you.",
+            "translation": ":: هذه المسألة.",
+            "limit_reached": false
+          },
+          {
+            "source": "What is your name?",
+            "translation": ":: هذه الحالات في المائة",
+            "limit_reached": false
+          },
+          {
+            "source": "The committee approved the resolution.",
+            "translation": "وقد تم مجلس الأمن.",
+            "limit_reached": false
+          },
+          {
+            "source": "The meeting will begin tomorrow.",
+            "translation": "وقد تم مجلس الأمن في عام ١٩٩٤.",
+            "limit_reached": false
+          }
+        ]
+      },
+      {
+        "completed_steps": 29600,
+        "checkpoint_sha256": "a5bf7fb8a554da385cb7e1412475b0c8922e0d01521224e4b4f9fc02ba9100b0",
+        "examples": [
+          {
+            "source": "how are u",
+            "translation": "ولا يمكن أن يكون من أجل تحقيق الأهداف الإنمائية",
+            "limit_reached": false
+          },
+          {
+            "source": "How are you?",
+            "translation": "ولا يمكن أن تكون من حيث لا يمكن أن تكون من أجل تحقيق الأهداف الإنمائية للألفية",
+            "limit_reached": false
+          },
+          {
+            "source": "Hello.",
+            "translation": "باء - هذه المسألة.",
+            "limit_reached": false
+          },
+          {
+            "source": "Thank you.",
+            "translation": "باء - هذه المسألة.",
+            "limit_reached": false
+          },
+          {
+            "source": "What is your name?",
+            "translation": "ولا يمكن أن يكون هناك لا يمكن أن يكون من أجل تحقيق الأهداف الإنمائية للألفية",
+            "limit_reached": false
+          },
+          {
+            "source": "The committee approved the resolution.",
+            "translation": "المادة 7 من القرار A/C.5.",
+            "limit_reached": false
+          },
+          {
+            "source": "The meeting will begin tomorrow.",
+            "translation": "وقد تم الفريق العامل المعني بالمخدرات والجريمة.",
+            "limit_reached": false
+          }
+        ]
+      }
+    ],
+    "adaptation_before": {
+      "test": {
+        "pairs": 36,
+        "normalized_exact_matches": 0,
+        "examples": [
+          {
+            "pair_id": "synthetic:cooking:000",
+            "source": "Add a little salt to the soup.",
+            "reference": "أضف قليلا من الملح إلى الحساء.",
+            "prediction": "ولا يزال هناك حاجة إلى أن يكون من أجل تحقيق الأهداف الإنمائية للألفية.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:cooking:001",
+            "source": "Cut the onions into small pieces.",
+            "reference": "قطع البصل إلى قطع صغيرة.",
+            "prediction": "وقد تم وضع المرأة في إطار العمل.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:cooking:002",
+            "source": "The bread is still in the oven.",
+            "reference": "لا يزال الخبز في الفرن.",
+            "prediction": "وقد تم التوصل إلى أن يكون في عام ١٩٩٤.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:cooking:003",
+            "source": "Stir the sauce until it becomes thick.",
+            "reference": "حرك الصلصة حتى تصبح كثيفة.",
+            "prediction": "وقد تم استفت في عام 2006، فإن المحكمة العليا.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:cooking:004",
+            "source": "Let the rice cook for fifteen minutes.",
+            "reference": "اترك الأرز يطهى لمدة خمس عشرة دقيقة.",
+            "prediction": "وقد تم استدت في إطار العمل.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:cooking:005",
+            "source": "We need fresh eggs for this recipe.",
+            "reference": "نحتاج إلى بيض طازج لهذه الوصفة.",
+            "prediction": "وقد تم هذا هذا الصدد، لا يمكن أن يكون هذا الصدد.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:animals:000",
+            "source": "The cat is sleeping under the chair.",
+            "reference": "تنام القطة تحت الكرسي.",
+            "prediction": "وقد تم استصت في إطار هذا الصدد.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:animals:001",
+            "source": "Our dog likes running in the park.",
+            "reference": "يحب كلبنا الركض في الحديقة.",
+            "prediction": "وقد تم عدد من أجل تحقيق الأهداف الإنمائية للألفية.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:animals:002",
+            "source": "A bird built a nest above the window.",
+            "reference": "بنى طائر عشا فوق النافذة.",
+            "prediction": "وقد تم استدتتتت في إطار البند 4 من جانب اللجنة.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:animals:003",
+            "source": "The horse drank from the river.",
+            "reference": "شرب الحصان من النهر.",
+            "prediction": "وقد تم عدد من خلال الفترة من خلال الفترة من خلال الفترة المشمولة بالتقرير.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:animals:004",
+            "source": "Do not feed the wild animals.",
+            "reference": "لا تطعم الحيوانات البرية.",
+            "prediction": "ولا يمكن أن يكون أي من هذه المسألة.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:animals:005",
+            "source": "The farmer takes care of the sheep.",
+            "reference": "يعتني المزارع بالأغنام.",
+            "prediction": "وقد تم وضع المرأة في إطار العمل.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:museum:000",
+            "source": "Photography is not allowed in this gallery.",
+            "reference": "لا يسمح بالتصوير في هذا المعرض.",
+            "prediction": "ولا يمكن أن يكون هناك لا يمكن أن يكون هناك لا يمكن أن يكون من هذه المسألة.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:museum:001",
+            "source": "The guide explained the history of the statue.",
+            "reference": "شرح المرشد تاريخ التمثال.",
+            "prediction": "وقد تم الفريق العامل على أساس عدم وجود أي من أجل تحقيق الأهداف.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:museum:002",
+            "source": "This painting is over a hundred years old.",
+            "reference": "يبلغ عمر هذه اللوحة أكثر من مئة عام.",
+            "prediction": "وقد تم هذا هذا التقرير في هذا الصدد.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:museum:003",
+            "source": "The exhibition opens next month.",
+            "reference": "يفتتح المعرض الشهر القادم.",
+            "prediction": "وقد تم وضع المرأة في إطار البند 4 من أجل تحقيق الأهداف الإنمائية للألفية.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:museum:004",
+            "source": "Children can enter the museum for free.",
+            "reference": "يمكن للأطفال دخول المتحف مجانا.",
+            "prediction": "ولا يمكن أن يكون من أجل تحقيق الأهداف الإنمائية للألفية.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:museum:005",
+            "source": "Please do not touch the ancient objects.",
+            "reference": "يرجى عدم لمس القطع الأثرية.",
+            "prediction": "ولا يمكن أن يكون لا يمكن أن يكون أي من أجل تحقيق الأهداف.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:repairs:000",
+            "source": "The kitchen tap is leaking.",
+            "reference": "صنبور المطبخ يسرب الماء.",
+            "prediction": "وقد تم هناك حاجة إلى أن يكون هناك حاجة إلى حد كبير.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:repairs:001",
+            "source": "We called a plumber to fix the pipe.",
+            "reference": "اتصلنا بسباك لإصلاح الأنبوب.",
+            "prediction": "ومن ثم أن يكون هناك حاجة إلى أن يكون من أجل تحقيق الأهداف.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:repairs:002",
+            "source": "This screw is too small.",
+            "reference": "هذا البرغي صغير جدا.",
+            "prediction": "وهذا هذا الصدد.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:repairs:003",
+            "source": "The mechanic checked the engine.",
+            "reference": "فحص الميكانيكي المحرك.",
+            "prediction": "وقد تم التوصل إلى أن يكون من أجل تحقيق الأهداف.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:repairs:004",
+            "source": "I need a ladder to reach the ceiling.",
+            "reference": "أحتاج إلى سلم للوصول إلى السقف.",
+            "prediction": "وقد تم التوصل إلى أن يكون من أجل تحقيق الأهداف الإنمائية للألفية.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:repairs:005",
+            "source": "The broken shelf has been replaced.",
+            "reference": "تم استبدال الرف المكسور.",
+            "prediction": "وقد تم عدد من أجل تحقيق الأهداف الإنمائية للألفية.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:beach:000",
+            "source": "The waves are high today.",
+            "reference": "الأمواج عالية اليوم.",
+            "prediction": "وقد تم وضع نظام نظام نظامه.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:beach:001",
+            "source": "We walked along the shore at sunset.",
+            "reference": "مشينا على الشاطئ عند غروب الشمس.",
+            "prediction": "ومن ثم أن يكون هناك حاجة إلى أن يكون في عام 2008.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:beach:002",
+            "source": "The children built a castle in the sand.",
+            "reference": "بنى الأطفال قلعة في الرمل.",
+            "prediction": "وقد تم وضع المرأة في إطار العمل في عام 2006.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:beach:003",
+            "source": "Swimming is prohibited beyond this point.",
+            "reference": "تمنع السباحة بعد هذه النقطة.",
+            "prediction": "وقد تم هذا هذا هذا الصدد.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:beach:004",
+            "source": "Leave your shoes beside the umbrella.",
+            "reference": "اترك حذاءك بجانب المظلة.",
+            "prediction": "وقد تم استفتتتته في إطار العمل.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:beach:005",
+            "source": "The sea looks calm this morning.",
+            "reference": "يبدو البحر هادئا هذا الصباح.",
+            "prediction": "وقد تم هذا التقرير في هذا الصدد.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:recycling:000",
+            "source": "Put the empty bottles in the green bin.",
+            "reference": "ضع الزجاجات الفارغة في الحاوية الخضراء.",
+            "prediction": "وقد تم عدد من أجل تحقيق الأهداف الإنمائية للألفية.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:recycling:001",
+            "source": "Separate paper from plastic.",
+            "reference": "افصل الورق عن البلاستيك.",
+            "prediction": "وتفت من حيث تم استف من حيث تم التوصل إلى حد كبير.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:recycling:002",
+            "source": "We reuse these bags when we go shopping.",
+            "reference": "نعيد استخدام هذه الأكياس عندما نذهب للتسوق.",
+            "prediction": "ومن ثم أن هذه هذه هذه هذه هذه هذه هذه هذه هذه هذه هذه المسألة.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:recycling:003",
+            "source": "The recycling truck comes every Thursday.",
+            "reference": "تأتي شاحنة إعادة التدوير كل خميس.",
+            "prediction": "وقد تم وضع المرأة في إطار العمل.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:recycling:004",
+            "source": "This container is made from recycled material.",
+            "reference": "هذه الحاوية مصنوعة من مواد معاد تدويرها.",
+            "prediction": "وقد تم هذا هذا النظام من هذه المسألة.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:recycling:005",
+            "source": "Do not throw batteries in the regular rubbish.",
+            "reference": "لا ترم البطاريات في القمامة العادية.",
+            "prediction": "وقد تم استدت في إطار هذه المسألة في إطار هذه المسألة.",
+            "normalized_exact": false,
+            "limit_reached": false
+          }
+        ],
+        "interpretation": "One-reference exact match is not semantic translation accuracy"
+      },
+      "training_demonstrations": {
+        "pairs": 7,
+        "normalized_exact_matches": 0,
+        "examples": [
+          {
+            "pair_id": "synthetic:greetings:000",
+            "source": "Hello.",
+            "reference": "مرحبا.",
+            "prediction": "باء - هذه المسألة.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:greetings:005",
+            "source": "How are you?",
+            "reference": "كيف حالك؟",
+            "prediction": "ولا يمكن أن تكون من حيث لا يمكن أن تكون من أجل تحقيق الأهداف الإنمائية للألفية",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:greetings:006",
+            "source": "how are u",
+            "reference": "كيف حالك؟",
+            "prediction": "ولا يمكن أن يكون من أجل تحقيق الأهداف الإنمائية",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:politeness:000",
+            "source": "Thank you.",
+            "reference": "شكرا لك.",
+            "prediction": "باء - هذه المسألة.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:introductions:000",
+            "source": "What is your name?",
+            "reference": "ما اسمك؟",
+            "prediction": "ولا يمكن أن يكون هناك لا يمكن أن يكون من أجل تحقيق الأهداف الإنمائية للألفية",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:formal_communication:000",
+            "source": "The committee approved the resolution.",
+            "reference": "اعتمدت اللجنة القرار.",
+            "prediction": "المادة 7 من القرار A/C.5.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:formal_communication:001",
+            "source": "The meeting will begin tomorrow.",
+            "reference": "سيبدأ الاجتماع غدا.",
+            "prediction": "وقد تم الفريق العامل المعني بالمخدرات والجريمة.",
+            "normalized_exact": false,
+            "limit_reached": false
+          }
+        ],
+        "interpretation": "One-reference exact match is not semantic translation accuracy"
+      }
+    },
+    "adaptation_after": {
+      "test": {
+        "pairs": 36,
+        "normalized_exact_matches": 0,
+        "examples": [
+          {
+            "pair_id": "synthetic:cooking:000",
+            "source": "Add a little salt to the soup.",
+            "reference": "أضف قليلا من الملح إلى الحساء.",
+            "prediction": "أحتاج إلى فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:cooking:001",
+            "source": "Cut the onions into small pieces.",
+            "reference": "قطع البصل إلى قطع صغيرة.",
+            "prediction": "هل يمكنني على أساس تحتاج.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:cooking:002",
+            "source": "The bread is still in the oven.",
+            "reference": "لا يزال الخبز في الفرن.",
+            "prediction": "أحتاج إلى فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:cooking:003",
+            "source": "Stir the sauce until it becomes thick.",
+            "reference": "حرك الصلصة حتى تصبح كثيفة.",
+            "prediction": "وفي الوقت نفسه، تم التوصل إلى فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:cooking:004",
+            "source": "Let the rice cook for fifteen minutes.",
+            "reference": "اترك الأرز يطهى لمدة خمس عشرة دقيقة.",
+            "prediction": "وقد تم حعلمتتتتك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:cooking:005",
+            "source": "We need fresh eggs for this recipe.",
+            "reference": "نحتاج إلى بيض طازج لهذه الوصفة.",
+            "prediction": "نحتاج إلى هذا الصدد.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:animals:000",
+            "source": "The cat is sleeping under the chair.",
+            "reference": "تنام القطة تحت الكرسي.",
+            "prediction": "أحتاج إلى تحتاج إلى فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:animals:001",
+            "source": "Our dog likes running in the park.",
+            "reference": "يحب كلبنا الركض في الحديقة.",
+            "prediction": "هل يمكنني في الخارج في الخارج.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:animals:002",
+            "source": "A bird built a nest above the window.",
+            "reference": "بنى طائر عشا فوق النافذة.",
+            "prediction": "أنا من فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:animals:003",
+            "source": "The horse drank from the river.",
+            "reference": "شرب الحصان من النهر.",
+            "prediction": "هل يمكنني من فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:animals:004",
+            "source": "Do not feed the wild animals.",
+            "reference": "لا تطعم الحيوانات البرية.",
+            "prediction": "لا يمكنني لا يمكنني.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:animals:005",
+            "source": "The farmer takes care of the sheep.",
+            "reference": "يعتني المزارع بالأغنام.",
+            "prediction": "أنا من فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:museum:000",
+            "source": "Photography is not allowed in this gallery.",
+            "reference": "لا يسمح بالتصوير في هذا المعرض.",
+            "prediction": "لا يمكنني لا يمكنني لا يمكنني في هذا الصدد.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:museum:001",
+            "source": "The guide explained the history of the statue.",
+            "reference": "شرح المرشد تاريخ التمثال.",
+            "prediction": "وقد تم حعلمتتها.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:museum:002",
+            "source": "This painting is over a hundred years old.",
+            "reference": "يبلغ عمر هذه اللوحة أكثر من مئة عام.",
+            "prediction": "هذا الصدد إلى فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:museum:003",
+            "source": "The exhibition opens next month.",
+            "reference": "يفتتح المعرض الشهر القادم.",
+            "prediction": "أنا من فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:museum:004",
+            "source": "Children can enter the museum for free.",
+            "reference": "يمكن للأطفال دخول المتحف مجانا.",
+            "prediction": "ومن ثم أن يكون هناكنا في الخارج.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:museum:005",
+            "source": "Please do not touch the ancient objects.",
+            "reference": "يرجى عدم لمس القطع الأثرية.",
+            "prediction": "لا يمكنني لا يمكنني لا يمكنني.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:repairs:000",
+            "source": "The kitchen tap is leaking.",
+            "reference": "صنبور المطبخ يسرب الماء.",
+            "prediction": "أحتاج إلى فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:repairs:001",
+            "source": "We called a plumber to fix the pipe.",
+            "reference": "اتصلنا بسباك لإصلاح الأنبوب.",
+            "prediction": "نحن على أساس تذكرة إلى فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:repairs:002",
+            "source": "This screw is too small.",
+            "reference": "هذا البرغي صغير جدا.",
+            "prediction": "هذا الباب هذا الصدد.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:repairs:003",
+            "source": "The mechanic checked the engine.",
+            "reference": "فحص الميكانيكي المحرك.",
+            "prediction": "أنا من فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:repairs:004",
+            "source": "I need a ladder to reach the ceiling.",
+            "reference": "أحتاج إلى سلم للوصول إلى السقف.",
+            "prediction": "أحتاج إلى أحتاج إلى فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:repairs:005",
+            "source": "The broken shelf has been replaced.",
+            "reference": "تم استبدال الرف المكسور.",
+            "prediction": "وقد تم حعلمتها.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:beach:000",
+            "source": "The waves are high today.",
+            "reference": "الأمواج عالية اليوم.",
+            "prediction": "لا يزال أحتاج.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:beach:001",
+            "source": "We walked along the shore at sunset.",
+            "reference": "مشينا على الشاطئ عند غروب الشمس.",
+            "prediction": "نحتاج إلى فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:beach:002",
+            "source": "The children built a castle in the sand.",
+            "reference": "بنى الأطفال قلعة في الرمل.",
+            "prediction": "يحتاج إلى حعلم في الخارج.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:beach:003",
+            "source": "Swimming is prohibited beyond this point.",
+            "reference": "تمنع السباحة بعد هذه النقطة.",
+            "prediction": "هذا الصدد إلى هذا الصدد.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:beach:004",
+            "source": "Leave your shoes beside the umbrella.",
+            "reference": "اترك حذاءك بجانب المظلة.",
+            "prediction": "أحتاج إلى فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:beach:005",
+            "source": "The sea looks calm this morning.",
+            "reference": "يبدو البحر هادئا هذا الصباح.",
+            "prediction": "أحتاج إلى هذا الصدد.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:recycling:000",
+            "source": "Put the empty bottles in the green bin.",
+            "reference": "ضع الزجاجات الفارغة في الحاوية الخضراء.",
+            "prediction": "أحتاج إلى حدا في عام 2009.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:recycling:001",
+            "source": "Separate paper from plastic.",
+            "reference": "افصل الورق عن البلاستيك.",
+            "prediction": "أحتاج إلى فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:recycling:002",
+            "source": "We reuse these bags when we go shopping.",
+            "reference": "نعيد استخدام هذه الأكياس عندما نذهب للتسوق.",
+            "prediction": "لا يمكننينانانانا أن هذه هذه هذهنا.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:recycling:003",
+            "source": "The recycling truck comes every Thursday.",
+            "reference": "تأتي شاحنة إعادة التدوير كل خميس.",
+            "prediction": "هي: تذكرة إلى تذكرة.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:recycling:004",
+            "source": "This container is made from recycled material.",
+            "reference": "هذه الحاوية مصنوعة من مواد معاد تدويرها.",
+            "prediction": "هذا الصدد من فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:recycling:005",
+            "source": "Do not throw batteries in the regular rubbish.",
+            "reference": "لا ترم البطاريات في القمامة العادية.",
+            "prediction": "لا يمكنني لا يمكنني في الخارج في الخارج.",
+            "normalized_exact": false,
+            "limit_reached": false
+          }
+        ],
+        "interpretation": "One-reference exact match is not semantic translation accuracy"
+      },
+      "training_demonstrations": {
+        "pairs": 7,
+        "normalized_exact_matches": 0,
+        "examples": [
+          {
+            "pair_id": "synthetic:greetings:000",
+            "source": "Hello.",
+            "reference": "مرحبا.",
+            "prediction": "أنا من فضلك.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:greetings:005",
+            "source": "How are you?",
+            "reference": "كيف حالك؟",
+            "prediction": "هل يمكنني؟",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:greetings:006",
+            "source": "how are u",
+            "reference": "كيف حالك؟",
+            "prediction": "هل يمكنني؟",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:politeness:000",
+            "source": "Thank you.",
+            "reference": "شكرا لك.",
+            "prediction": "أحتاج.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:introductions:000",
+            "source": "What is your name?",
+            "reference": "ما اسمك؟",
+            "prediction": "هل يمكنني؟",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:formal_communication:000",
+            "source": "The committee approved the resolution.",
+            "reference": "اعتمدت اللجنة القرار.",
+            "prediction": "مشروع القرار.",
+            "normalized_exact": false,
+            "limit_reached": false
+          },
+          {
+            "pair_id": "synthetic:formal_communication:001",
+            "source": "The meeting will begin tomorrow.",
+            "reference": "سيبدأ الاجتماع غدا.",
+            "prediction": "سيدا في الجلسة العامة.",
+            "normalized_exact": false,
+            "limit_reached": false
+          }
+        ],
+        "interpretation": "One-reference exact match is not semantic translation accuracy"
+      }
+    }
+  }
+}

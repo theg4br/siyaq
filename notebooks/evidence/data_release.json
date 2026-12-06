@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "role": "Recorded historical evidence, not a fresh execution",
+  "recorded_on": "2026-12-06",
+  "source_sha256": {
+    "data/processed/un_pc_en_ar/release_manifest.json": "e3bf69c5f975ec27703d0d68c5266716dc0b3678a3b37c039cd5ec26b4e04ce1",
+    "data/processed/un_pc_en_ar/cleaning_report.json": "03b72c07e7a46769cf8a2e63b0d19dcd612d808136f47296cffe030a409653f7",
+    "data/processed/un_pc_en_ar/clean_manifest.json": "09fe30440b05e08692ef691deeeb57be76566048334e99483d9fdadfbf9984cc",
+    "data/processed/un_pc_en_ar/source_manifest.json": "980499eb9f7bbf6e5cc3524a81b92578436e0193e35e35d699734f69125a8a9f",
+    "data/processed/general_support_en_ar/manifest.json": "9c11947c74c2a02f5b26841e6cfce61323e56b016222454142982572aa397845",
+    "checkpoints/notebook_smoke_20261206T115106828612Z/report.json": "a037f584f8680fdc3bcd3508d2b260cc513c1c390f6fcef7d18104c6a2190f5a",
+    "checkpoints/training_20261206T130814946135Z/report.json": "4024588562a83125d8eac6424a69cea1e350b9f02fe08314ecde7c270bcd92b3",
+    "checkpoints/training_20261206T130814946135Z/post_training_evaluation.json": "b06e28ee78fdda6b152bda54299c4ced253069f2c30195b4ef5c05cbe442331a",
+    "checkpoints/adaptation_20261206T134618762142Z/report.json": "acd95ab19cb8fd0279849da3485e69ab88277f7d6b03abc39c47cb0a32cb52a5"
+  },
+  "measurements": {
+    "release": {
+      "status": "ready",
+      "dataset": "Helsinki-NLP/un_pc",
+      "revision": "99a0348ce711ec6b30d5f18d70c0d30c971011c7",
+      "direction": "en->ar",
+      "cleaning_fingerprint": "6bc304b6fa251c669c1b265511123e7e96cf6299a9dae6abe5d842fb0629c41f",
+      "config": {
+        "dataset": "Helsinki-NLP/un_pc",
+        "revision": "99a0348ce711ec6b30d5f18d70c0d30c971011c7",
+        "subset": "ar-en",
+        "expected_rows": 20044478,
+        "expected_shards": 17,
+        "source_language": "en",
+        "target_language": "ar",
+        "output_dir": "data/processed/un_pc_en_ar",
+        "seed": 42,
+        "batch_size": 16384,
+        "http_block_bytes": 2097152,
+        "http_cache_blocks": 4,
+        "stream_workers": 3,
+        "duckdb_memory_limit": "512MB",
+        "duckdb_threads": 2,
+        "min_words": 3,
+        "max_words": 160,
+        "max_characters": 2000,
+        "max_word_ratio": 3.5,
+        "min_source_latin_fraction": 0.8,
+        "min_target_arabic_fraction": 0.6,
+        "reject_disjoint_years": true,
+        "validation_basis_points": 10,
+        "test_basis_points": 10,
+        "tokenizer_vocab_size": 32000,
+        "tokenizer_train_pairs": 250000,
+        "max_sequence_length": 256,
+        "encoding_batch_size": 2048,
+        "encoded_shard_rows": 100000,
+        "pad_id": 0,
+        "unk_id": 1,
+        "bos_id": 2,
+        "eos_id": 3
+      },
+      "clean_split_counts": {
+        "test": 13882,
+        "train": 13924235,
+        "validation": 13874
+      },
+      "encoded_split_counts": {
+        "train": 13922872,
+        "validation": 13874,
+        "test": 13882
+      },
+      "vocab_size": 32000,
+      "special_ids": {
+        "pad": 0,
+        "unk": 1,
+        "bos": 2,
+        "eos": 3
+      },
+      "validation_report_sha256": "f279022393efc60c0a2f48e015d59f2bd2e25bd6e2083f2f122cad96860fd7d4",
+      "tokenizer_model_sha256": "df319b760ff50ed0237bc61f9450d85e82cb70932d303f512df44f01fb36169b",
+      "encoded_manifests_sha256": {
+        "train": "9cccff5a5a784d158e3c9b8705d546d07914976e6d476c622dbd563c87cdae7a",
+        "validation": "07ed894b8ef363510010256503c7419b69e5b62935fb81ab876cbaf55d54144e",
+        "test": "9dd1de29ead81cccd3edb3daa9d157e02a595e239635fb2f0fdd6f9b4317354f"
+      }
+    },
+    "statistics": {
+      "raw_rows": 20044478,
+      "missing_source": 0,
+      "missing_target": 0,
+      "changed_source": 2005103,
+      "changed_target": 4942989,
+      "raw_source_characters": 3152766807,
+      "raw_target_characters": 2654292538,
+      "clean_source_characters": 3137147917,
+      "clean_target_characters": 2648062565,
+      "reasons": {
+        "wrong_target_script": 1230167,
+        "length_ratio": 39994,
+        "disjoint_years": 36960,
+        "too_short": 1650620,
+        "identical_sides": 1075209,
+        "too_long": 21368,
+        "wrong_source_script": 6399,
+        "missing_or_empty": 10,
+        "markup_or_reserved_token": 10394
+      },
+      "primary_reasons": {
+        "wrong_target_script": 812286,
+        "length_ratio": 11510,
+        "disjoint_years": 33011,
+        "too_short": 1650420,
+        "too_long": 21359,
+        "missing_or_empty": 10,
+        "wrong_source_script": 2639,
+        "markup_or_reserved_token": 10394
+      },
+      "source_word_histogram": {
+        "0": 5084014,
+        "10": 4271286,
+        "20": 4333526,
+        "30": 2949472,
+        "40": 1623698,
+        "50": 828342,
+        "60": 419958,
+        "70": 219221,
+        "80": 118533,
+        "90": 68578,
+        "100": 41091,
+        "110": 26095,
+        "120": 16451,
+        "130": 11146,
+        "140": 7508,
+        "150": 5352,
+        "160": 4077,
+        "180": 2306,
+        "200": 8841,
+        "170": 3094,
+        "190": 1889
+      },
+      "target_word_histogram": {
+        "0": 5476089,
+        "10": 5062411,
+        "20": 4488310,
+        "30": 2620774,
+        "40": 1252219,
+        "50": 567539,
+        "60": 262809,
+        "70": 129855,
+        "80": 69502,
+        "90": 38472,
+        "100": 23750,
+        "110": 14431,
+        "120": 9468,
+        "130": 6452,
+        "140": 4431,
+        "150": 3419,
+        "160": 2581,
+        "170": 2197,
+        "200": 6767,
+        "180": 1707,
+        "190": 1295
+      },
+      "examples": [
+        {
+          "pair_id": "000006e2287978cb5297e7863c9788c0c8cb90b25e67acb50837d049bbf6184b",
+          "raw_source": "Recalling also Security Council resolution 858 (1993) of 24 August 1993, by which the Council decided to establish the United Nations Observer Mission in Georgia, and the subsequent resolutions by which the Council extended the mandate of the Observer Mission, the most recent of which was resolution 937 (1994) of 21 July 1994,",
+          "raw_target": "وإذ تشير أيضا الى قرار مجلس اﻷمن ٨٥٨ )١٩٩٣( المؤرخ ٢٤ آب/اغسطس ١٩٩٣، الذي قرر المجلس بموجبه إنشاء بعثة مراقبي اﻷمم المتحدة في جورجيا، وإلى القرارات الﻻحقة التي مدد المجلس بموجبها وﻻية بعثة المراقبين والتي كان آخرها القرار ٩٣٧ )١٩٩٤( المؤرخ ٢١ تموز/يوليه ١٩٩٤،",
+          "source": "Recalling also Security Council resolution 858 (1993) of 24 August 1993, by which the Council decided to establish the United Nations Observer Mission in Georgia, and the subsequent resolutions by which the Council extended the mandate of the Observer Mission, the most recent of which was resolution 937 (1994) of 21 July 1994,",
+          "target": "وإذ تشير أيضا الى قرار مجلس الأمن ٨٥٨ )١٩٩٣( المؤرخ ٢٤ آب/اغسطس ١٩٩٣، الذي قرر المجلس بموجبه إنشاء بعثة مراقبي الأمم المتحدة في جورجيا، وإلى القرارات اللاحقة التي مدد المجلس بموجبها ولاية بعثة المراقبين والتي كان آخرها القرار ٩٣٧ )١٩٩٤( المؤرخ ٢١ تموز/يوليه ١٩٩٤،",
+          "reasons": []
+        },
+        {
+          "pair_id": "000012641d19677046b06d3dd5b338c33a0e8ee35186bcb76b3dbb5309cd05e8",
+          "raw_source": "Legislative and other measures taken linked to the official recognition of sign language(s).",
+          "raw_target": "(ﻫ) التدابير التشريعية وغيرها المرتبطة بالاعتراف الرسمي بلغة (لغات) الإشارة.",
+          "source": "Legislative and other measures taken linked to the official recognition of sign language(s).",
+          "target": "(ه) التدابير التشريعية وغيرها المرتبطة بالاعتراف الرسمي بلغة (لغات) الإشارة.",
+          "reasons": []
+        },
+        {
+          "pair_id": "000013f998c456e0013637c53ca7eba286852e572682f3ca3e184dca31e4b400",
+          "raw_source": "Because section 1522 requires the court to consider a range of interests that are &quot; often antagonistic, &quot; the court of appeals agreed that this analysis is best accomplished &quot; by balancing the respective interests based on the relative harms and benefits in light of the circumstances presented. &quot;",
+          "raw_target": "ولأنَّ المادة 1522 تقتضي أن تنظر المحكمة في طائفة من المصالح التي &quot; كثيراً ما تكون متعارضة &quot; ، فقد اتَّفقت محكمة الاستئناف على أنَّ أفضل سبيل لتطبيق هذا التحليل هو &quot; بواسطة الموازنة بين المصالح الخاصة بكل طرف وذلك بالاستناد إلى الأضرار والمنافع النسبية على ضوء الظروف المعروضة &quot; .",
+          "source": "Because section 1522 requires the court to consider a range of interests that are \" often antagonistic, \" the court of appeals agreed that this analysis is best accomplished \" by balancing the respective interests based on the relative harms and benefits in light of the circumstances presented. \"",
+          "target": "ولأنَّ المادة 1522 تقتضي أن تنظر المحكمة في طائفة من المصالح التي \" كثيراً ما تكون متعارضة \" ، فقد اتَّفقت محكمة الاستئناف على أنَّ أفضل سبيل لتطبيق هذا التحليل هو \" بواسطة الموازنة بين المصالح الخاصة بكل طرف وذلك بالاستناد إلى الأضرار والمنافع النسبية على ضوء الظروف المعروضة \" .",
+          "reasons": []
+        },
+        {
+          "pair_id": "0000105c38bdaec4c5ecd208424209c3c91eaf46da51d721b90a6c78bfc80477",
+          "raw_source": "UNEP(DTIE)/Hg/INC.4/6",
+          "raw_target": "UNEP(DTIE)/Hg/INC.4/6",
+          "source": "UNEP(DTIE)/Hg/INC.4/6",
+          "target": "UNEP(DTIE)/Hg/INC.4/6",
+          "reasons": [
+            "too_short",
+            "wrong_target_script",
+            "identical_sides"
+          ]
+        },
+        {
+          "pair_id": "000066eaa392fdc089b0801397644670eadde0e2153c6005f68bad04330367a2",
+          "raw_source": "Country/ organization",
+          "raw_target": "البلد/المنظمة",
+          "source": "Country/ organization",
+          "target": "البلد/المنظمة",
+          "reasons": [
+            "too_short"
+          ]
+        },
+        {
+          "pair_id": "000081744630b71b17236d861dfd66209248f8fb59f9a047b3322705398fc434",
+          "raw_source": "Email?",
+          "raw_target": "Email?",
+          "source": "Email?",
+          "target": "Email?",
+          "reasons": [
+            "too_short",
+            "wrong_target_script",
+            "identical_sides"
+          ]
+        },
+        {
+          "pair_id": "00001baeccf93031eec7e87333d05936725d02237edcb5f81ff37b66d448c7fd",
+          "raw_source": "Sierra Leone: Building Resilience to Climate Change in the Water and Sanitation Sector",
+          "raw_target": "Sierra Leone: Building Resilience to Climate Change in the Water and Sanitation Sector",
+          "source": "Sierra Leone: Building Resilience to Climate Change in the Water and Sanitation Sector",
+          "target": "Sierra Leone: Building Resilience to Climate Change in the Water and Sanitation Sector",
+          "reasons": [
+            "wrong_target_script",
+            "identical_sides"
+          ]
+        },
+        {
+          "pair_id": "000044890980b0205b0e6a719e72c48fe6ccd870020cdfb84690ca46ebfce9d8",
+          "raw_source": "The Cucapás allege that they are suffering the consequences of too strict an implementation of the Environment Act, including lawsuits, harassment and the confiscation of their boats, gear and products.",
+          "raw_target": "The Cucapás allege that they are suffering the consequences of too strict an implementation of the Environment Act, including lawsuits, harassment and the confiscation of their boats, gear and products.",
+          "source": "The Cucapás allege that they are suffering the consequences of too strict an implementation of the Environment Act, including lawsuits, harassment and the confiscation of their boats, gear and products.",
+          "target": "The Cucapás allege that they are suffering the consequences of too strict an implementation of the Environment Act, including lawsuits, harassment and the confiscation of their boats, gear and products.",
+          "reasons": [
+            "wrong_target_script",
+            "identical_sides"
+          ]
+        },
+        {
+          "pair_id": "0000795eb09e546c57a18cb9cb0e7b76c0602a48b6a7eca41df3398d8929930d",
+          "raw_source": "4. On 22 and 23 November, the Special Rapporteur participated in a National Consultative Forum on the Implementation of the Optional Protocol to the Convention against Torture (OPCAT), held in Asunción.",
+          "raw_target": "4. On 22 and 23 November, the Special Rapporteur participated in a National Consultative Forum on the Implementation of the Optional Protocol to the Convention against Torture (OPCAT), held in Asunción.",
+          "source": "4. On 22 and 23 November, the Special Rapporteur participated in a National Consultative Forum on the Implementation of the Optional Protocol to the Convention against Torture (OPCAT), held in Asunción.",
+          "target": "4. On 22 and 23 November, the Special Rapporteur participated in a National Consultative Forum on the Implementation of the Optional Protocol to the Convention against Torture (OPCAT), held in Asunción.",
+          "reasons": [
+            "wrong_target_script",
+            "identical_sides"
+          ]
+        },
+        {
+          "pair_id": "00002f5c1af7d4a54c5e29d170881cba6e61285b8f10d0856927a5d50a524b54",
+          "raw_source": "Concentrations of C10 - 20 CPs ranged from 0.1 to 1.2 ug/g wet wt. in liver of birds and from &lt; 0.05 to &gt; 0.6 ug/g in eggs.",
+          "raw_target": "وتراوحت تركيزات البارافينات المكلورة من الصبغة C10 - 20 بين 0,1 و1,2 ميكروغرام/غرام بالوزن الرطب في أكباد الطيور، وبين أقل من 0,05 وأكثر من 6 ميكروغرام/غرام.",
+          "source": "Concentrations of C10 - 20 CPs ranged from 0.1 to 1.2 ug/g wet wt. in liver of birds and from < 0.05 to > 0.6 ug/g in eggs.",
+          "target": "وتراوحت تركيزات البارافينات المكلورة من الصبغة C10 - 20 بين 0,1 و1,2 ميكروغرام/غرام بالوزن الرطب في أكباد الطيور، وبين أقل من 0,05 وأكثر من 6 ميكروغرام/غرام.",
+          "reasons": [
+            "markup_or_reserved_token"
+          ]
+        },
+        {
+          "pair_id": "00058aa192a0ceaf628a9fd247c2fcafeb664975383e65506881c348c4e37bbb",
+          "raw_source": "Concentrations of C10 - 20 CPs ranged from 0.1 to 1.2 ug/g wet weight in liver of birds and from &lt; 0.05 to &gt; 6 ug/g.",
+          "raw_target": "وتراوحت تركيزات البارافينات المكلورة من الصيغة C10 - 20 من 0.1 إلى 1.2 ميكروغرام/غرام بالوزن غير الجاف في أكباد الطيور ومن أقل من 0.05 إلى أكثر من 6 ميكروغرام/غرام.",
+          "source": "Concentrations of C10 - 20 CPs ranged from 0.1 to 1.2 ug/g wet weight in liver of birds and from < 0.05 to > 6 ug/g.",
+          "target": "وتراوحت تركيزات البارافينات المكلورة من الصيغة C10 - 20 من 0.1 إلى 1.2 ميكروغرام/غرام بالوزن غير الجاف في أكباد الطيور ومن أقل من 0.05 إلى أكثر من 6 ميكروغرام/غرام.",
+          "reasons": [
+            "markup_or_reserved_token"
+          ]
+        },
+        {
+          "pair_id": "001c3758f1fff0905d75c9a9558cdc7d62f5918a0bcb99f1c9b4ee2443918f77",
+          "raw_source": "at &lt; www.un.org/News/ossg/conf.htm &gt; .",
+          "raw_target": "في الموقعwww.un.org/News/ossg/conf.htm",
+          "source": "at < www.un.org/News/ossg/conf.htm > .",
+          "target": "في الموقعwww.un.org/News/ossg/conf.htm",
+          "reasons": [
+            "markup_or_reserved_token",
+            "too_short",
+            "wrong_target_script"
+          ]
+        },
+        {
+          "pair_id": "0001b182063e929e882b0224651ef789b7f3c554e660dea3d282db1dfaae3a2f",
+          "raw_source": "5. The intergovernmental working group on the elaboration of an action plan for the implementation of the Declaration on the Guiding Principles of Drug Demand Reduction was attended by representatives of the following States: Afghanistan, Angola, Argentina, Australia, Austria, Azerbaijan, Belarus, Belgium, Bolivia, Brazil, Burkina Faso, Canada, Chile, China, Colombia, Costa Rica, Croatia, Cuba, Denmark, Ecuador, Egypt, Finland, France, Georgia, Germany, Greece, Guatemala, Holy See, Hungary, India, Indonesia, Iran (Islamic Republic of), Israel, Italy, Japan, Jordan, Lebanon, Libyan Arab Jamahiriya, Malta, Mexico, Morocco, Netherlands, Nigeria, Norway, Pakistan, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Republic of Korea, Russian Federation, Saudi Arabia, Slovakia, South Africa, Spain, Sudan, Sweden, Switzerland, Syrian Arab Republic, Thailand, Tunisia, Turkey, Ukraine, United Arab Emirates, United Kingdom of Great Britain and Northern Ireland, United States of America, Uruguay, Venezuela and Viet Nam.",
+          "raw_target": "٥ - حضر اجتماع الفريق العامل الدولي - الحكومي المعني بوضع خطة عمل لتنفيذ اﻻعﻻن الخاص بالمبادئ التوجيهية لخفض الطلب على المخدرات ممثلو الدول التالية : اﻻتحاد الروسي ، أذربيجان ، اﻷرجنتين ، اﻷردن ، اسبانيا ، أستراليا ، اسرائيل ، أفغانستان ، اكوادور ، ألمانيا ، اﻻمارات العربية المتحدة ، اندونيسيا ، أنغوﻻ ، أوروغواي ، أوكرانيا ، ايران )جمهورية - اﻻسﻻمية( ، ايطاليا ، باراغواي ، باكستان ، البرازيل ، البرتغال ، بلجيكا ، بنما ، بوركينا فاصو ، بولندا ، بوليفيا ، بيرو ، بيﻻروس ، تايلند ، تركيا ، تونس ، الجماهيرية العربية الليبية ، الجمهورية العربية السورية ، جمهورية كوريا ، جنوب افريقيا ، جورجيا ، الدانمرك ، سلوفاكيا ، السودان ، السويد ، سويسرا ، شيلي ، الصين ، غواتيماﻻ ، فرنسا ، الفلبين ، فنزويﻻ ، فنلندا ، فييت نام ، الكرسي الرسولي ، كرواتيا ، كندا ، كوبا ، كوستاريكا ، كولومبيا ، لبنان ، مالطة ، مصر ، المغرب ، المكسيك ، المملكة العربية السعودية ، المملكة المتحدة لبريطانيا العظمى وايرلندا الشمالية ، النرويج ، النمسا ، نيجيريا ، الهند ، هنغاريا ، هولندا ، الوﻻيات المتحدة اﻷمريكية ، اليابان ، اليونان .",
+          "source": "5. The intergovernmental working group on the elaboration of an action plan for the implementation of the Declaration on the Guiding Principles of Drug Demand Reduction was attended by representatives of the following States: Afghanistan, Angola, Argentina, Australia, Austria, Azerbaijan, Belarus, Belgium, Bolivia, Brazil, Burkina Faso, Canada, Chile, China, Colombia, Costa Rica, Croatia, Cuba, Denmark, Ecuador, Egypt, Finland, France, Georgia, Germany, Greece, Guatemala, Holy See, Hungary, India, Indonesia, Iran (Islamic Republic of), Israel, Italy, Japan, Jordan, Lebanon, Libyan Arab Jamahiriya, Malta, Mexico, Morocco, Netherlands, Nigeria, Norway, Pakistan, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Republic of Korea, Russian Federation, Saudi Arabia, Slovakia, South Africa, Spain, Sudan, Sweden, Switzerland, Syrian Arab Republic, Thailand, Tunisia, Turkey, Ukraine, United Arab Emirates, United Kingdom of Great Britain and Northern Ireland, United States of America, Uruguay, Venezuela and Viet Nam.",
+          "target": "٥ - حضر اجتماع الفريق العامل الدولي - الحكومي المعني بوضع خطة عمل لتنفيذ الاعلان الخاص بالمبادئ التوجيهية لخفض الطلب على المخدرات ممثلو الدول التالية : الاتحاد الروسي ، أذربيجان ، الأرجنتين ، الأردن ، اسبانيا ، أستراليا ، اسرائيل ، أفغانستان ، اكوادور ، ألمانيا ، الامارات العربية المتحدة ، اندونيسيا ، أنغولا ، أوروغواي ، أوكرانيا ، ايران )جمهورية - الاسلامية( ، ايطاليا ، باراغواي ، باكستان ، البرازيل ، البرتغال ، بلجيكا ، بنما ، بوركينا فاصو ، بولندا ، بوليفيا ، بيرو ، بيلاروس ، تايلند ، تركيا ، تونس ، الجماهيرية العربية الليبية ، الجمهورية العربية السورية ، جمهورية كوريا ، جنوب افريقيا ، جورجيا ، الدانمرك ، سلوفاكيا ، السودان ، السويد ، سويسرا ، شيلي ، الصين ، غواتيمالا ، فرنسا ، الفلبين ، فنزويلا ، فنلندا ، فييت نام ، الكرسي الرسولي ، كرواتيا ، كندا ، كوبا ، كوستاريكا ، كولومبيا ، لبنان ، مالطة ، مصر ، المغرب ، المكسيك ، المملكة العربية السعودية ، المملكة المتحدة لبريطانيا العظمى وايرلندا الشمالية ، النرويج ، النمسا ، نيجيريا ، الهند ، هنغاريا ، هولندا ، الولايات المتحدة الأمريكية ، اليابان ، اليونان .",
+          "reasons": [
+            "too_long"
+          ]
+        },
+        {
+          "pair_id": "000555f11cb60de7196af99634bd113398080da67370dbb4b7a3cfc82c900107",
+          "raw_source": "Afghanistan, Algeria, Angola, Antigua and Barbuda, Argentina, Azerbaijan, Bahamas, Bahrain, Bangladesh, Barbados, Belarus, Belize, Benin, Bhutan, Bolivia, Botswana, Brazil, Brunei Darussalam, Burkina Faso, Cambodia, Cape Verde, Central African Republic, Chile, China, Comoros, Congo, Costa Rica, Cuba, Cyprus, Democratic People &apos; s Republic of Korea, Democratic Republic of the Congo, Djibouti, Dominican Republic, Ecuador, Egypt, El Salvador, Eritrea, Ethiopia, Fiji, Gabon, Ghana, Guinea, Guyana, Haiti, Honduras, India, Indonesia, Iran (Islamic Republic of), Iraq, Jamaica, Jordan, Kazakhstan, Kenya, Kuwait, Kyrgyzstan, Lao People &apos; s Democratic Republic, Lebanon, Lesotho, Liberia, Libyan Arab Jamahiriya, Malawi, Malaysia, Maldives, Mali, Malta, Mauritania, Mauritius, Mexico, Morocco, Mozambique, Myanmar, Namibia, Nepal, Nicaragua, Niger, Nigeria, Oman, Pakistan, Panama, Paraguay, Philippines, Qatar, Saint Lucia, Saint Vincent and the Grenadines, Saudi Arabia, Senegal, Sierra Leone, Singapore, Somalia, South Africa, Sri Lanka, Sudan, Suriname, Swaziland, Syrian Arab Republic, Tajikistan, Togo, Trinidad and Tobago, Tunisia, Turkey, Uganda, United Arab Emirates, United Republic of Tanzania, Uruguay, Uzbekistan, Venezuela (Bolivarian Republic of), Viet Nam, Yemen, Zambia, Zimbabwe",
+          "raw_target": "أفغانستان، الجزائر، أنغولا، أنتيغوا وبربودا، الأرجنتين، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بليز، بنن، بوتان، بوليفيا، بوتسوانا، البرازيل، بروني دار السلام، بوركينا فاسو، كمبوديا، الرأس الأخضر، جمهورية أفريقيا الوسطى، شيلي، الصين، جزر القمر، الكونغو، كوستاريكا، كوبا، قبرص، جمهورية كوريا الشعبية الديمقراطية، جمهورية الكونغو الديمقراطية، جيبوتي، الجمهورية الدومينيكية، إكوادور، مصر، السلفادور، إريتريا، إثيوبيا، فيجي، غابون، غانا، غينيا، غيانا، هايتي، هندوراس، الهند، إندونيسيا، إيران (جمهورية - الإسلامية)، العراق، جامايكا، الأردن، كازاخستان، كينيا، الكويت، قيرغيزستان، جمهورية لاو الديمقراطية الشعبية، لبنان، ليسوتو، ليبريا، الجماهيرية العربية الليبية، ملاوي، ماليزيا، ملديف، مالي، مالطة، موريتانيا، موريشيوس، المكسيك، المغرب، موزامبيق، ميانمار، ناميبيا، نيبال، نيكاراغوا، النيجر، نيجيريا، عمان، باكستان، بنما، باراغواي، الفلبين، قطر، سانت لوسيا، سانت فنسنت وجزر غرينادين، المملكة العربية السعودية، السنغال، سيراليون، سنغافورة، الصومال، جنوب أفريقيا، سري لانكا، السودان، سورينام، سوازيلند، الجمهورية العربية السورية، طاجيكستان، توغو، ترينيداد وتوباغو، تونس، تركيا، أوغندا، الإمارات العربية المتحدة، جمهورية تنزانيا المتحدة، أوروغواي، أوزبكستان، فنزويلا (جمهورية - البوليفارية)، فييت نام، اليمن، زامبيا، زمبابوي",
+          "source": "Afghanistan, Algeria, Angola, Antigua and Barbuda, Argentina, Azerbaijan, Bahamas, Bahrain, Bangladesh, Barbados, Belarus, Belize, Benin, Bhutan, Bolivia, Botswana, Brazil, Brunei Darussalam, Burkina Faso, Cambodia, Cape Verde, Central African Republic, Chile, China, Comoros, Congo, Costa Rica, Cuba, Cyprus, Democratic People ' s Republic of Korea, Democratic Republic of the Congo, Djibouti, Dominican Republic, Ecuador, Egypt, El Salvador, Eritrea, Ethiopia, Fiji, Gabon, Ghana, Guinea, Guyana, Haiti, Honduras, India, Indonesia, Iran (Islamic Republic of), Iraq, Jamaica, Jordan, Kazakhstan, Kenya, Kuwait, Kyrgyzstan, Lao People ' s Democratic Republic, Lebanon, Lesotho, Liberia, Libyan Arab Jamahiriya, Malawi, Malaysia, Maldives, Mali, Malta, Mauritania, Mauritius, Mexico, Morocco, Mozambique, Myanmar, Namibia, Nepal, Nicaragua, Niger, Nigeria, Oman, Pakistan, Panama, Paraguay, Philippines, Qatar, Saint Lucia, Saint Vincent and the Grenadines, Saudi Arabia, Senegal, Sierra Leone, Singapore, Somalia, South Africa, Sri Lanka, Sudan, Suriname, Swaziland, Syrian Arab Republic, Tajikistan, Togo, Trinidad and Tobago, Tunisia, Turkey, Uganda, United Arab Emirates, United Republic of Tanzania, Uruguay, Uzbekistan, Venezuela (Bolivarian Republic of), Viet Nam, Yemen, Zambia, Zimbabwe",
+          "target": "أفغانستان، الجزائر، أنغولا، أنتيغوا وبربودا، الأرجنتين، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بليز، بنن، بوتان، بوليفيا، بوتسوانا، البرازيل، بروني دار السلام، بوركينا فاسو، كمبوديا، الرأس الأخضر، جمهورية أفريقيا الوسطى، شيلي، الصين، جزر القمر، الكونغو، كوستاريكا، كوبا، قبرص، جمهورية كوريا الشعبية الديمقراطية، جمهورية الكونغو الديمقراطية، جيبوتي، الجمهورية الدومينيكية، إكوادور، مصر، السلفادور، إريتريا، إثيوبيا، فيجي، غابون، غانا، غينيا، غيانا، هايتي، هندوراس، الهند، إندونيسيا، إيران (جمهورية - الإسلامية)، العراق، جامايكا، الأردن، كازاخستان، كينيا، الكويت، قيرغيزستان، جمهورية لاو الديمقراطية الشعبية، لبنان، ليسوتو، ليبريا، الجماهيرية العربية الليبية، ملاوي، ماليزيا، ملديف، مالي، مالطة، موريتانيا، موريشيوس، المكسيك، المغرب، موزامبيق، ميانمار، ناميبيا، نيبال، نيكاراغوا، النيجر، نيجيريا، عمان، باكستان، بنما، باراغواي، الفلبين، قطر، سانت لوسيا، سانت فنسنت وجزر غرينادين، المملكة العربية السعودية، السنغال، سيراليون، سنغافورة، الصومال، جنوب أفريقيا، سري لانكا، السودان، سورينام، سوازيلند، الجمهورية العربية السورية، طاجيكستان، توغو، ترينيداد وتوباغو، تونس، تركيا، أوغندا، الإمارات العربية المتحدة، جمهورية تنزانيا المتحدة، أوروغواي، أوزبكستان، فنزويلا (جمهورية - البوليفارية)، فييت نام، اليمن، زامبيا، زمبابوي",
+          "reasons": [
+            "too_long"
+          ]
+        },
+        {
+          "pair_id": "000d8775e8512c851a44a9644ea727f986420c41b7ff3e4701d6c9931360a008",
+          "raw_source": "The General Assembly heard statements by H.E. Mr. Nguyen Tat Thanh, Chairman of the Delegation of Viet Nam; H.E. Mr. Daniele Bodini, Chairman of the Delegation of San Marino; H.E. Mr. Amir Muharemi, Chairman of the Delegation of Croatia; H.E. Mr. Yusupha Kah, Permanent Secretary, Department of State for the Interior of the Gambia; H.E. Mr. Wang Guangya, Chairman of the Delegation of China; H.E. Mr. Alexei Tulbure, Chairman of the Delegation of the Republic of Moldova; H.E. Mr. Irakli Alasania, Chairman of the Delegation of Georgia; H.E. Mrs. Fekitamoeloa `Utoikamanu, Chairperson of the Delegation of Tonga; H.E. Mr. Collin Beck, Chairman of the Delegation of the Solomon Islands; H.E. Mr. Andreas Mavroyiannis, Chairman of the Delegation of Cyprus; H.E. Mr. Dusan Bella, Chairman of the Delegation of Slovakia; H.E. Mr. Ismael Abraão Gaspar Martins, Chairman of the Delegation of Angola; H.E. Mr. Johan C. Verbeke, Chairman of the Delegation of Belgium; H.E. Ms. Rosemary Banks, Chairperson of the Delegation of New Zealand; H.E. Mr. Sohail Hernández, Chairman of the Delegation of the Bolivarian Republic of Venezuela; H.E. Madhu Raman Acharya, Chairman of the Delegation of Nepal; H.E. Mr. Hjàlmar Hannesson, Chairman of the Delegation of Iceland; H.E. Mr. Javad Amin Mansour, Chairman of the Delegation of the Islamic Republic of Iran; H.E. Mr. Aboubacar Diallo, Chairman of the Delegation of Guinea; H.E. Mr. Abdulla Al Araimi, Chairman of the Delegation of Oman; H.E. Mr. Abdalmahmood Abdalhaleem Mohamad, Chairman of the Delegation of the Sudan; H.E. Mr. Atoki Ileka, Chairman of the Delegation of the Democratic Republic of the Congo; H.E. Mr. Ibrahim Sesay, Chairman of the Delegation of Sierra Leone; H.E. Mr. Pascal Gayama, Chairman of the Delegation of Congo; H.E. Mr. George Olago Owuor, Chairman of the Delegation of Kenya; H.E. Mr. Paul Badji, Chairman of the Delegation of Senegal; and H.E. Bishop Nicholas Di Marzio, Chairman of the Observer Delegation of the Observer State of the Holy See.",
+          "raw_target": "واستمعت الجمعية العامة إلى بيانات أدلى بها سعادة السيد نغوين تات ثان، رئيس وفد فيت نام؛ وسعادة السيد دانييل بوديني، رئيس وفد سان مارينو؛ وسعادة السيد أمير موهاريمي، رئيس وفد كرواتيا؛ وسعادة السيد يوسوفا كاه، وزير الدولة الدائم بوزارة الداخلية في غامبيا؛ وسعادة السيد وانغ غيونغا، رئيس وفد الصين؛ وسعادة السيد أليكسي تولبور، رئيس وفد جمهورية مولدوفا؛ وسعادة السيد إيراكلي ألسانيا، رئيس وفد جورجيا؛ وسعادة السيدة فيكيتامولا يوتواكامانو، رئيسة وفد تونغا؛ وسعادة السيد كولين بيك، رئيس وفد جزر سليمان؛ وسعادة السيد أندرياس مافرويانيس، رئيس وفد قبرص؛ وسعادة السيد دوسان بيلا، رئيس وفد سلوفاكيا؛ وسعادة السيد اسماعيل أبراو غاسبار مارتينز، رئيس وفد أنغولا؛ وسعادة السيد جوهان فيربيك، رئيس وفد بلجيكا؛ وسعادة السيدة روز ماري بانكس، رئيسة وفد نيوزيلند؛ وسعادة السيد سهيل هيرناندز، رئيس وفد جمهورية فنـزويلا البوليفارية؛ وسعادة السيد مادهو رامان أشاريا، رئيس وفد نيبال؛ وسعادة السيد هاجالمار هانيسون، رئيس وفد آيسلندا ؛ وسعادة السيد جافاد أمين منصور، رئيس وفد جمهورية إيران الإسلامية؛ وسعادة السيد أبو بكر ديالو، رئيس وفد غينيا؛ وسعادة السيد عبد الله العريمي، رئيس وفد عمان؛ وسعادة السيد عبد المحمود عبد الحليم محمد، رئيس وفد السودان؛ وسعادة السيد أتوكي إليكا، رئيس وفد جمهورية الكونغو الديمقراطية؛ وسعادة السيد إبراهيم سيساي، رئيس وفد سيرا ليون؛ وسعادة السيد باسكال غاياما، رئيس وفد الكونغو؛ وسعادة السيد جورج أولاغو أوور، رئيس وفد كينيا؛ وسعادة السيد بول باجي، رئيس وفد السنغال؛ وسعادة المطران نيكولاس دي مارزيو، رئيس وفد الدولة المراقبة عن الكرسي الرسولي؛",
+          "source": "The General Assembly heard statements by H.E. Mr. Nguyen Tat Thanh, Chairman of the Delegation of Viet Nam; H.E. Mr. Daniele Bodini, Chairman of the Delegation of San Marino; H.E. Mr. Amir Muharemi, Chairman of the Delegation of Croatia; H.E. Mr. Yusupha Kah, Permanent Secretary, Department of State for the Interior of the Gambia; H.E. Mr. Wang Guangya, Chairman of the Delegation of China; H.E. Mr. Alexei Tulbure, Chairman of the Delegation of the Republic of Moldova; H.E. Mr. Irakli Alasania, Chairman of the Delegation of Georgia; H.E. Mrs. Fekitamoeloa `Utoikamanu, Chairperson of the Delegation of Tonga; H.E. Mr. Collin Beck, Chairman of the Delegation of the Solomon Islands; H.E. Mr. Andreas Mavroyiannis, Chairman of the Delegation of Cyprus; H.E. Mr. Dusan Bella, Chairman of the Delegation of Slovakia; H.E. Mr. Ismael Abraão Gaspar Martins, Chairman of the Delegation of Angola; H.E. Mr. Johan C. Verbeke, Chairman of the Delegation of Belgium; H.E. Ms. Rosemary Banks, Chairperson of the Delegation of New Zealand; H.E. Mr. Sohail Hernández, Chairman of the Delegation of the Bolivarian Republic of Venezuela; H.E. Madhu Raman Acharya, Chairman of the Delegation of Nepal; H.E. Mr. Hjàlmar Hannesson, Chairman of the Delegation of Iceland; H.E. Mr. Javad Amin Mansour, Chairman of the Delegation of the Islamic Republic of Iran; H.E. Mr. Aboubacar Diallo, Chairman of the Delegation of Guinea; H.E. Mr. Abdulla Al Araimi, Chairman of the Delegation of Oman; H.E. Mr. Abdalmahmood Abdalhaleem Mohamad, Chairman of the Delegation of the Sudan; H.E. Mr. Atoki Ileka, Chairman of the Delegation of the Democratic Republic of the Congo; H.E. Mr. Ibrahim Sesay, Chairman of the Delegation of Sierra Leone; H.E. Mr. Pascal Gayama, Chairman of the Delegation of Congo; H.E. Mr. George Olago Owuor, Chairman of the Delegation of Kenya; H.E. Mr. Paul Badji, Chairman of the Delegation of Senegal; and H.E. Bishop Nicholas Di Marzio, Chairman of the Observer Delegation of the Observer State of the Holy See.",
+          "target": "واستمعت الجمعية العامة إلى بيانات أدلى بها سعادة السيد نغوين تات ثان، رئيس وفد فيت نام؛ وسعادة السيد دانييل بوديني، رئيس وفد سان مارينو؛ وسعادة السيد أمير موهاريمي، رئيس وفد كرواتيا؛ وسعادة السيد يوسوفا كاه، وزير الدولة الدائم بوزارة الداخلية في غامبيا؛ وسعادة السيد وانغ غيونغا، رئيس وفد الصين؛ وسعادة السيد أليكسي تولبور، رئيس وفد جمهورية مولدوفا؛ وسعادة السيد إيراكلي ألسانيا، رئيس وفد جورجيا؛ وسعادة السيدة فيكيتامولا يوتواكامانو، رئيسة وفد تونغا؛ وسعادة السيد كولين بيك، رئيس وفد جزر سليمان؛ وسعادة السيد أندرياس مافرويانيس، رئيس وفد قبرص؛ وسعادة السيد دوسان بيلا، رئيس وفد سلوفاكيا؛ وسعادة السيد اسماعيل أبراو غاسبار مارتينز، رئيس وفد أنغولا؛ وسعادة السيد جوهان فيربيك، رئيس وفد بلجيكا؛ وسعادة السيدة روز ماري بانكس، رئيسة وفد نيوزيلند؛ وسعادة السيد سهيل هيرناندز، رئيس وفد جمهورية فنزويلا البوليفارية؛ وسعادة السيد مادهو رامان أشاريا، رئيس وفد نيبال؛ وسعادة السيد هاجالمار هانيسون، رئيس وفد آيسلندا ؛ وسعادة السيد جافاد أمين منصور، رئيس وفد جمهورية إيران الإسلامية؛ وسعادة السيد أبو بكر ديالو، رئيس وفد غينيا؛ وسعادة السيد عبد الله العريمي، رئيس وفد عمان؛ وسعادة السيد عبد المحمود عبد الحليم محمد، رئيس وفد السودان؛ وسعادة السيد أتوكي إليكا، رئيس وفد جمهورية الكونغو الديمقراطية؛ وسعادة السيد إبراهيم سيساي، رئيس وفد سيرا ليون؛ وسعادة السيد باسكال غاياما، رئيس وفد الكونغو؛ وسعادة السيد جورج أولاغو أوور، رئيس وفد كينيا؛ وسعادة السيد بول باجي، رئيس وفد السنغال؛ وسعادة المطران نيكولاس دي مارزيو، رئيس وفد الدولة المراقبة عن الكرسي الرسولي؛",
+          "reasons": [
+            "too_long"
+          ]
+        },
+        {
+          "pair_id": "0001bb6afd89365d207f2b6a660c63c5edde3591a21bb4ddd208be4454b0f24b",
+          "raw_source": "(b) Department for Policy Coordination and Sustainable Development (DPCSD)This Department has prepared for consideration by the Commission on Science and Technology for Development at its second session a separate report on the progress achieved and problems encountered in the application of science and technology for sustainable development (E/CN.16/1995/12).",
+          "raw_target": ")ب( إدارة تنسيق السياسات والتنمية المستدامة)١(",
+          "source": "(b) Department for Policy Coordination and Sustainable Development (DPCSD)This Department has prepared for consideration by the Commission on Science and Technology for Development at its second session a separate report on the progress achieved and problems encountered in the application of science and technology for sustainable development (E/CN.16/1995/12).",
+          "target": ")ب( إدارة تنسيق السياسات والتنمية المستدامة)١(",
+          "reasons": [
+            "length_ratio"
+          ]
+        },
+        {
+          "pair_id": "00075ece2687b945e6b9e146ab72f5c3e13ed5c01895b2c3b17ddcc7a21bdf75",
+          "raw_source": "1.25 [old paragraph 1.24] Indicators of achievement would be the extent to which the Special Committee is satisfied with services provided to enable it to discharge its mandate; the increase in number of requests for information on decolonization; and the sustained assistance from specialized agencies and institutions associated with the United Nations provided to the Non-Self-Governing Territories. [changes derived from table 3.16 of the budget, as approved by the General Assembly in its resolution 56/253]",
+          "raw_target": "1-25 [الفقرة 1-24 سابقا] تشمل مؤشرات الإنجاز",
+          "source": "1.25 [old paragraph 1.24] Indicators of achievement would be the extent to which the Special Committee is satisfied with services provided to enable it to discharge its mandate; the increase in number of requests for information on decolonization; and the sustained assistance from specialized agencies and institutions associated with the United Nations provided to the Non-Self-Governing Territories. [changes derived from table 3.16 of the budget, as approved by the General Assembly in its resolution 56/253]",
+          "target": "1-25 [الفقرة 1-24 سابقا] تشمل مؤشرات الإنجاز",
+          "reasons": [
+            "length_ratio"
+          ]
+        },
+        {
+          "pair_id": "00079259683dddd970cf6a5819fc4b416d75b40b21d78e9da542e32651e1cfcb",
+          "raw_source": "The voting was as follows:The delegation of Zambia subsequently indicated that had it been present it would have voted in favour of the draft resolution, and the delegation of Andorra indicated that had it been present it would have abstained.",
+          "raw_target": "وكانت نتيجة التصويت كما يلي)١(:",
+          "source": "The voting was as follows:The delegation of Zambia subsequently indicated that had it been present it would have voted in favour of the draft resolution, and the delegation of Andorra indicated that had it been present it would have abstained.",
+          "target": "وكانت نتيجة التصويت كما يلي)١(:",
+          "reasons": [
+            "length_ratio"
+          ]
+        },
+        {
+          "pair_id": "000442ad698019e760abd512ef3e1782c8d07ac9e045514b7f96b8fb5d3ac5d2",
+          "raw_source": "It had also noted ITC &apos; s contribution to the United Nations medium-term plan for the period 1998-2001.",
+          "raw_target": "كما أحاط علما بمساهمة مركز التجارة الدولية في خطة اﻷمم المتحدة المتوسطة اﻷجل للفترة ٨٩٩١-١٠٠٢.",
+          "source": "It had also noted ITC ' s contribution to the United Nations medium-term plan for the period 1998-2001.",
+          "target": "كما أحاط علما بمساهمة مركز التجارة الدولية في خطة الأمم المتحدة المتوسطة الأجل للفترة ٨٩٩١-١٠٠٢.",
+          "reasons": [
+            "disjoint_years"
+          ]
+        },
+        {
+          "pair_id": "00080937dd706c5eb919725d879e78898895fd3d9bc34cb4731f9e68c7106da5",
+          "raw_source": "Working Capital Fund for the biennium 2000-2001.",
+          "raw_target": "صندوق رأس المال المتداول لفترة السنتين ٠٠٠٢ - ١٠٠٢ .",
+          "source": "Working Capital Fund for the biennium 2000-2001.",
+          "target": "صندوق رأس المال المتداول لفترة السنتين ٠٠٠٢ - ١٠٠٢ .",
+          "reasons": [
+            "disjoint_years"
+          ]
+        },
+        {
+          "pair_id": "000a651c8973fa8e5b38b169996d24364f1be8752ed224a45e9df57be9dd8b36",
+          "raw_source": "The extrabudgetary resources for the biennium 2000–2001 are estimated at $8,920,100.",
+          "raw_target": "وتقدر الموارد الخارجة عن الميزانية لفترة السنتين ٠٠٠٢-١٠٠٢ بمبلغ ٠٠١ ٠٢٩ ٨ دوﻻر.",
+          "source": "The extrabudgetary resources for the biennium 2000–2001 are estimated at $8,920,100.",
+          "target": "وتقدر الموارد الخارجة عن الميزانية لفترة السنتين ٠٠٠٢-١٠٠٢ بمبلغ ٠٠١ ٠٢٩ ٨ دولار.",
+          "reasons": [
+            "disjoint_years"
+          ]
+        },
+        {
+          "pair_id": "001831f5e25f85217d84b27f831b94d316f6f7be190cf3fa3b722a09653dea5d",
+          "raw_source": "كما تم تهديد الأطباء والممرضات، وتم اغتيال بعض الكوادر الطبية المهمة في وزارة الصحة، وتم خطف عدد من الممرضات واغتصابهن وقتلهن بعد الاغتصاب.",
+          "raw_target": "كما تم تهديد الأطباء والممرضات، وتم اغتيال بعض الكوادر الطبية المهمة في وزارة الصحة، وتم خطف عدد من الممرضات واغتصابهن وقتلهن بعد الاغتصاب.",
+          "source": "كما تم تهديد الأطباء والممرضات، وتم اغتيال بعض الكوادر الطبية المهمة في وزارة الصحة، وتم خطف عدد من الممرضات واغتصابهن وقتلهن بعد الاغتصاب.",
+          "target": "كما تم تهديد الأطباء والممرضات، وتم اغتيال بعض الكوادر الطبية المهمة في وزارة الصحة، وتم خطف عدد من الممرضات واغتصابهن وقتلهن بعد الاغتصاب.",
+          "reasons": [
+            "wrong_source_script",
+            "identical_sides"
+          ]
+        },
+        {
+          "pair_id": "002d2f5c46066841c286f008ff2b3abe10ac5fb7c95267875399f9815e32ab5e",
+          "raw_source": "الفقرات (41.42.43.E.5) حول الادعاءات المتعلقة بتجاوزات حرية التعبير والرأي:",
+          "raw_target": "الفقرات (41-42--43 E5) حول الادعاءات المتعلقة بتجاوزات حرية التعبير والرأي:",
+          "source": "الفقرات (41.42.43.E.5) حول الادعاءات المتعلقة بتجاوزات حرية التعبير والرأي:",
+          "target": "الفقرات (41-42--43 E5) حول الادعاءات المتعلقة بتجاوزات حرية التعبير والرأي:",
+          "reasons": [
+            "wrong_source_script"
+          ]
+        },
+        {
+          "pair_id": "0047a34957c8c5bfcc8e11de61b18c60d8174e21121752eec63b58ff79fd084a",
+          "raw_source": "واقترحت المشاركة البناءة من خلال تقديم مقترحات ملموسة وعملية فيما يتعلق بقضايا مثل دور الإجراءات الخاصة في الإنذار المبكر، والاستجابة السريعة للحالات العاجلة وحالات الانتهاكات الجسيمة لحقوق الإنسان، وشددت على تعزيز الحوارات التفاعلية ومتابعة المجلس لعمل الإجراءات الخاصة.",
+          "raw_target": "واقترحت المشاركة البناءة من خلال تقديم مقترحات ملموسة وعملية فيما يتعلق بقضايا مثل دور الإجراءات الخاصة في الإنذار المبكر، والاستجابة السريعة للحالات العاجلة وحالات الانتهاكات الجسيمة لحقوق الإنسان، وشددت على تعزيز الحوارات التفاعلية ومتابعة المجلس لعمل الإجراءات الخاصة.",
+          "source": "واقترحت المشاركة البناءة من خلال تقديم مقترحات ملموسة وعملية فيما يتعلق بقضايا مثل دور الإجراءات الخاصة في الإنذار المبكر، والاستجابة السريعة للحالات العاجلة وحالات الانتهاكات الجسيمة لحقوق الإنسان، وشددت على تعزيز الحوارات التفاعلية ومتابعة المجلس لعمل الإجراءات الخاصة.",
+          "target": "واقترحت المشاركة البناءة من خلال تقديم مقترحات ملموسة وعملية فيما يتعلق بقضايا مثل دور الإجراءات الخاصة في الإنذار المبكر، والاستجابة السريعة للحالات العاجلة وحالات الانتهاكات الجسيمة لحقوق الإنسان، وشددت على تعزيز الحوارات التفاعلية ومتابعة المجلس لعمل الإجراءات الخاصة.",
+          "reasons": [
+            "wrong_source_script",
+            "identical_sides"
+          ]
+        },
+        {
+          "pair_id": "0610b51ec1484e87b5f2d92344895aa45bd0ed1bd51205a0987a298c732e02e3",
+          "raw_source": "Recalling its previous decisions regarding the fact that, in order to meet the expenditures caused by the Observer Mission and the Assistance Mission, a different procedure is required from the one applied to meet _",
+          "raw_target": "ـ",
+          "source": "Recalling its previous decisions regarding the fact that, in order to meet the expenditures caused by the Observer Mission and the Assistance Mission, a different procedure is required from the one applied to meet _",
+          "target": "",
+          "reasons": [
+            "missing_or_empty",
+            "too_short",
+            "wrong_target_script"
+          ]
+        },
+        {
+          "pair_id": "1ee6407ddc4d00aa2e826c9fb65e3ef67b27be65a4b8537291d71544df5a1e21",
+          "raw_source": "Author &apos; s signature: _",
+          "raw_target": "ـ",
+          "source": "Author ' s signature: _",
+          "target": "",
+          "reasons": [
+            "missing_or_empty",
+            "too_short",
+            "wrong_target_script"
+          ]
+        },
+        {
+          "pair_id": "37589e9bb906e3bc099255f3a0593eab00c41d3386c465aa52039bfa276e7ea4",
+          "raw_source": "_ to the United Nations",
+          "raw_target": "ـ",
+          "source": "_ to the United Nations",
+          "target": "",
+          "reasons": [
+            "missing_or_empty",
+            "too_short",
+            "wrong_target_script"
+          ]
+        }
+      ]
+    },
+    "filter_counts": {
+      "candidates": 17502849,
+      "quarantine": 2541629
+    },
+    "raw_files_saved": 0,
+    "deduplication_counts": {
+      "candidates": 17502849,
+      "unique_pairs": 15025491,
+      "unique_sources": 14167637,
+      "unique_targets": 13951991
+    },
+    "source_inventory": {
+      "dataset": "Helsinki-NLP/un_pc",
+      "revision": "99a0348ce711ec6b30d5f18d70c0d30c971011c7",
+      "expected_rows": 20044478,
+      "files": [
+        {
+          "path": "ar-en/train-00000-of-00017.parquet",
+          "size": 211610711,
+          "upstream_sha256": "53481fc80545949233bfe0bd8eea2ec8ad9ea19553930fb63dafa6299bfac6df",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00000-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00001-of-00017.parquet",
+          "size": 212547733,
+          "upstream_sha256": "4e9f88fa3ef6ee9409db31d68580ceae06f59015e70960628ededd23c414e19a",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00001-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00002-of-00017.parquet",
+          "size": 215800424,
+          "upstream_sha256": "72da0f8ef88337188884744cba71734207887fcb5a173a34b97e82581e1bf564",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00002-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00003-of-00017.parquet",
+          "size": 211588122,
+          "upstream_sha256": "fcebfdefc8637b3e366128c26577e191c8e49cdadc4f0d03041303237603081b",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00003-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00004-of-00017.parquet",
+          "size": 210202956,
+          "upstream_sha256": "8cf6996ce11de6d6cda3c364a2bbc9767c59c4fd4d4a2e692845504cc73e0c6b",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00004-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00005-of-00017.parquet",
+          "size": 215468595,
+          "upstream_sha256": "3dd24e0eaa02843542f9d4732c6026068fbab71bf60a01d94210c0827f015cf8",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00005-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00006-of-00017.parquet",
+          "size": 212635824,
+          "upstream_sha256": "a6f8f73ab56167690f2fa0c03f79b86b493c296094711e2036fe9ffe43e1fbf2",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00006-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00007-of-00017.parquet",
+          "size": 211460466,
+          "upstream_sha256": "8ca4e63ddac23ed4a5aa2511eba98c077b02ce1b3b18b0f9926515be1d226edf",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00007-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00008-of-00017.parquet",
+          "size": 211614465,
+          "upstream_sha256": "197cd9df6f9bdca142d0640c81e7320d8134c5ba46ddb8167e3a74dd11bbbfe7",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00008-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00009-of-00017.parquet",
+          "size": 211746186,
+          "upstream_sha256": "3184ec78a0fc142bcfaa07957eafd04008793039aeb608711300faa7ad2126cc",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00009-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00010-of-00017.parquet",
+          "size": 213278018,
+          "upstream_sha256": "50b4d71a33c347cdcb7d885e51e3b4b9171bc831313ff206817ab064f8d7cd53",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00010-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00011-of-00017.parquet",
+          "size": 215458484,
+          "upstream_sha256": "6d004e0c769a57aa22c5d1dd06a7f74c5a5f593218e72062204f4ef2316abfb7",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00011-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00012-of-00017.parquet",
+          "size": 216888214,
+          "upstream_sha256": "08d5fac18ff83a0dd09597b559419bdd3be2f7ec8d2d4e2b5b085099b8825fcd",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00012-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00013-of-00017.parquet",
+          "size": 215717061,
+          "upstream_sha256": "ee17c828ba9a5f8c59b17a662fc24b5b56c524cdbbee3c66d11998db6f7a894a",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00013-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00014-of-00017.parquet",
+          "size": 214325199,
+          "upstream_sha256": "4e937e0df376f448550cd5d0c456a88076b1a43764b5f96acf9b6eb726bd713d",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00014-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00015-of-00017.parquet",
+          "size": 219313849,
+          "upstream_sha256": "8973ed753ac00e7e18d7e62a0159da0fc320718db5432350102d98090f0dd9c8",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00015-of-00017.parquet"
+        },
+        {
+          "path": "ar-en/train-00016-of-00017.parquet",
+          "size": 218721955,
+          "upstream_sha256": "bb2ab171d01f852991655df64901e0b6a2bbd523d366a87e64409fe0b13eeead",
+          "url": "https://huggingface.co/datasets/Helsinki-NLP/un_pc/resolve/99a0348ce711ec6b30d5f18d70c0d30c971011c7/ar-en/train-00016-of-00017.parquet"
+        }
+      ]
+    },
+    "supplement": {
+      "schema_version": 1,
+      "status": "structurally_validated_not_human_reviewed",
+      "provenance": "Assistant-authored synthetic EN to MSA pairs",
+      "source_files_sha256": {
+        "seed_general.json": "0c2e92f6202e966b841bd447ac856c9022bfe34a470a412214c064f17fc03b26",
+        "seed_holdouts.json": "fdff638bc7c300b5c60eed515d4c79bb42cc827242e4ac82976b9c1901c6cc0b",
+        "seed_patterns.json": "65cf70f92007ed497bfc588b6343ab3845a34843c84ea303f8752ae478253a16"
+      },
+      "input_counts": {
+        "train": 228,
+        "validation": 36,
+        "test": 36
+      },
+      "counts": {
+        "train": 228,
+        "validation": 36,
+        "test": 36
+      },
+      "quarantined_pairs": 0,
+      "quarantine_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "groups": {
+        "train": [
+          "appointments",
+          "basic_needs",
+          "basic_questions",
+          "commands",
+          "daily_routine",
+          "directions",
+          "education",
+          "family_home",
+          "feelings",
+          "formal_communication",
+          "future_plans",
+          "greetings",
+          "health",
+          "hotel",
+          "introductions",
+          "negation",
+          "past_events",
+          "politeness",
+          "quantities",
+          "requests_permissions",
+          "restaurant",
+          "safety",
+          "shopping",
+          "simple_statements",
+          "technology",
+          "time_dates",
+          "transport",
+          "weather"
+        ],
+        "validation": [
+          "events",
+          "gardening",
+          "laundry",
+          "library",
+          "mail_delivery",
+          "sports"
+        ],
+        "test": [
+          "animals",
+          "beach",
+          "cooking",
+          "museum",
+          "recycling",
+          "repairs"
+        ]
+      },
+      "files_sha256": {
+        "train.parquet": "d77828a5026fe09f2a975bf617b084b21301122f832d7a10a216ffe9015807f7",
+        "validation.parquet": "3287076c922ed9ef8126a65f2ba5cf1dc8a8a743c07029460c91f534e664ff93",
+        "test.parquet": "1da48abd36fd218fed690fd80363baea6852f3ff86c9c8d6b8eca7ca5c2afcc6",
+        "un_rehearsal.parquet": "00e5ae052a443caba97cf0efd3b6cca97027f3bdac7987ff520a91b439647ab0"
+      },
+      "tokenizer_sha256": "df319b760ff50ed0237bc61f9450d85e82cb70932d303f512df44f01fb36169b",
+      "release_manifest_sha256": "e3bf69c5f975ec27703d0d68c5266716dc0b3678a3b37c039cd5ec26b4e04ce1",
+      "audit": {
+        "un_holdout_counts": {
+          "validation": 13874,
+          "test": 13882
+        },
+        "consumed_train_prefix": 240000,
+        "train_seed": 42,
+        "train_epoch": 0,
+        "shuffle_buffer": 4096,
+        "rehearsal_scanned_after_prefix": 4119,
+        "rehearsal_pairs": 4096,
+        "rehearsal_max_tokens": 128,
+        "scope": "Not a full UN training-corpus overlap audit; no semantic deduplication"
+      }
+    }
+  }
+}
