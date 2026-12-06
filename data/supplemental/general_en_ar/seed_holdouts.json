@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "provenance": "Assistant-authored synthetic pairs, not independently human-reviewed",
+  "target_register": "Modern Standard Arabic; unmarked speaker gender defaults to masculine",
+  "groups": [
+    {"id": "gardening", "domain": "gardening", "split": "validation", "pairs": [
+      ["The roses need more sunlight.", "تحتاج الورود إلى مزيد من ضوء الشمس."],
+      ["Water the plants every evening.", "اسق النباتات كل مساء."],
+      ["These seeds grow quickly.", "تنمو هذه البذور بسرعة."],
+      ["My neighbor planted a lemon tree.", "زرع جاري شجرة ليمون."],
+      ["The soil is too dry.", "التربة جافة جدا."],
+      ["We picked tomatoes from the garden.", "قطفنا الطماطم من الحديقة."]
+    ]},
+    {"id": "library", "domain": "library", "split": "validation", "pairs": [
+      ["You can borrow this novel for a week.", "يمكنك استعارة هذه الرواية لمدة أسبوع."],
+      ["Return the books to the front desk.", "أعد الكتب إلى مكتب الاستقبال."],
+      ["The reading room is on the second floor.", "تقع قاعة القراءة في الطابق الثاني."],
+      ["I need a library card.", "أحتاج إلى بطاقة مكتبة."],
+      ["The librarian helped me find a dictionary.", "ساعدني أمين المكتبة في العثور على قاموس."],
+      ["Please keep your voice down in the library.", "اخفض صوتك في المكتبة من فضلك."]
+    ]},
+    {"id": "events", "domain": "social_events", "split": "validation", "pairs": [
+      ["The concert was canceled because of the rain.", "ألغي الحفل الموسيقي بسبب المطر."],
+      ["We invited our neighbors to the wedding.", "دعونا جيراننا إلى حفل الزفاف."],
+      ["Her birthday party begins at six.", "تبدأ حفلة عيد ميلادها في السادسة."],
+      ["The guests are waiting in the hall.", "ينتظر الضيوف في القاعة."],
+      ["Bring your invitation with you.", "أحضر دعوتك معك."],
+      ["The festival lasts for three days.", "يستمر المهرجان ثلاثة أيام."]
+    ]},
+    {"id": "laundry", "domain": "laundry", "split": "validation", "pairs": [
+      ["Wash the white shirts separately.", "اغسل القمصان البيضاء بشكل منفصل."],
+      ["The washing machine is full.", "الغسالة ممتلئة."],
+      ["Hang the towels outside to dry.", "علق المناشف في الخارج لتجف."],
+      ["This sweater must be washed by hand.", "يجب غسل هذه السترة الصوفية يدويا."],
+      ["I cannot remove this stain.", "لا أستطيع إزالة هذه البقعة."],
+      ["Fold the clean clothes before putting them away.", "اطو الملابس النظيفة قبل تخزينها."]
+    ]},
+    {"id": "sports", "domain": "sports", "split": "validation", "pairs": [
+      ["Our team won the match.", "فاز فريقنا بالمباراة."],
+      ["The referee stopped the game.", "أوقف الحكم المباراة."],
+      ["She practices swimming twice a week.", "تتدرب على السباحة مرتين في الأسبوع."],
+      ["He scored a goal in the final minute.", "سجل هدفا في الدقيقة الأخيرة."],
+      ["The stadium was crowded.", "كان الملعب مزدحما."],
+      ["Wear comfortable shoes for the race.", "ارتد حذاء مريحا للسباق."]
+    ]},
+    {"id": "mail_delivery", "domain": "mail_delivery", "split": "validation", "pairs": [
+      ["The package arrived this morning.", "وصل الطرد هذا الصباح."],
+      ["Write the address clearly on the envelope.", "اكتب العنوان بوضوح على الظرف."],
+      ["I would like to send this letter abroad.", "أود إرسال هذه الرسالة إلى الخارج."],
+      ["The delivery driver could not find the house.", "لم يستطع سائق التوصيل العثور على المنزل."],
+      ["You can track your shipment online.", "يمكنك تتبع شحنتك عبر الإنترنت."],
+      ["This parcel requires a signature.", "يتطلب هذا الطرد توقيعا."]
+    ]},
+    {"id": "cooking", "domain": "cooking", "split": "test", "pairs": [
+      ["Add a little salt to the soup.", "أضف قليلا من الملح إلى الحساء."],
+      ["Cut the onions into small pieces.", "قطع البصل إلى قطع صغيرة."],
+      ["The bread is still in the oven.", "لا يزال الخبز في الفرن."],
+      ["Stir the sauce until it becomes thick.", "حرك الصلصة حتى تصبح كثيفة."],
+      ["Let the rice cook for fifteen minutes.", "اترك الأرز يطهى لمدة خمس عشرة دقيقة."],
+      ["We need fresh eggs for this recipe.", "نحتاج إلى بيض طازج لهذه الوصفة."]
+    ]},
+    {"id": "animals", "domain": "animals", "split": "test", "pairs": [
+      ["The cat is sleeping under the chair.", "تنام القطة تحت الكرسي."],
+      ["Our dog likes running in the park.", "يحب كلبنا الركض في الحديقة."],
+      ["A bird built a nest above the window.", "بنى طائر عشا فوق النافذة."],
+      ["The horse drank from the river.", "شرب الحصان من النهر."],
+      ["Do not feed the wild animals.", "لا تطعم الحيوانات البرية."],
+      ["The farmer takes care of the sheep.", "يعتني المزارع بالأغنام."]
+    ]},
+    {"id": "museum", "domain": "museum", "split": "test", "pairs": [
+      ["Photography is not allowed in this gallery.", "لا يسمح بالتصوير في هذا المعرض."],
+      ["The guide explained the history of the statue.", "شرح المرشد تاريخ التمثال."],
+      ["This painting is over a hundred years old.", "يبلغ عمر هذه اللوحة أكثر من مئة عام."],
+      ["The exhibition opens next month.", "يفتتح المعرض الشهر القادم."],
+      ["Children can enter the museum for free.", "يمكن للأطفال دخول المتحف مجانا."],
+      ["Please do not touch the ancient objects.", "يرجى عدم لمس القطع الأثرية."]
+    ]},
+    {"id": "repairs", "domain": "repairs", "split": "test", "pairs": [
+      ["The kitchen tap is leaking.", "صنبور المطبخ يسرب الماء."],
+      ["We called a plumber to fix the pipe.", "اتصلنا بسباك لإصلاح الأنبوب."],
+      ["This screw is too small.", "هذا البرغي صغير جدا."],
+      ["The mechanic checked the engine.", "فحص الميكانيكي المحرك."],
+      ["I need a ladder to reach the ceiling.", "أحتاج إلى سلم للوصول إلى السقف."],
+      ["The broken shelf has been replaced.", "تم استبدال الرف المكسور."]
+    ]},
+    {"id": "beach", "domain": "beach", "split": "test", "pairs": [
+      ["The waves are high today.", "الأمواج عالية اليوم."],
+      ["We walked along the shore at sunset.", "مشينا على الشاطئ عند غروب الشمس."],
+      ["The children built a castle in the sand.", "بنى الأطفال قلعة في الرمل."],
+      ["Swimming is prohibited beyond this point.", "تمنع السباحة بعد هذه النقطة."],
+      ["Leave your shoes beside the umbrella.", "اترك حذاءك بجانب المظلة."],
+      ["The sea looks calm this morning.", "يبدو البحر هادئا هذا الصباح."]
+    ]},
+    {"id": "recycling", "domain": "recycling", "split": "test", "pairs": [
+      ["Put the empty bottles in the green bin.", "ضع الزجاجات الفارغة في الحاوية الخضراء."],
+      ["Separate paper from plastic.", "افصل الورق عن البلاستيك."],
+      ["We reuse these bags when we go shopping.", "نعيد استخدام هذه الأكياس عندما نذهب للتسوق."],
+      ["The recycling truck comes every Thursday.", "تأتي شاحنة إعادة التدوير كل خميس."],
+      ["This container is made from recycled material.", "هذه الحاوية مصنوعة من مواد معاد تدويرها."],
+      ["Do not throw batteries in the regular rubbish.", "لا ترم البطاريات في القمامة العادية."]
+    ]}
+  ]
+}

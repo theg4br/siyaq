@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "provenance": "Assistant-authored synthetic pairs, not independently human-reviewed",
+  "target_register": "Modern Standard Arabic; unmarked speaker gender defaults to masculine",
+  "groups": [
+    {"id": "greetings", "domain": "conversation", "split": "train", "pairs": [
+      ["Hello.", "مرحبا."],
+      ["Good morning.", "صباح الخير."],
+      ["Good evening.", "مساء الخير."],
+      ["Good night.", "ليلة سعيدة."],
+      ["Goodbye.", "إلى اللقاء."],
+      ["How are you?", "كيف حالك؟"],
+      ["how are u", "كيف حالك؟"],
+      ["It is nice to meet you.", "يسرني لقاؤك."],
+      ["Welcome to our home.", "أهلا بك في منزلنا."],
+      ["See you later.", "أراك لاحقا."]
+    ]},
+    {"id": "politeness", "domain": "conversation", "split": "train", "pairs": [
+      ["Thank you.", "شكرا لك."],
+      ["Thank you very much.", "شكرا جزيلا لك."],
+      ["You are welcome.", "على الرحب والسعة."],
+      ["Please help me.", "ساعدني من فضلك."],
+      ["I am sorry.", "أنا آسف."],
+      ["Excuse me.", "معذرة."],
+      ["That is very kind of you.", "هذا لطف كبير منك."],
+      ["I appreciate your help.", "أقدر مساعدتك."],
+      ["Thanks for waiting.", "شكرا على الانتظار."],
+      ["Sorry for being late.", "أعتذر عن التأخر."]
+    ]},
+    {"id": "introductions", "domain": "conversation", "split": "train", "pairs": [
+      ["What is your name?", "ما اسمك؟"],
+      ["My name is Ali.", "اسمي علي."],
+      ["Her name is Amina.", "اسمها أمينة."],
+      ["I am from Egypt.", "أنا من مصر."],
+      ["Where are you from?", "من أين أنت؟"],
+      ["I speak English and Arabic.", "أتحدث الإنجليزية والعربية."],
+      ["I am learning Arabic.", "أتعلم العربية."],
+      ["This is my friend.", "هذا صديقي."]
+    ]},
+    {"id": "family_home", "domain": "home", "split": "train", "pairs": [
+      ["This is my brother.", "هذا أخي."],
+      ["This is my sister.", "هذه أختي."],
+      ["I live with my family.", "أعيش مع أسرتي."],
+      ["My mother is a teacher.", "أمي معلمة."],
+      ["My father is an engineer.", "أبي مهندس."],
+      ["Our house is near the school.", "منزلنا قريب من المدرسة."],
+      ["The children are in the garden.", "الأطفال في الحديقة."],
+      ["The kitchen window is open.", "نافذة المطبخ مفتوحة."]
+    ]},
+    {"id": "basic_needs", "domain": "daily_life", "split": "train", "pairs": [
+      ["I am hungry.", "أنا جائع."],
+      ["I am thirsty.", "أنا عطشان."],
+      ["I am tired.", "أنا متعب."],
+      ["I feel cold.", "أشعر بالبرد."],
+      ["I feel hot.", "أشعر بالحر."],
+      ["I need some rest.", "أحتاج إلى بعض الراحة."],
+      ["I need a glass of water.", "أحتاج إلى كوب من الماء."],
+      ["She needs help.", "هي بحاجة إلى مساعدة."]
+    ]},
+    {"id": "feelings", "domain": "daily_life", "split": "train", "pairs": [
+      ["I am happy today.", "أنا سعيد اليوم."],
+      ["She is sad.", "هي حزينة."],
+      ["He is worried about the exam.", "هو قلق بشأن الامتحان."],
+      ["I feel better now.", "أشعر بتحسن الآن."],
+      ["I am not sure.", "لست متأكدا."],
+      ["We are excited about the trip.", "نحن متحمسون للرحلة."],
+      ["The child is afraid of the dark.", "الطفل يخاف من الظلام."],
+      ["She is proud of her work.", "هي فخورة بعملها."]
+    ]},
+    {"id": "time_dates", "domain": "daily_life", "split": "train", "pairs": [
+      ["What time is it?", "كم الساعة؟"],
+      ["It is eight o'clock.", "الساعة الثامنة."],
+      ["Today is Monday.", "اليوم هو الاثنين."],
+      ["Tomorrow is a holiday.", "غدا يوم عطلة."],
+      ["The shop closes at six.", "يغلق المتجر في السادسة."],
+      ["I will be there in ten minutes.", "سأكون هناك خلال عشر دقائق."],
+      ["We arrived before noon.", "وصلنا قبل الظهر."],
+      ["The lesson lasts one hour.", "يستغرق الدرس ساعة واحدة."]
+    ]},
+    {"id": "weather", "domain": "environment", "split": "train", "pairs": [
+      ["The weather is nice today.", "الطقس جميل اليوم."],
+      ["It is raining outside.", "إنها تمطر في الخارج."],
+      ["The sky is clear.", "السماء صافية."],
+      ["It will be cold tonight.", "سيكون الجو باردا الليلة."],
+      ["The wind is strong.", "الرياح شديدة."],
+      ["Take an umbrella with you.", "خذ مظلة معك."],
+      ["The snow covers the road.", "يغطي الثلج الطريق."],
+      ["It was sunny yesterday.", "كان الجو مشمسا أمس."]
+    ]},
+    {"id": "directions", "domain": "travel", "split": "train", "pairs": [
+      ["Where is the nearest bus stop?", "أين أقرب موقف للحافلات؟"],
+      ["Turn left at the next street.", "انعطف يسارا عند الشارع التالي."],
+      ["Turn right after the bridge.", "انعطف يمينا بعد الجسر."],
+      ["Go straight ahead.", "اذهب إلى الأمام مباشرة."],
+      ["The bank is opposite the station.", "يقع البنك مقابل المحطة."],
+      ["Is the market far from here?", "هل السوق بعيد عن هنا؟"],
+      ["The entrance is on your right.", "المدخل على يمينك."],
+      ["We are on the wrong road.", "نحن على الطريق الخطأ."]
+    ]},
+    {"id": "transport", "domain": "travel", "split": "train", "pairs": [
+      ["I need a ticket to Cairo.", "أحتاج إلى تذكرة إلى القاهرة."],
+      ["When does the train leave?", "متى يغادر القطار؟"],
+      ["The bus is late.", "الحافلة متأخرة."],
+      ["This seat is empty.", "هذا المقعد فارغ."],
+      ["Please stop at the next station.", "توقف عند المحطة التالية من فضلك."],
+      ["We missed the last train.", "فاتنا القطار الأخير."],
+      ["How much is a return ticket?", "كم ثمن تذكرة الذهاب والعودة؟"],
+      ["The taxi is waiting outside.", "سيارة الأجرة تنتظر في الخارج."]
+    ]},
+    {"id": "shopping", "domain": "commerce", "split": "train", "pairs": [
+      ["How much does this cost?", "كم ثمن هذا؟"],
+      ["I would like to buy this book.", "أود شراء هذا الكتاب."],
+      ["Do you have a smaller size?", "هل لديكم مقاس أصغر؟"],
+      ["Can I pay by card?", "هل يمكنني الدفع بالبطاقة؟"],
+      ["The price is too high.", "السعر مرتفع جدا."],
+      ["Please give me a receipt.", "أعطني إيصالا من فضلك."],
+      ["I am only looking.", "أنا أتفرج فقط."],
+      ["The store opens at nine.", "يفتح المتجر في التاسعة."]
+    ]},
+    {"id": "restaurant", "domain": "food", "split": "train", "pairs": [
+      ["May I see the menu?", "هل يمكنني رؤية قائمة الطعام؟"],
+      ["I would like a cup of tea.", "أود كوبا من الشاي."],
+      ["Please bring the bill.", "أحضر الفاتورة من فضلك."],
+      ["The food is delicious.", "الطعام لذيذ."],
+      ["I do not eat meat.", "لا آكل اللحم."],
+      ["Is this dish spicy?", "هل هذا الطبق حار؟"],
+      ["We need a table for four.", "نحتاج إلى طاولة لأربعة أشخاص."],
+      ["The soup is still hot.", "الحساء لا يزال ساخنا."]
+    ]},
+    {"id": "education", "domain": "education", "split": "train", "pairs": [
+      ["I am a student.", "أنا طالب."],
+      ["She studies mathematics.", "هي تدرس الرياضيات."],
+      ["The teacher explained the question.", "شرح المعلم السؤال."],
+      ["I have an exam tomorrow.", "لدي امتحان غدا."],
+      ["Please open your book.", "افتح كتابك من فضلك."],
+      ["I finished my homework.", "أنهيت واجبي المنزلي."],
+      ["We are learning new words.", "نحن نتعلم كلمات جديدة."],
+      ["The classroom is quiet.", "الفصل الدراسي هادئ."]
+    ]},
+    {"id": "hotel", "domain": "travel", "split": "train", "pairs": [
+      ["I have a reservation.", "لدي حجز."],
+      ["Is breakfast included?", "هل يشمل السعر وجبة الإفطار؟"],
+      ["I would like a quiet room.", "أود غرفة هادئة."],
+      ["Where can I leave my luggage?", "أين يمكنني ترك أمتعتي؟"],
+      ["The room key does not work.", "مفتاح الغرفة لا يعمل."],
+      ["We will stay for two nights.", "سنقيم ليلتين."],
+      ["What time is checkout?", "متى موعد مغادرة الغرفة؟"],
+      ["The airport is near the hotel.", "المطار قريب من الفندق."]
+    ]}
+  ]
+}

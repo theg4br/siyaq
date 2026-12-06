@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "provenance": "Assistant-authored synthetic pairs, not independently human-reviewed",
+  "target_register": "Modern Standard Arabic; unmarked speaker gender defaults to masculine",
+  "groups": [
+    {"id": "technology", "domain": "technology", "split": "train", "pairs": [
+      ["My phone is not working.", "هاتفي لا يعمل."],
+      ["The battery is empty.", "البطارية فارغة."],
+      ["I forgot my password.", "نسيت كلمة المرور."],
+      ["Please restart the computer.", "أعد تشغيل الحاسوب من فضلك."],
+      ["The internet connection is slow.", "الاتصال بالإنترنت بطيء."],
+      ["Save the file before closing the window.", "احفظ الملف قبل إغلاق النافذة."],
+      ["I cannot open this link.", "لا أستطيع فتح هذا الرابط."],
+      ["Send me a message when you arrive.", "أرسل لي رسالة عندما تصل."]
+    ]},
+    {"id": "health", "domain": "health_utterances", "split": "train", "pairs": [
+      ["I have a headache.", "أشعر بصداع."],
+      ["My leg hurts.", "تؤلمني ساقي."],
+      ["I need to see a doctor.", "أحتاج إلى زيارة طبيب."],
+      ["Where is the nearest pharmacy?", "أين أقرب صيدلية؟"],
+      ["I have an appointment at the clinic.", "لدي موعد في العيادة."],
+      ["She feels better today.", "تشعر بتحسن اليوم."],
+      ["I am allergic to peanuts.", "لدي حساسية من الفول السوداني."],
+      ["The doctor is speaking to the patient.", "يتحدث الطبيب إلى المريض."]
+    ]},
+    {"id": "negation", "domain": "grammar", "split": "train", "pairs": [
+      ["I do not know the answer.", "لا أعرف الإجابة."],
+      ["She does not live here.", "هي لا تعيش هنا."],
+      ["We did not receive your message.", "لم نتلق رسالتك."],
+      ["He will not come today.", "لن يأتي اليوم."],
+      ["This is not my bag.", "هذه ليست حقيبتي."],
+      ["There is no milk in the fridge.", "لا يوجد حليب في الثلاجة."],
+      ["I have never visited that city.", "لم أزر تلك المدينة قط."],
+      ["Do not touch the hot plate.", "لا تلمس الطبق الساخن."]
+    ]},
+    {"id": "quantities", "domain": "numbers", "split": "train", "pairs": [
+      ["I have two brothers.", "لدي أخوان."],
+      ["There are three chairs in the room.", "توجد ثلاثة كراس في الغرفة."],
+      ["We need five tickets.", "نحتاج إلى خمس تذاكر."],
+      ["The box contains ten pencils.", "يحتوي الصندوق على عشرة أقلام رصاص."],
+      ["Half of the cake is left.", "تبقى نصف الكعكة."],
+      ["I waited for twenty minutes.", "انتظرت عشرين دقيقة."],
+      ["The room number is 204.", "رقم الغرفة هو 204."],
+      ["Only one seat is available.", "يتوفر مقعد واحد فقط."]
+    ]},
+    {"id": "requests_permissions", "domain": "conversation", "split": "train", "pairs": [
+      ["May I sit here?", "هل يمكنني الجلوس هنا؟"],
+      ["Could you speak more slowly?", "هل يمكنك التحدث ببطء أكثر؟"],
+      ["Can I use your phone?", "هل يمكنني استخدام هاتفك؟"],
+      ["Please repeat the last sentence.", "كرر الجملة الأخيرة من فضلك."],
+      ["Would you like some tea?", "هل ترغب في بعض الشاي؟"],
+      ["Let me explain the problem.", "دعني أشرح المشكلة."],
+      ["Could you carry this bag?", "هل يمكنك حمل هذه الحقيبة؟"],
+      ["Please give me a moment.", "أمهلني لحظة من فضلك."]
+    ]},
+    {"id": "simple_statements", "domain": "grammar", "split": "train", "pairs": [
+      ["The door is open.", "الباب مفتوح."],
+      ["The window is closed.", "النافذة مغلقة."],
+      ["This book is interesting.", "هذا الكتاب ممتع."],
+      ["The street is quiet.", "الشارع هادئ."],
+      ["The water is cold.", "الماء بارد."],
+      ["The box is heavy.", "الصندوق ثقيل."],
+      ["Her dress is blue.", "فستانها أزرق."],
+      ["The children are happy.", "الأطفال سعداء."]
+    ]},
+    {"id": "appointments", "domain": "work", "split": "train", "pairs": [
+      ["The meeting starts at nine.", "يبدأ الاجتماع في التاسعة."],
+      ["Can we change the appointment?", "هل يمكننا تغيير الموعد؟"],
+      ["I am available on Monday.", "أنا متاح يوم الاثنين."],
+      ["Please confirm your attendance.", "أكد حضورك من فضلك."],
+      ["The office closes at five.", "يغلق المكتب في الخامسة."],
+      ["We have a meeting this afternoon.", "لدينا اجتماع بعد ظهر اليوم."],
+      ["The manager is busy now.", "المدير مشغول الآن."],
+      ["I will call you after work.", "سأتصل بك بعد العمل."]
+    ]},
+    {"id": "safety", "domain": "public_safety_utterances", "split": "train", "pairs": [
+      ["Call an ambulance.", "اتصل بسيارة إسعاف."],
+      ["There is a fire in the building.", "يوجد حريق في المبنى."],
+      ["Where is the emergency exit?", "أين مخرج الطوارئ؟"],
+      ["I lost my wallet.", "فقدت محفظتي."],
+      ["Please call the police.", "اتصل بالشرطة من فضلك."],
+      ["Be careful when crossing the road.", "كن حذرا عند عبور الطريق."],
+      ["The floor is wet.", "الأرضية مبللة."],
+      ["Keep this door clear.", "أبق هذا الباب خاليا من العوائق."]
+    ]},
+    {"id": "formal_communication", "domain": "formal", "split": "train", "pairs": [
+      ["The committee approved the resolution.", "اعتمدت اللجنة القرار."],
+      ["The meeting will begin tomorrow.", "سيبدأ الاجتماع غدا."],
+      ["Please find the report attached.", "يرجى الاطلاع على التقرير المرفق."],
+      ["We look forward to your reply.", "نتطلع إلى ردكم."],
+      ["The application has been accepted.", "تم قبول الطلب."],
+      ["The deadline is next Friday.", "الموعد النهائي هو الجمعة القادمة."],
+      ["Thank you for your cooperation.", "نشكركم على تعاونكم."],
+      ["Please sign at the bottom of the page.", "يرجى التوقيع في أسفل الصفحة."]
+    ]},
+    {"id": "past_events", "domain": "grammar", "split": "train", "pairs": [
+      ["I visited my grandmother yesterday.", "زرت جدتي أمس."],
+      ["She bought a new bicycle.", "اشترت دراجة جديدة."],
+      ["We watched a film last night.", "شاهدنا فيلما الليلة الماضية."],
+      ["He finished his homework.", "أنهى واجبه المنزلي."],
+      ["They moved to a larger house.", "انتقلوا إلى منزل أكبر."],
+      ["The train arrived late.", "وصل القطار متأخرا."],
+      ["I left the keys on the table.", "تركت المفاتيح على الطاولة."],
+      ["We enjoyed the trip.", "استمتعنا بالرحلة."]
+    ]},
+    {"id": "future_plans", "domain": "grammar", "split": "train", "pairs": [
+      ["I will study tonight.", "سأدرس الليلة."],
+      ["She will travel next week.", "ستسافر الأسبوع القادم."],
+      ["We are going to buy a car.", "سنشتري سيارة."],
+      ["They will arrive before noon.", "سيصلون قبل الظهر."],
+      ["I hope to see you soon.", "آمل أن أراك قريبا."],
+      ["He plans to learn French.", "يخطط لتعلم الفرنسية."],
+      ["We will stay for two days.", "سنبقى يومين."],
+      ["I will send the documents tomorrow.", "سأرسل المستندات غدا."]
+    ]},
+    {"id": "basic_questions", "domain": "conversation", "split": "train", "pairs": [
+      ["What happened?", "ماذا حدث؟"],
+      ["Why are you laughing?", "لماذا تضحك؟"],
+      ["Who is at the door?", "من عند الباب؟"],
+      ["Which color do you prefer?", "أي لون تفضل؟"],
+      ["How does this machine work?", "كيف تعمل هذه الآلة؟"],
+      ["Whose jacket is this?", "لمن هذه السترة؟"],
+      ["When did you arrive?", "متى وصلت؟"],
+      ["Are you ready?", "هل أنت مستعد؟"]
+    ]},
+    {"id": "commands", "domain": "instructions", "split": "train", "pairs": [
+      ["Open your book.", "افتح كتابك."],
+      ["Close the door quietly.", "أغلق الباب بهدوء."],
+      ["Listen carefully.", "استمع بعناية."],
+      ["Write your name here.", "اكتب اسمك هنا."],
+      ["Wait outside the room.", "انتظر خارج الغرفة."],
+      ["Turn off the lights.", "أطفئ الأنوار."],
+      ["Put the keys in your pocket.", "ضع المفاتيح في جيبك."],
+      ["Follow the instructions on the screen.", "اتبع التعليمات على الشاشة."]
+    ]},
+    {"id": "daily_routine", "domain": "everyday_life", "split": "train", "pairs": [
+      ["I wake up at seven every morning.", "أستيقظ في السابعة كل صباح."],
+      ["She walks to work.", "تذهب إلى العمل سيرا على الأقدام."],
+      ["We eat lunch together.", "نتناول الغداء معا."],
+      ["He brushes his teeth before bed.", "ينظف أسنانه قبل النوم."],
+      ["I usually read in the evening.", "أقرأ عادة في المساء."],
+      ["They take the bus to school.", "يذهبون إلى المدرسة بالحافلة."],
+      ["My father works from home.", "يعمل أبي من المنزل."],
+      ["I go to bed early on weekdays.", "أنام مبكرا في أيام العمل."]
+    ]}
+  ]
+}
