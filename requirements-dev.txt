@@ -1,0 +1,3 @@
+-r requirements-notebooks.txt
+# FastAPI ASGI regression tests; not needed for model training.
+httpx==0.29.0

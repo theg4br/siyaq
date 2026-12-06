@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from aiohttp import web
+import uvicorn
 from evaluation.api import create_app
 from evaluation.service import TranslationService
 
@@ -24,7 +24,7 @@ def main():
         parser.error("port must be between 1 and 65535")
     service = TranslationService(args.checkpoint, args.data_dir, args.device)
     print("WARNING: experimental model worker; translation quality is not established.", flush=True)
-    web.run_app(create_app(service), host="127.0.0.1", port=args.port, access_log=None)
+    uvicorn.run(create_app(service), host="127.0.0.1", port=args.port, access_log=False, workers=1)
 
 
 if __name__ == "__main__":

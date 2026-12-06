@@ -7,3 +7,5 @@ duckdb==2.0.1
 fsspec==2026.9.0
 aiohttp==3.14.5
 sentencepiece==0.2.3
+fastapi==0.165.2
+uvicorn==0.55.0

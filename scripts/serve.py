@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from aiohttp import web
+import uvicorn
 from webapp.app import create_app
 
 
@@ -20,8 +20,8 @@ def main():
     if not all(1 <= port <= 65535 for port in (args.port, args.model_port)) or args.port == args.model_port:
         parser.error("app and model ports must be distinct integers between 1 and 65535")
     print(f"Model backend: http://127.0.0.1:{args.model_port}; UI: /docs", flush=True)
-    web.run_app(create_app(f"http://127.0.0.1:{args.model_port}"),
-                host="127.0.0.1", port=args.port, access_log=None)
+    uvicorn.run(create_app(f"http://127.0.0.1:{args.model_port}"),
+                host="127.0.0.1", port=args.port, access_log=False, workers=1)
 
 
 if __name__ == "__main__":

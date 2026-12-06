@@ -1,15 +1,30 @@
-# Local translation API
+# FastAPI translation service
 
-SIYAQ runs a browser-facing app separately from its model worker. The app
-serves an interactive `/docs` page and forwards API requests over loopback HTTP;
-only the worker imports PyTorch and loads the selected checkpoint. Neither
-service trains the model or modifies data. The 10,000-step model
-is undertrained: a successful HTTP response confirms inference works, not that
-the translation is correct. Every translation response includes this warning.
+SIYAQ exposes a FastAPI app on loopback port 8765 and an independent FastAPI
+model worker on port 8766. Both run under Uvicorn. Only the worker imports
+PyTorch and loads the checkpoint; the app forwards inference over HTTP.
+Neither service starts training or changes datasets.
 
-## Start the model and app separately
+The custom HTML, JavaScript and CSS API explorer has been removed. FastAPI
+now generates Swagger UI at `/docs`, ReDoc at `/redoc`, and the OpenAPI schema
+at `/openapi.json`. The experimental model can produce incorrect translations;
+HTTP 200 means inference completed, not that its output is accurate.
 
-From the project root, start the model worker in one terminal:
+## Installation and separate processes
+
+Activate the project environment and install the pinned runtime dependencies:
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+FastAPI 0.165.2 and Uvicorn 0.55.0 are direct runtime dependencies. HTTPX 0.29.0
+is recorded separately in `requirements-dev.txt` for ASGI tests. The existing
+aiohttp dependency remains for corpus streaming and HTTP client requests, not
+as an HTTP server. No FastAPI optional bundle or new model library is needed.
+
+Start the worker in one terminal with an explicit checkpoint:
 
 ```bash
 source .venv/bin/activate
@@ -18,49 +33,56 @@ taskset -c 0 python scripts/serve_model.py \
   --port 8766
 ```
 
-Start the app in a second terminal. It does not take a checkpoint argument:
+That path is the original step-10,000 artifact; use the newer best checkpoint
+identified in the latest training report when available. Worker startup
+verifies the checkpoint's tokenizer and validated release identities.
+
+Start the app in another terminal. It does not take a checkpoint argument:
 
 ```bash
 source .venv/bin/activate
 python scripts/serve.py --port 8765 --model-port 8766
 ```
 
-Open `http://127.0.0.1:8765/docs`. Enter English text, choose the generation
-limit and click Translate. The page shows HTTP status, generated Arabic with
-right-to-left direction, and the complete JSON response. Buttons also test
-`GET /health` and `GET /model`. All page assets are local; no CDN, remote font
-or browser package installation is needed. This is a custom API explorer,
-not FastAPI or Swagger UI. Visiting `/` redirects to `/docs`.
-
-The app's default port is 8765 because other local applications already occupy
-8000 and 8001 on this machine. Both services bind only to `127.0.0.1`. Use
-`--device cpu` on the model worker to select CPU inference; CUDA is preferred
-when available. Worker startup loads the model once and verifies its tokenizer and
-validated release identities. Invalid checkpoints fail before serving requests.
-Use Ctrl+C in each launching terminal to stop that service independently.
-Restarting the app does not reload model weights. CPU affinity is the existing
+Both services bind only to `127.0.0.1`, use one Uvicorn process and have no
+automatic reload. Restarting the app does not reload model weights. To select
+new weights, stop and restart only the worker with the new checkpoint path.
+Use Ctrl+C in the corresponding launching terminal to stop either process.
+Use `--device cpu` on the worker for CPU inference. CPU affinity is the existing
 workaround for this machine's intermittent PyTorch clock assertion.
 
-No dependency was added. The implementation uses the already-installed
-`aiohttp` [web server interface](https://docs.aiohttp.org/en/stable/web_quickstart.html).
-This service has no authentication, TLS, browser CORS integration, batch
-inference, streaming response or generated OpenAPI schema. It is not a public
-deployment. Do not expose it through a public tunnel or proxy.
+## Try translation in Swagger
 
-## Endpoints
+Open `http://127.0.0.1:8765/docs`, expand `POST /translate`, click
+**Try it out**, edit the JSON request and click **Execute**:
 
-| Method | Path | Response |
+```json
+{
+  "text": "The committee approved the resolution.",
+  "max_new_tokens": 32
+}
+```
+
+Swagger shows the request, HTTP status and response body. The request schema
+is generated from the same Pydantic model used for validation, including
+the generation limit and example text. The default Swagger/ReDoc assets load
+from CDNs, so those pages require browser internet access; the JSON API and
+OpenAPI schema do not. This uses FastAPI's standard documentation UI, not a
+replacement page maintained by the project.
+
+| Method | Path | Purpose |
 |---|---|---|
-| GET | `/health` | Process readiness, loaded model and busy flag |
-| GET | `/model` | Checkpoint name/hash, completed steps, device, direction and limits |
-| POST | `/translate` | Greedy English-to-Arabic translation and generation metadata |
-| GET | `/docs` | Interactive browser explorer, available even if the worker is down |
+| GET | `/health` | Check worker readiness and busy status |
+| GET | `/model` | Inspect checkpoint hash, completed steps, device and limits |
+| POST | `/translate` | English-to-Arabic greedy inference |
+| GET | `/docs` | Generated Swagger UI |
+| GET | `/redoc` | Generated ReDoc |
+| GET | `/openapi.json` | Generated OpenAPI request and response contracts |
 
-Use port 8765 for the app. The same three JSON endpoints are available directly
-on the worker at port 8766 for diagnostics; it does not serve the browser page.
-The app returns 503 if the worker is unavailable and 504 on a worker timeout
-(3 seconds for health, 120 seconds for other requests). Worker HTTP errors and
-`Retry-After` headers are forwarded without turning them into successful results.
+Visiting `/` redirects to `/docs`. The worker also exposes its own FastAPI
+documentation on port 8766, but use the app on 8765 for normal testing.
+The app can serve documentation when the worker is stopped; JSON inference
+endpoints return an explicit 503 instead of pretending that a model is loaded.
 
 ```bash
 curl http://127.0.0.1:8765/health
@@ -70,57 +92,57 @@ curl http://127.0.0.1:8765/translate \
   -d '{"text":"The committee approved the resolution.","max_new_tokens":32}'
 ```
 
-In Postman, select POST, set the URL to
-`http://127.0.0.1:8765/translate`, choose Body then raw then JSON, and use:
+## Validation and resource limits
 
-```json
-{
-  "text": "The committee approved the resolution.",
-  "max_new_tokens": 32
-}
-```
+Input is a JSON object with only `text` and optional `max_new_tokens`.
+Text must be non-blank, valid Unicode, at most 4,000 characters, and fit
+the model's 256-token input capacity including BOS/EOS after normalization.
+No token sequence is silently truncated. Generation accepts integers
+1 through 128, defaults to 64, and must fit the loaded model's capacity.
+Boolean token counts and unknown fields are rejected.
 
-The response's `translation` field contains the generated text.
-`checkpoint_steps` identifies the model's real-data training counter.
-`input_tokens` includes BOS/EOS; `generated_tokens` excludes the initial BOS
-and includes a generated EOS. `limit_reached` is true when decoding stopped
-without EOS at the requested bound. No reference translation is supplied to
-the model during inference.
+The 16 KiB body bound is enforced before parsing, including chunked input.
+Only one worker inference call runs at a time, even if a client disconnects.
+Concurrent calls return 503 with `Retry-After: 1`. The health route remains
+available while model execution runs in the dedicated worker thread.
 
-## Input limits and errors
+Pydantic validation errors and malformed JSON now return FastAPI-style
+**422** with a `detail` list, replacing the previous interface's 400 for those
+cases. Validation responses omit the submitted text. Model input/capacity
+errors still return 400. Oversized bodies return 413; non-JSON content types
+return 415. Unknown routes and unsupported methods use FastAPI's 404/405.
+Inference failures return 500 and are logged worker-side.
 
-`text` must be non-empty, at most 4,000 characters, and fit the model's
-256-token input capacity after normalization and tokenization, including
-BOS/EOS. Oversized token sequences are rejected, never silently truncated.
-`max_new_tokens` is optional, defaults to 64 and accepts integers 1 through
-128 for the current model. Unknown JSON fields and Boolean token counts are
-rejected. Provide English text; the model direction is fixed, not selectable.
+The app forwards worker status codes and retry headers. Connection failure
+returns 503; worker timeout returns 504, with a three-second health timeout
+and a 120-second inference timeout. A gateway timeout does not cancel CUDA
+execution already running in the worker.
 
-The HTTP request body is limited to 16 KiB. Errors return a JSON `error` field:
-400 for invalid JSON or input, 413 for an oversized body, 415 for a non-JSON
-content type, 404 for unknown paths and 405 for unsupported methods. Only one
-inference request runs at a time; another request receives 503 with
-`Retry-After: 1`. The health endpoint remains responsive during inference.
-A client disconnect does not allow another call to enter a still-running
-model. Unexpected inference failures return 500 and are logged server-side.
+The translation response includes generated text, fixed language direction,
+token counts, checkpoint step and an experimental-quality warning.
+`input_tokens` includes BOS/EOS; `generated_tokens` excludes the initial BOS.
+`limit_reached` indicates that generation stopped without EOS at the bound.
 
-## Verification on 6 December 2026
+## Verification and machine limits
 
-All 59 project tests passed, including HTTP tests for the response contract,
-validation, body limits, generation bounds, busy-model handling, app-to-worker
-forwarding, offline assets, and useful errors when the worker is down. A fresh
-subprocess test verifies that importing the app does not load ML libraries.
-Live CUDA requests to `/health`, `/model` and `/translate` succeeded with the
-step-10,000 checkpoint; an empty text request correctly returned HTTP 400.
-The checkpoint hash matched the recorded training artifact. A live browser
-submission from `/docs` returned HTTP 200 through the separate app and worker.
+All 61 project tests passed after the FastAPI replacement. Tests cover
+typed requests and schema generation, worker serialization, invalid Unicode,
+chunked body limits, app-to-worker forwarding, and worker-unavailable errors.
+A fresh subprocess confirms the app does not import ML libraries.
+The generated Swagger UI was also verified in the local browser.
 
-The live request for "The committee approved the resolution." produced an
-incorrect Arabic sentence, confirming that this checkpoint still needs
-substantial training and independent quality evaluation. Do not use these
-endpoints as evidence that translation quality is ready.
+On this 13 GiB RAM machine, running training, a loaded worker and CUDA
+regression tests together caused severe memory/swap pressure. Run the heavy
+tasks sequentially: finish tests, train without a loaded inference worker,
+then start the worker with the chosen checkpoint. The lightweight FastAPI app
+may remain running; its documentation stays usable while the worker is down.
 
-The live request also emitted the previously observed optional Triton
-compiler warning about missing `Python.h`; eager inference nevertheless
-returned HTTP 200. Compiled/JIT inference is not validated, and no system
-headers or CUDA Toolkit were installed.
+This is a local development service with no authentication, TLS, public
+deployment, browser CORS integration, batching or streamed generation.
+Do not expose either process through a public tunnel or proxy.
+The existing optional Triton warning about missing `Python.h` does not
+establish compiled/JIT support; the verified path is eager inference.
+
+The implementation follows the official FastAPI guides for
+[automatic documentation](https://fastapi.tiangolo.com/tutorial/first-steps/)
+and [lifespan resources](https://fastapi.tiangolo.com/advanced/events/).
