@@ -1,0 +1,800 @@
+{
+  "schema_version": 1,
+  "role": "Recorded historical evidence, not a fresh execution",
+  "recorded_on": "2026-12-06",
+  "source_sha256": {
+    "checkpoints/training_20261206T141539772124Z/report.json": "4e14524803fda06ea03bfa415807be6c0bb9de363794fa157f25eebad7da3e6d",
+    "checkpoints/training_20261206T141539772124Z/post_training_evaluation.json": "8fd91331796c62d56f5fd271018c5e0cd65ef86a472f6c1cb7ce38c57825e430"
+  },
+  "measurements": {
+    "completed_steps": 50000,
+    "new_updates": 20000,
+    "training_examples_seen": 400000,
+    "elapsed_seconds": 839.7035291089996,
+    "new_target_token_exposures": 5300139,
+    "new_amp_retries": 6,
+    "best_checkpoint": "/home/gabr/General/siyaq/checkpoints/training_20261206T141539772124Z/step_0049800.pt",
+    "best_checkpoint_sha256": "725217f9ae795eb928dee545337fc5538aee6ef29d176963301ea0053d5411e8",
+    "baseline_validation_subset": {
+      "loss": 6.374208140051353,
+      "token_accuracy": 0.18924783027965283,
+      "tokens": 4148,
+      "batches": 16
+    },
+    "validation_history": [
+      {
+        "step": 30200,
+        "loss": 6.370771005735333,
+        "token_accuracy": 0.18828351012536163,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 30400,
+        "loss": 6.372300035238496,
+        "token_accuracy": 0.18900675024108005,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 30600,
+        "loss": 6.3675055085405665,
+        "token_accuracy": 0.19021215043394407,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 30800,
+        "loss": 6.358490419019958,
+        "token_accuracy": 0.18900675024108005,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 31000,
+        "loss": 6.365444592592686,
+        "token_accuracy": 0.19021215043394407,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 31200,
+        "loss": 6.362601806825474,
+        "token_accuracy": 0.18997107039537126,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 31400,
+        "loss": 6.3593276494264375,
+        "token_accuracy": 0.18972999035679847,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 31600,
+        "loss": 6.360985637975635,
+        "token_accuracy": 0.18828351012536163,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 31800,
+        "loss": 6.348365836111306,
+        "token_accuracy": 0.18828351012536163,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 32000,
+        "loss": 6.353251950375254,
+        "token_accuracy": 0.1870781099324976,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 32200,
+        "loss": 6.351540617680711,
+        "token_accuracy": 0.1904532304725169,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 32400,
+        "loss": 6.33963919674534,
+        "token_accuracy": 0.18948891031822565,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 32600,
+        "loss": 6.341111311802179,
+        "token_accuracy": 0.1904532304725169,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 32800,
+        "loss": 6.340778043552903,
+        "token_accuracy": 0.18948891031822565,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 33000,
+        "loss": 6.342928563502394,
+        "token_accuracy": 0.18924783027965283,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 33200,
+        "loss": 6.336896603684531,
+        "token_accuracy": 0.19069431051108968,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 33400,
+        "loss": 6.342157808196235,
+        "token_accuracy": 0.19069431051108968,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 33600,
+        "loss": 6.33192982692038,
+        "token_accuracy": 0.1916586306653809,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 33800,
+        "loss": 6.326804413974802,
+        "token_accuracy": 0.1918997107039537,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 34000,
+        "loss": 6.328092158702898,
+        "token_accuracy": 0.19069431051108968,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 34200,
+        "loss": 6.326687289870693,
+        "token_accuracy": 0.18876567020250723,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 34400,
+        "loss": 6.3261037951150305,
+        "token_accuracy": 0.18997107039537126,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 34600,
+        "loss": 6.317660199756678,
+        "token_accuracy": 0.19238187078109933,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 34800,
+        "loss": 6.325052651283022,
+        "token_accuracy": 0.18780135004821602,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 35000,
+        "loss": 6.311537229681429,
+        "token_accuracy": 0.19358727097396336,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 35200,
+        "loss": 6.314352533281597,
+        "token_accuracy": 0.19479267116682739,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 35400,
+        "loss": 6.317532666968748,
+        "token_accuracy": 0.1918997107039537,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 35600,
+        "loss": 6.311177045767884,
+        "token_accuracy": 0.19358727097396336,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 35800,
+        "loss": 6.303552950589613,
+        "token_accuracy": 0.1950337512054002,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 36000,
+        "loss": 6.301844642960117,
+        "token_accuracy": 0.1950337512054002,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 36200,
+        "loss": 6.300221971398724,
+        "token_accuracy": 0.19455159112825457,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 36400,
+        "loss": 6.304058304288233,
+        "token_accuracy": 0.19431051108968178,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 36600,
+        "loss": 6.295118838290009,
+        "token_accuracy": 0.1955159112825458,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 36800,
+        "loss": 6.297177072431221,
+        "token_accuracy": 0.19479267116682739,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 37000,
+        "loss": 6.292676556880587,
+        "token_accuracy": 0.19334619093539054,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 37200,
+        "loss": 6.305369356559121,
+        "token_accuracy": 0.19358727097396336,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 37400,
+        "loss": 6.2914897089639075,
+        "token_accuracy": 0.19406943105110896,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 37600,
+        "loss": 6.293756056314724,
+        "token_accuracy": 0.19238187078109933,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 37800,
+        "loss": 6.294875137486361,
+        "token_accuracy": 0.19382835101253615,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 38000,
+        "loss": 6.286432002871337,
+        "token_accuracy": 0.1914175506268081,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 38200,
+        "loss": 6.280841179386054,
+        "token_accuracy": 0.19214079074252652,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 38400,
+        "loss": 6.2811111117512874,
+        "token_accuracy": 0.1916586306653809,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 38600,
+        "loss": 6.2807933960034505,
+        "token_accuracy": 0.19431051108968178,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 38800,
+        "loss": 6.281014009864719,
+        "token_accuracy": 0.19575699132111862,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 39000,
+        "loss": 6.278098738526884,
+        "token_accuracy": 0.19406943105110896,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 39200,
+        "loss": 6.276174592420014,
+        "token_accuracy": 0.19431051108968178,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 39400,
+        "loss": 6.27083589911116,
+        "token_accuracy": 0.19479267116682739,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 39600,
+        "loss": 6.265675232403534,
+        "token_accuracy": 0.19455159112825457,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 39800,
+        "loss": 6.264205289668724,
+        "token_accuracy": 0.19648023143683702,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 40000,
+        "loss": 6.259351648842932,
+        "token_accuracy": 0.19431051108968178,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 40200,
+        "loss": 6.255056523885883,
+        "token_accuracy": 0.1959980713596914,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 40400,
+        "loss": 6.263053911976092,
+        "token_accuracy": 0.19648023143683702,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 40600,
+        "loss": 6.2565804641754905,
+        "token_accuracy": 0.19744455159112825,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 40800,
+        "loss": 6.251333213243329,
+        "token_accuracy": 0.19672131147540983,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 41000,
+        "loss": 6.255637436731572,
+        "token_accuracy": 0.19792671166827386,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 41200,
+        "loss": 6.245267316713398,
+        "token_accuracy": 0.19575699132111862,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 41400,
+        "loss": 6.245113515807899,
+        "token_accuracy": 0.19696239151398265,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 41600,
+        "loss": 6.252807160467628,
+        "token_accuracy": 0.19672131147540983,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 41800,
+        "loss": 6.240722071584188,
+        "token_accuracy": 0.1993731918997107,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 42000,
+        "loss": 6.238855682895407,
+        "token_accuracy": 0.19768563162970107,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 42200,
+        "loss": 6.2385173110630845,
+        "token_accuracy": 0.19720347155255544,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 42400,
+        "loss": 6.239993748807401,
+        "token_accuracy": 0.19648023143683702,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 42600,
+        "loss": 6.2380339695839435,
+        "token_accuracy": 0.19864995178399228,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 42800,
+        "loss": 6.234186304799616,
+        "token_accuracy": 0.1991321118611379,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 43000,
+        "loss": 6.233598338603514,
+        "token_accuracy": 0.1998553519768563,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 43200,
+        "loss": 6.229514923941779,
+        "token_accuracy": 0.19816779170684667,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 43400,
+        "loss": 6.233655247416998,
+        "token_accuracy": 0.19864995178399228,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 43600,
+        "loss": 6.238109055687399,
+        "token_accuracy": 0.19623915139826423,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 43800,
+        "loss": 6.226317301205752,
+        "token_accuracy": 0.20178399228543878,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 44000,
+        "loss": 6.219210909555596,
+        "token_accuracy": 0.1998553519768563,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 44200,
+        "loss": 6.220174353056037,
+        "token_accuracy": 0.19792671166827386,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 44400,
+        "loss": 6.2185419104713135,
+        "token_accuracy": 0.19864995178399228,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 44600,
+        "loss": 6.215664488600213,
+        "token_accuracy": 0.1993731918997107,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 44800,
+        "loss": 6.214883815127146,
+        "token_accuracy": 0.1993731918997107,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 45000,
+        "loss": 6.216768611362608,
+        "token_accuracy": 0.19816779170684667,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 45200,
+        "loss": 6.213550065729404,
+        "token_accuracy": 0.19744455159112825,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 45400,
+        "loss": 6.206391858502777,
+        "token_accuracy": 0.19744455159112825,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 45600,
+        "loss": 6.208655099744622,
+        "token_accuracy": 0.19744455159112825,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 45800,
+        "loss": 6.208436604635924,
+        "token_accuracy": 0.19768563162970107,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 46000,
+        "loss": 6.2009441252499675,
+        "token_accuracy": 0.1955159112825458,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 46200,
+        "loss": 6.201520784726598,
+        "token_accuracy": 0.1991321118611379,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 46400,
+        "loss": 6.20426717282721,
+        "token_accuracy": 0.1993731918997107,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 46600,
+        "loss": 6.198307170932296,
+        "token_accuracy": 0.19744455159112825,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 46800,
+        "loss": 6.198281742567726,
+        "token_accuracy": 0.1993731918997107,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 47000,
+        "loss": 6.194181532960964,
+        "token_accuracy": 0.1993731918997107,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 47200,
+        "loss": 6.199529200188794,
+        "token_accuracy": 0.20009643201542912,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 47400,
+        "loss": 6.1913617753936565,
+        "token_accuracy": 0.20081967213114754,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 47600,
+        "loss": 6.194943027992948,
+        "token_accuracy": 0.19961427193828352,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 47800,
+        "loss": 6.190394933796205,
+        "token_accuracy": 0.1998553519768563,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 48000,
+        "loss": 6.18596177310355,
+        "token_accuracy": 0.19864995178399228,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 48200,
+        "loss": 6.18491843006535,
+        "token_accuracy": 0.1993731918997107,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 48400,
+        "loss": 6.1837010360614775,
+        "token_accuracy": 0.19792671166827386,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 48600,
+        "loss": 6.180149232984854,
+        "token_accuracy": 0.1988910318225651,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 48800,
+        "loss": 6.181455108330818,
+        "token_accuracy": 0.20033751205400194,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 49000,
+        "loss": 6.184065530477173,
+        "token_accuracy": 0.20009643201542912,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 49200,
+        "loss": 6.179104201129226,
+        "token_accuracy": 0.1998553519768563,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 49400,
+        "loss": 6.181124199666765,
+        "token_accuracy": 0.20081967213114754,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 49600,
+        "loss": 6.179528361806069,
+        "token_accuracy": 0.20202507232401157,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 49800,
+        "loss": 6.174350161906493,
+        "token_accuracy": 0.20057859209257473,
+        "tokens": 4148,
+        "batches": 16
+      },
+      {
+        "step": 50000,
+        "loss": 6.1777671919264465,
+        "token_accuracy": 0.20033751205400194,
+        "tokens": 4148,
+        "batches": 16
+      }
+    ],
+    "full_validation_comparison": [
+      {
+        "completed_steps": 29600,
+        "pairs": 13874,
+        "loss": 6.388329608503235,
+        "token_accuracy": 0.18427565324709408,
+        "tokens": 461043,
+        "batches": 1735
+      },
+      {
+        "completed_steps": 49800,
+        "pairs": 13874,
+        "loss": 6.195132166143677,
+        "token_accuracy": 0.20020909112599042,
+        "tokens": 461043,
+        "batches": 1735
+      }
+    ],
+    "diagnostic_examples": [
+      {
+        "source": "how are u",
+        "reference": "كيف حالك؟",
+        "prediction": "ولا يمكن أن تكون في عام 2011",
+        "normalized_exact_match": false,
+        "limit_reached": false
+      },
+      {
+        "source": "How are you?",
+        "reference": "كيف حالك؟",
+        "prediction": "ولا يمكن أن تكون من حيث لا تزال هناك",
+        "normalized_exact_match": false,
+        "limit_reached": false
+      },
+      {
+        "source": "Hello.",
+        "reference": "مرحبا.",
+        "prediction": "باء - البيانات",
+        "normalized_exact_match": false,
+        "limit_reached": false
+      },
+      {
+        "source": "Thank you.",
+        "reference": "شكرا لك.",
+        "prediction": "(ه) ما يلي:",
+        "normalized_exact_match": false,
+        "limit_reached": false
+      },
+      {
+        "source": "What is your name?",
+        "reference": "ما اسمك؟",
+        "prediction": "ولا يمكن أن يكون هناك حاجة إلى حد",
+        "normalized_exact_match": false,
+        "limit_reached": false
+      },
+      {
+        "source": "The committee approved the resolution.",
+        "reference": "اعتمدت اللجنة القرار.",
+        "prediction": "القرار A/C.5",
+        "normalized_exact_match": false,
+        "limit_reached": false
+      },
+      {
+        "source": "The meeting will begin tomorrow.",
+        "reference": "سيبدأ الاجتماع غدا.",
+        "prediction": "وستخور الاجتماع في الجلسة العامة.",
+        "normalized_exact_match": false,
+        "limit_reached": false
+      }
+    ],
+    "diagnostic_exact_matches": 0,
+    "diagnostic_pairs": 7,
+    "serving_changed": false,
+    "test_split_read": false
+  }
+}

@@ -88,7 +88,7 @@ class NotebookDocumentationTests(unittest.TestCase):
         self.assertGreater(len(prose.split()), 1800)
 
     def test_portable_evidence_and_schematic_assets_exist(self):
-        for name in ("data_release", "training_runs", "generation_examples"):
+        for name in ("data_release", "training_runs", "generation_examples", "continuation_followup"):
             snapshot = json.loads((ROOT / f"notebooks/evidence/{name}.json").read_text())
             self.assertIn("historical", snapshot["role"])
             self.assertTrue(snapshot["source_sha256"])
