@@ -43,8 +43,10 @@ independence, source-padding invariance, positional capacity and PAD gradients.
 | `src/training/engine.py` | Token-normalized loss, capped train/eval loops, clipping and CUDA AMP |
 | `src/training/checkpoints.py` | Versioned state dictionaries and restricted checkpoint loading |
 | `src/training/smoke.py` | Deterministic small-pair selection and a fresh bounded experiment |
+| `src/training/continuation.py` | Bounded real-data training, schedule, validation and stateful resume |
 | `src/evaluation/decoding.py` | Bounded autoregressive greedy decoding, source encoded once |
 | `scripts/train_smoke.py` | Reproducible CLI with unique output folders and no automatic resume |
+| `scripts/train.py` | Explicit warm start or stateful resume with step and time limits |
 | `scripts/translate.py` | Inference tied to the checkpoint's tokenizer and data release |
 | `configs/smoke_training.json` | Two examples, at most 32 tokens, 20 updates |
 | `notebooks/03_transformer.ipynb` | Executed walkthrough using these same modules |
@@ -52,17 +54,22 @@ independence, source-padding invariance, positional capacity and PAD gradients.
 No new library was installed. Training follows the
 [PyTorch AMP gradient-clipping order](https://docs.pytorch.org/docs/2.15/notes/amp_examples.html):
 scale loss, backpropagate, unscale gradients, check/clip gradients, optimizer
-step, then scaler update. CPU execution uses float32. Non-finite losses or
-gradients fail explicitly.
+step, then scaler update. CPU execution uses float32. Non-finite losses fail
+explicitly. CUDA gradient overflows retry the same batch with a reduced scale
+before any optimizer update, with at most three retries; persistent failures
+remain explicit errors.
 
 Checkpoints contain model config, optimizer state, completed steps and data/
 tokenizer identities. Loading uses `weights_only=True` with strict state keys;
-legacy notebook checkpoints are not auto-loaded. Exact training resume is not
-implemented: scaler/RNG/iterator state is not restored by the current runner.
+legacy notebook checkpoints are not auto-loaded. The smoke runner starts a
+fresh experiment; the real-data runner restores optimizer, scheduler, scaler,
+RNG and iterator position. See
+[stateful resume](../../features/training/stateful-resume.md) for commands and
+contracts, and [continuation results](continuation-results.md) for measurements.
 
 ## Data and experimental limits
 
-The runner reads the existing validated original encoded release directly.
+The smoke runner reads the existing validated original encoded release directly.
 It selects two complete training pairs and two separate validation pairs,
 scanning at most 2,048 records per split. Both sides must fit 32 tokens with
 BOS/EOS. Nothing is truncated or copied, and the test split is not opened.
@@ -131,8 +138,8 @@ with proof that compiled/JIT training is supported on this environment.
 
 ## Next phase
 
-Implement and separately validate a full-data trainer with a measured token
-budget, learning-rate schedule, controlled resume, checkpoint retention and
-independent autoregressive evaluation. Beam search, corpus BLEU/chrF, DDP and a
+The bounded real-data runner now adds a learning-rate schedule and stateful
+resume. Full-corpus training still needs a measured token budget, checkpoint
+retention and independent autoregressive evaluation. Beam search, corpus BLEU/chrF, DDP and a
 production inference service are not implemented. Choose experiment duration
 and resource budget explicitly before starting a long run.

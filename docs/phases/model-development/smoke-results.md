@@ -72,6 +72,7 @@ issues and the existing local-kernel TCP warning are recorded in
 `docs/phases/model-development/overview.md`; compiled/JIT training was not
 validated. No system packages or Python dependencies were installed.
 
-Full-corpus training, complete resume, scheduler selection, checkpoint
-retention, beam search and corpus-level BLEU/chrF remain future work. The new
-modules establish a tested starting point for that phase, not its completion.
+Subsequent [real-data continuation](continuation-results.md) adds a scheduler
+and stateful resume. Full-corpus training, checkpoint retention, beam search
+and corpus-level BLEU/chrF remain future work. This smoke checkpoint establishes
+a tested starting point, not a completed translation system.
