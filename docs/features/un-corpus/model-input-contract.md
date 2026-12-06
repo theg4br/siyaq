@@ -1,7 +1,8 @@
 # Model input contract
 
-No model, attention layer, optimizer or training loop is implemented here.
-These adapters only prepare batches for the Transformer you will implement.
+These data adapters do not implement attention, optimization or training loops.
+They prepare batches for the model. The current custom Transformer and bounded
+training experiment are described in `docs/phases/model-development/overview.md`.
 
 ## Tokenizer and release
 
@@ -46,6 +47,14 @@ the loader. With worker processes, use `persistent_workers=False` so that the ne
 epoch state is copied to them. When using workers, set
 `multiprocessing_context="spawn"` to avoid forking an already threaded Python
 process. Workers receive disjoint shards.
+
+The current reader retains bounded length-bucket shuffling from the dataset
+refactor: it sorts each buffer by maximum pair length, shuffles examples within
+64-example buckets and shuffles the bucket order. All workers first partition
+the same file permutation; worker-specific randomness is applied only after
+that partition. This prevents overlapping or omitted shards when training
+shuffle and multiple workers are both enabled. This is not DDP rank sharding.
+Corrupted-shard checksum failures raise `ValueError`.
 
 | Batch field | Shape / meaning |
 |---|---|

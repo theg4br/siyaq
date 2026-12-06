@@ -100,6 +100,16 @@ class ModelInputTests(unittest.TestCase):
         self.assertNotEqual(first, second)
         self.assertEqual(set(first), set(second))
 
+    def test_shuffled_workers_partition_the_same_file_order(self):
+        dataset = EncodedTranslationDataset(self.root, "train", shuffle=True, seed=19, shuffle_buffer=64)
+        loaded = []
+        for batch in DataLoader(dataset, batch_size=16, collate_fn=collate_translation,
+                                num_workers=2, multiprocessing_context="spawn"):
+            loaded.extend(batch["pair_ids"])
+        self.assertEqual(len(loaded), len(dataset))
+        self.assertEqual(len(set(loaded)), len(loaded))
+        self.assertEqual(set(loaded), {row["pair_id"] for row in dataset})
+
     def test_unvalidated_release_is_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
             with self.assertRaises(ValueError):

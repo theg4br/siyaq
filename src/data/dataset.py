@@ -103,7 +103,7 @@ class EncodedTranslationDataset(IterableDataset):
         workers = worker.num_workers if worker else 1
 
         rng = random.Random(
-            self.seed + 1000003 * self.epoch + worker_id
+            self.seed + 1000003 * self.epoch
         )
 
         files = list(self.files)
@@ -113,6 +113,9 @@ class EncodedTranslationDataset(IterableDataset):
 
         # Shard files across DataLoader workers.
         files = files[worker_id::workers]
+        # Every worker partitions the SAME file permutation; only local bucket
+        # shuffling uses a worker-specific seed.
+        rng.seed(self.seed + 1000003 * self.epoch + worker_id)
 
         buffer = []
         bucket_size = 64
@@ -153,7 +156,7 @@ class EncodedTranslationDataset(IterableDataset):
                 self.verify_checksums
                 and sha256_file(path) != self.file_checksums[path.name]
             ):
-                raise RuntimeError(
+                raise ValueError(
                     f"Checksum mismatch: {path.name}"
                 )
 
