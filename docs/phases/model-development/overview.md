@@ -70,6 +70,9 @@ RNG and iterator position. See
 contracts, and [continuation results](continuation-results.md) for measurements.
 The [extended training report](extended-training-results.md) records 30,000
 updates and a full-validation comparison; basic translation failures remain.
+The [supplemental adaptation report](supplemental-adaptation-results.md) records
+a separate 300-pair general-domain support set and a bounded mixed experiment.
+Its candidate was not promoted because generated translations remain poor.
 
 ## Data and experimental limits
 
