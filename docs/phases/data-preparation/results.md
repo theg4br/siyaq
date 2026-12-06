@@ -47,14 +47,20 @@ No Transformer, attention layer, optimizer or training loop was implemented.
 
 ## Delivered files
 
-The following notebooks were executed successfully and retain their outputs:
+The original data-stage notebooks have since been consolidated into the current
+executed walkthrough. Historical corpus measurements above are unchanged.
 
-1. `notebooks/01_data_exploration.ipynb`: immutable source inventory, bounded
-   clustered exploration sample, diagnostics and full-corpus census.
-2. `notebooks/02_data_cleaning.ipynb`: normalization, reasons, before/after
-   examples, full row accounting, global deduplication, splits and limitations.
-3. `notebooks/03_model_input_readiness.ipynb`: BPE provenance, special tokens,
-   token statistics, real batches, teacher forcing, masks and CUDA smoke test.
+1. `notebooks/01_data_exploration.ipynb`: pinned source, full-corpus census,
+   quality flags and an optional bounded local candidate sample.
+2. `notebooks/02_data_preparation.ipynb`: preparation decisions, BPE, special
+   IDs, tiny real CPU batches, teacher forcing and masks.
+3. `notebooks/03_transformer.ipynb`: architecture, dimensions, causal checks and
+   recorded training results; new training is opt in.
+4. `notebooks/04_inference.ipynb`: generation, worker separation and recorded
+   failures; live HTTP inference is opt in.
+
+See [the current notebook guide](../../../notebooks/README.md) for prerequisites
+and the distinction between historical evidence and demonstrations.
 
 Reusable commands, from an activated project `.venv`:
 

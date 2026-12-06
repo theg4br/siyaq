@@ -103,8 +103,10 @@ python scripts/execute_notebooks.py notebooks/03_transformer.ipynb
 python -m unittest discover -s tests -v
 ```
 
-The notebook's default is also only the 20-step smoke run. Re-executing it
-creates a new folder instead of overwriting previous weights. The CLI does not
+The notebook now defaults to a read-only walkthrough with recorded evidence
+and tiny CPU demonstrations. Its opt-in training flag runs only the 20-step
+smoke experiment in a new folder. See [the notebook guide](../../../notebooks/README.md).
+The CLI does not
 call `torch.compile`; the verified experiment uses eager PyTorch rather than a
 compiled training path.
 

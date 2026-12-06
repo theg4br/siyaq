@@ -1,5 +1,10 @@
 # Tiny training results on 6 December 2026
 
+These are historical smoke measurements. The current notebook has since become
+an expanded architecture walkthrough, with training off by default. The four
+current notebooks and their execution policies are listed in
+[the notebook guide](../../../notebooks/README.md).
+
 The executed `notebooks/03_transformer.ipynb` completed a fresh experiment on
 two complete short English/Arabic training pairs. It used the same batch for
 20 optimizer updates, not 20 epochs or a sample of 500,000 pairs. Two separate
