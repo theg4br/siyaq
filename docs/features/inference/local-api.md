@@ -1,33 +1,50 @@
 # Local translation API
 
-SIYAQ exposes a local development API for testing an explicitly selected
-checkpoint. It does not train the model or modify data. The 10,000-step model
+SIYAQ runs a browser-facing app separately from its model worker. The app
+serves an interactive `/docs` page and forwards API requests over loopback HTTP;
+only the worker imports PyTorch and loads the selected checkpoint. Neither
+service trains the model or modifies data. The 10,000-step model
 is undertrained: a successful HTTP response confirms inference works, not that
 the translation is correct. Every translation response includes this warning.
 
-## Start the server
+## Start the model and app separately
 
-From the project root:
+From the project root, start the model worker in one terminal:
 
 ```bash
 source .venv/bin/activate
-taskset -c 0 python scripts/serve.py \
+taskset -c 0 python scripts/serve_model.py \
   --checkpoint checkpoints/training_20261206T120757425210Z/step_0010000.pt \
-  --port 8765
+  --port 8766
 ```
 
-The default port is 8765 because other local applications already occupy
-8000 and 8001 on this machine. The server binds only to `127.0.0.1`. Use
-`--device cpu` to select CPU inference; CUDA is preferred when available.
-Startup loads the model once and verifies the checkpoint's tokenizer and
+Start the app in a second terminal. It does not take a checkpoint argument:
+
+```bash
+source .venv/bin/activate
+python scripts/serve.py --port 8765 --model-port 8766
+```
+
+Open `http://127.0.0.1:8765/docs`. Enter English text, choose the generation
+limit and click Translate. The page shows HTTP status, generated Arabic with
+right-to-left direction, and the complete JSON response. Buttons also test
+`GET /health` and `GET /model`. All page assets are local; no CDN, remote font
+or browser package installation is needed. This is a custom API explorer,
+not FastAPI or Swagger UI. Visiting `/` redirects to `/docs`.
+
+The app's default port is 8765 because other local applications already occupy
+8000 and 8001 on this machine. Both services bind only to `127.0.0.1`. Use
+`--device cpu` on the model worker to select CPU inference; CUDA is preferred
+when available. Worker startup loads the model once and verifies its tokenizer and
 validated release identities. Invalid checkpoints fail before serving requests.
-Use Ctrl+C in the launching terminal to stop it. CPU affinity is the existing
+Use Ctrl+C in each launching terminal to stop that service independently.
+Restarting the app does not reload model weights. CPU affinity is the existing
 workaround for this machine's intermittent PyTorch clock assertion.
 
 No dependency was added. The implementation uses the already-installed
 `aiohttp` [web server interface](https://docs.aiohttp.org/en/stable/web_quickstart.html).
 This service has no authentication, TLS, browser CORS integration, batch
-inference, streaming response or interactive Swagger page. It is not a public
+inference, streaming response or generated OpenAPI schema. It is not a public
 deployment. Do not expose it through a public tunnel or proxy.
 
 ## Endpoints
@@ -37,6 +54,13 @@ deployment. Do not expose it through a public tunnel or proxy.
 | GET | `/health` | Process readiness, loaded model and busy flag |
 | GET | `/model` | Checkpoint name/hash, completed steps, device, direction and limits |
 | POST | `/translate` | Greedy English-to-Arabic translation and generation metadata |
+| GET | `/docs` | Interactive browser explorer, available even if the worker is down |
+
+Use port 8765 for the app. The same three JSON endpoints are available directly
+on the worker at port 8766 for diagnostics; it does not serve the browser page.
+The app returns 503 if the worker is unavailable and 504 on a worker timeout
+(3 seconds for health, 120 seconds for other requests). Worker HTTP errors and
+`Retry-After` headers are forwarded without turning them into successful results.
 
 ```bash
 curl http://127.0.0.1:8765/health
@@ -82,11 +106,14 @@ model. Unexpected inference failures return 500 and are logged server-side.
 
 ## Verification on 6 December 2026
 
-All 53 project tests passed, including six HTTP tests for the response
-contract, validation, body limits, generation bounds and busy-model handling.
+All 59 project tests passed, including HTTP tests for the response contract,
+validation, body limits, generation bounds, busy-model handling, app-to-worker
+forwarding, offline assets, and useful errors when the worker is down. A fresh
+subprocess test verifies that importing the app does not load ML libraries.
 Live CUDA requests to `/health`, `/model` and `/translate` succeeded with the
 step-10,000 checkpoint; an empty text request correctly returned HTTP 400.
-The checkpoint hash matched the recorded training artifact.
+The checkpoint hash matched the recorded training artifact. A live browser
+submission from `/docs` returned HTTP 200 through the separate app and worker.
 
 The live request for "The committee approved the resolution." produced an
 incorrect Arabic sentence, confirming that this checkpoint still needs

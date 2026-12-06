@@ -48,7 +48,8 @@ independence, source-padding invariance, positional capacity and PAD gradients.
 | `scripts/train_smoke.py` | Reproducible CLI with unique output folders and no automatic resume |
 | `scripts/train.py` | Explicit warm start or stateful resume with step and time limits |
 | `scripts/translate.py` | Inference tied to the checkpoint's tokenizer and data release |
-| `src/evaluation/api.py` and `scripts/serve.py` | Local-only HTTP inference with request and concurrency bounds |
+| `src/evaluation/api.py`, `src/evaluation/service.py`, `scripts/serve_model.py` | Independent model worker with request and concurrency bounds |
+| `src/webapp/` and `scripts/serve.py` | Model-free app, HTTP forwarding and interactive local API explorer |
 | `configs/smoke_training.json` | Two examples, at most 32 tokens, 20 updates |
 | `notebooks/03_transformer.ipynb` | Executed walkthrough using these same modules |
 
@@ -142,6 +143,8 @@ with proof that compiled/JIT training is supported on this environment.
 The [local inference API](../../features/inference/local-api.md) provides
 `GET /health`, `GET /model` and `POST /translate` on loopback port 8765 for
 manual testing. It is a development interface, not a production service.
+The app serves `/docs` without external assets and talks to the independent
+model worker on loopback port 8766. Restarting the app does not reload weights.
 
 The bounded real-data runner now adds a learning-rate schedule and stateful
 resume. Full-corpus training still needs a measured token budget, checkpoint

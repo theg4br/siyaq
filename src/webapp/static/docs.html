@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIYAQ API Explorer</title>
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body>
+<main>
+  <header><span class="badge">LOCAL DEVELOPMENT</span><h1>SIYAQ API Explorer</h1>
+    <p>English to Arabic · Custom PyTorch Transformer</p></header>
+  <aside>Experimental model: translations may be incorrect. HTTP success does not establish translation quality.</aside>
+  <section aria-labelledby="inspect-title">
+    <h2 id="inspect-title">Inspect the model worker</h2>
+    <p>The app forwards requests to a separate model process. No weights are loaded in this app.</p>
+    <div class="actions"><button type="button" data-endpoint="/health">GET /health</button>
+      <button type="button" data-endpoint="/model">GET /model</button></div>
+  </section>
+  <section aria-labelledby="translate-title">
+    <h2 id="translate-title"><span class="method">POST</span> /translate</h2>
+    <form id="translate-form">
+      <label for="text">English text</label>
+      <textarea id="text" name="text" rows="4" maxlength="4000" required>The committee approved the resolution.</textarea>
+      <label for="max-tokens">Maximum new tokens</label>
+      <input id="max-tokens" name="max_new_tokens" type="number" min="1" max="128" value="32" required>
+      <p class="hint">1–128 output tokens. Input must fit 256 tokens including BOS/EOS; it is never silently truncated.</p>
+      <button id="translate-button" type="submit">Translate</button>
+    </form>
+  </section>
+  <section aria-labelledby="response-title" aria-live="polite">
+    <h2 id="response-title">Response</h2><p id="status" role="status">Ready to send a request.</p>
+    <div id="translation-panel" hidden><h3>Generated Arabic</h3><p id="translation" dir="rtl" lang="ar"></p></div>
+    <pre id="response">Select an endpoint or translate a sentence.</pre>
+  </section>
+  <footer>Local testing only · Greedy decoding · No new training is started by this page.</footer>
+</main>
+</body>
+</html>
