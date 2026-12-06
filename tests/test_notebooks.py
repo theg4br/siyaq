@@ -59,6 +59,17 @@ class NotebookDocumentationTests(unittest.TestCase):
             for field in ("judgment", "note"):
                 self.assertNotRegex(example[field], r"[\u0600-\u06ff]")
 
+    def test_transformer_notebook_defaults_to_tiny_bounded_training(self):
+        config = json.loads((ROOT / "configs/smoke_training.json").read_text())
+        self.assertEqual(config["steps"], 20)
+        self.assertEqual(config["batch_size"], 2)
+        self.assertLessEqual(config["max_example_tokens"], 32)
+        notebook = nbformat.read(ROOT / "notebooks/03_transformer.ipynb", as_version=4)
+        source = "\n".join(cell.source for cell in notebook.cells if cell.cell_type == "code")
+        self.assertIn("run_smoke(RUN_CONFIG", source)
+        for forbidden in ("500_000", "pd.read_parquet", "shutil.copy", "LAST_CHECKPOINT"):
+            self.assertNotIn(forbidden, source)
+
 
 if __name__ == "__main__":
     unittest.main()
