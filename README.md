@@ -80,20 +80,25 @@ The [resource-aware training guide](docs/features/training/efficient-training.md
 
 ```text
 siyaq/
+├── app/                     # FastAPI boundary; no research implementation
+│   ├── gateway.py           # Model-free app factory and HTTP-client lifecycle
+│   ├── worker.py            # Worker factory and inference-thread lifecycle
+│   ├── contracts.py         # HTTP schemas, request bounds and shared defaults
+│   ├── proxy.py             # App-to-worker HTTP forwarding
+│   └── routes/              # Gateway and worker endpoints
 ├── configs/                 # Preparation, smoke and continuation settings
 ├── data/
 │   ├── raw/                 # Empty; no retained source shards
 │   ├── processed/           # Ignored manifests, tokenizer and processed shards
 │   └── supplemental/        # Tracked authored pairs; separate experiment
 ├── notebooks/               # Four executed lessons, presentation helpers
-│   ├── assets/              # Locally rendered PNG/SVG diagrams
+│   ├── assets/              # Original paper figures and authored schematics
 │   └── evidence/            # Historical measurements with source hashes
 ├── src/
 │   ├── data/                # Streaming, cleaning, BPE and input contracts
 │   ├── models/              # Transformer implementation
 │   ├── training/            # Engine, checkpoints and experiment runners
-│   ├── evaluation/          # Decoding and model-owning FastAPI worker
-│   ├── webapp/              # Model-free FastAPI gateway
+│   ├── evaluation/          # Decoding, model service and offline evaluation
 │   └── utils/               # Reserved; currently empty
 ├── scripts/                 # CLI entry points, not duplicate models
 ├── tests/                   # Data, model, training, API and notebook checks
@@ -110,7 +115,7 @@ siyaq/
 └── .gitignore
 ```
 
-The direct `src/data`, `src/models`, etc. layout is intentional. This repository is not an installable `src/siyaq` package; run scripts from the repository root. Ignored and empty directories may not exist in a fresh checkout. Import paths and hashed research implementations are preserved to avoid invalidating existing checkpoint identities.
+The direct `src/data`, `src/models`, etc. layout is intentional. This repository is not an installable `src/siyaq` package; run scripts from the repository root. Ignored and empty directories may not exist in a fresh checkout. Hashed research implementations are preserved to avoid invalidating existing checkpoint identities. All FastAPI endpoint declarations now live under `app/routes/`; `src/` has no HTTP framework imports. See the [API structure and launch commands](docs/features/inference/local-api.md).
 
 ## Attribution
 

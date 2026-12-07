@@ -1,4 +1,4 @@
-"""Typed HTTP contracts and bounded request handling shared by both services."""
+"""Shared HTTP schemas, request bounds and FastAPI application defaults."""
 
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError

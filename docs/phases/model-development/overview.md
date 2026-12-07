@@ -48,8 +48,8 @@ independence, source-padding invariance, positional capacity and PAD gradients.
 | `scripts/train_smoke.py` | Reproducible CLI with unique output folders and no automatic resume |
 | `scripts/train.py` | Explicit warm start or stateful resume with step and time limits |
 | `scripts/translate.py` | Inference tied to the checkpoint's tokenizer and data release |
-| `src/evaluation/api.py`, `src/evaluation/service.py`, `scripts/serve_model.py` | Independent FastAPI model worker with request and concurrency bounds |
-| `src/webapp/` and `scripts/serve.py` | Model-free FastAPI app, typed contracts, HTTP forwarding and generated Swagger |
+| `app/worker.py`, `app/routes/worker.py`, `src/evaluation/service.py`, `scripts/serve_model.py` | Independent FastAPI boundary around the reusable model service |
+| `app/gateway.py`, `app/routes/gateway.py`, `app/contracts.py`, `app/proxy.py`, `scripts/serve.py` | Model-free FastAPI app, typed contracts, HTTP forwarding and generated Swagger |
 | `configs/smoke_training.json` | Two examples, at most 32 tokens, 20 updates |
 | `notebooks/03_transformer.ipynb` | Executed walkthrough using these same modules |
 

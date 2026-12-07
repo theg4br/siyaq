@@ -10,6 +10,40 @@ now generates Swagger UI at `/docs`, ReDoc at `/redoc`, and the OpenAPI schema
 at `/openapi.json`. The experimental model can produce incorrect translations;
 HTTP 200 means inference completed, not that its output is accurate.
 
+## Application boundary
+
+All FastAPI-specific code lives in the top-level `app/` package, outside the
+research source tree. The split follows FastAPI's official
+[multiple-file application pattern](https://fastapi.tiangolo.com/tutorial/bigger-applications/)
+using `APIRouter` and application factories:
+
+```text
+app/
+├── __init__.py
+├── gateway.py       # create_app(model_url): client lifecycle + gateway router
+├── worker.py        # create_app(service): executor lifecycle + worker router
+├── contracts.py     # Pydantic schemas, body limit and safe validation errors
+├── proxy.py         # HTTP forwarding, timeout handling and retry headers
+└── routes/
+    ├── __init__.py
+    ├── gateway.py   # Public /, /health, /model and /translate
+    └── worker.py    # Worker /health, /model and /translate
+```
+
+`scripts/serve.py` imports `app.gateway` using the repository root only; it
+does not add `src/` or import PyTorch. `scripts/serve_model.py` explicitly
+constructs `evaluation.service.TranslationService` from `src/`, then injects
+it into `app.worker`. The reusable service, greedy decoding and offline
+evaluation remain in `src/evaluation/`, with no FastAPI dependency.
+
+Routers hold endpoint declarations, not shared live model state. Client
+sessions, the service, executor and in-flight future belong to each app's
+lifespan/state. Separate app instances cannot block one another's inference.
+Cancellation leaves the worker's running future reserved until completion;
+shutdown waits for the executor. Existing URLs, payloads, bounds and two-process
+launch commands are unchanged. The old `src/webapp` HTTP modules and
+`src/evaluation/api.py` were removed, rather than retained as duplicate APIs.
+
 ## Installation and separate processes
 
 Activate the project environment and install the pinned runtime dependencies:
@@ -126,11 +160,17 @@ token counts, checkpoint step and an experimental-quality warning.
 
 ## Verification and machine limits
 
-All 61 project tests passed after the FastAPI replacement. Tests cover
+The initial FastAPI replacement passed 61 tests. After the top-level `app/`
+separation and resource-tool follow-up, all 84 project tests passed. Tests cover
 typed requests and schema generation, worker serialization, invalid Unicode,
 chunked body limits, app-to-worker forwarding, and worker-unavailable errors.
-A fresh subprocess confirms the app does not import ML libraries.
-The generated Swagger UI was also verified in the local browser.
+A cancelled-request regression verifies that the worker stays busy until
+computation finishes while a second app remains independent. A fresh
+subprocess confirms the gateway imports without adding `src/` and does not
+load ML libraries. Both serving CLIs return help from outside the repository.
+The earlier browser check verified generated Swagger UI; this refactor checked
+the generated HTML/schema and live gateway-to-fixture-worker flow in tests,
+without starting another research-model process.
 
 On this 13 GiB RAM machine, running training, a loaded worker and CUDA
 regression tests together caused severe memory/swap pressure. Run the heavy

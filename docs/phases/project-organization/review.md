@@ -18,7 +18,7 @@ The project now has a four-stage notebook route from source selection to inferen
 
 ## Boundaries retained
 
-`src/data` owns normalization, tokenization and batching. `src/models` owns architecture. `src/training` owns updates and checkpoints. `src/evaluation` owns decoding and the model worker. `src/webapp` owns the lightweight app and typed HTTP contracts. Scripts are CLI entry points, not alternative implementations.
+At this review, `src/data` owned normalization, tokenization and batching; `src/models` owned architecture; `src/training` owned updates and checkpoints. HTTP code was split between `src/evaluation` and `src/webapp`. The subsequent [application separation](../../features/inference/local-api.md#application-boundary) moved both HTTP boundaries to top-level `app/`, leaving reusable decoding/model services in `src/evaluation`. Scripts remain CLI entry points, not alternative implementations.
 
 The requested direct `src/data` and `src/models` structure remains. An installable `src/siyaq` namespace is a reasonable distribution follow-up, but would change import contracts. A migration should update scripts, tests and documented hash locations without silently breaking exact-resume identity checks.
 

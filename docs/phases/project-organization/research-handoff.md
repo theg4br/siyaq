@@ -4,6 +4,8 @@ Decision date: 7 December 2026. At the owner's request, this iteration closes as
 
 Subsequent same-day request: the owner asked for original paper figures and additional efficient-training scripts. That follow-up is documented in the [resource-aware training guide](../../features/training/efficient-training.md). The closure measurements below remain historical; they are not the current feature inventory or latest test count.
 
+The owner then requested a separate top-level HTTP app and incremental publication to the configured GitHub remote. See the [application boundary](../../features/inference/local-api.md#application-boundary) and [verification record](app-separation.md). The no-push statement below describes the original closure only and has been superseded by that explicit publication request.
+
 ## Delivered emphasis
 
 The root README now leads with the paper, the implemented computation and the bounded-memory preparation pipeline. The [paper-to-code guide](../../features/transformer/paper-to-code.md) connects equations, dimensions and component diagrams to the actual classes. It explicitly distinguishes the smaller 3+3-block, width-256 experiment from Transformer Base.

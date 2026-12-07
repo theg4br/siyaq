@@ -7,8 +7,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from evaluation.api import create_app
+sys.path.insert(0, str(ROOT))
+from app.worker import create_app
 from http_helpers import asgi_client
 
 
@@ -96,6 +96,31 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         self.service.max_length = 12
         response = await self.client.post("/translate", json={"text": "hello", "max_new_tokens": 12})
         self.assertEqual(response.status_code, 400)
+
+    async def test_cancelled_request_keeps_worker_busy_and_other_app_is_independent(self):
+        entered, release = threading.Event(), threading.Event()
+        original = self.service.translate
+
+        def slow_translate(text, tokens):
+            entered.set()
+            release.wait(timeout=5)
+            return original(text, tokens)
+
+        self.service.translate = slow_translate
+        first = asyncio.create_task(self.client.post("/translate", json={"text": "first"}))
+        try:
+            self.assertTrue(await asyncio.to_thread(entered.wait, 3))
+            first.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await first
+            self.assertTrue((await self.client.get("/health")).json()["busy"])
+            self.assertEqual((await self.client.post("/translate", json={"text": "second"})).status_code, 503)
+            async with asgi_client(create_app(FakeService())) as other:
+                self.assertFalse((await other.get("/health")).json()["busy"])
+                self.assertEqual((await other.post("/translate", json={"text": "independent"})).status_code, 200)
+        finally:
+            release.set()
+            await asyncio.gather(first, return_exceptions=True)
 
     async def test_invalid_unicode_has_safe_validation_response(self):
         response = await self.client.post("/translate", content='{"text":"\\ud800"}',

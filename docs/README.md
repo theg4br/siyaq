@@ -29,5 +29,7 @@ SIYAQ is a from-scratch Transformer research implementation and data-engineering
 - [Supplemental adaptation](phases/model-development/supplemental-adaptation-results.md): measured tradeoffs and failed quality checks.
 - [Organization review](phases/project-organization/review.md): module boundaries and notebook reorganization.
 - [Research handoff](phases/project-organization/research-handoff.md): closure, resources, retained artifacts and verification.
+- [Resource-tool verification](phases/model-development/resource-tools-results.md): measured CUDA pilot, resume and sampled checkpoint evaluation.
+- [Application separation](phases/project-organization/app-separation.md): top-level HTTP boundary and preserved serving behavior.
 
 Current entry points are the root README and local manual. Historical commands naming `training_...` directories refer to ignored local artifacts, not files distributed with Git. Source data, tokenizers and weights must be prepared or transferred explicitly.

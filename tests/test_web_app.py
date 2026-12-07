@@ -6,11 +6,11 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from evaluation.api import create_app as create_worker
+sys.path.insert(0, str(ROOT))
+from app.worker import create_app as create_worker
 from http_helpers import asgi_client, live_worker
 from test_api import FakeService
-from webapp.app import create_app
+from app.gateway import create_app
 
 
 class WebAppTests(unittest.IsolatedAsyncioTestCase):
@@ -39,7 +39,7 @@ class WebAppTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(request["properties"]["max_new_tokens"]["maximum"], 128)
         self.assertFalse(request["additionalProperties"])
         self.assertEqual((await self.client.get("/docs/docs.js")).status_code, 404)
-        self.assertFalse((ROOT / "src/webapp/static/docs.html").exists())
+        self.assertFalse((ROOT / "app/static/docs.html").exists())
 
     async def test_health_model_and_translation_reach_worker(self):
         self.assertTrue((await self.client.get("/health")).json()["model_loaded"])
@@ -69,9 +69,9 @@ class WebAppTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn("unavailable", response.json()["error"])
 
     def test_app_import_does_not_load_ml_libraries(self):
-        command = [sys.executable, "-c", "import sys; sys.path.insert(0,'src'); "
-                   "from webapp.app import create_app; "
-                   "assert not {'torch', 'sentencepiece', 'models.transformer'} & set(sys.modules)"]
+        command = [sys.executable, "-c", "import sys; "
+                   "from app.gateway import create_app; create_app(); "
+                   "assert not {'torch', 'sentencepiece', 'models.transformer', 'evaluation.service'} & set(sys.modules)"]
         subprocess.run(command, cwd=ROOT, check=True, capture_output=True, timeout=10)
 
 
