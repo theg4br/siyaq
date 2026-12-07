@@ -18,9 +18,10 @@ def main():
     parser.add_argument("--config", type=Path, default=ROOT / "configs/smoke_training.json")
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"))
+    parser.add_argument("--data-dir", type=Path, default=ROOT / "data/processed/un_pc_en_ar")
     args = parser.parse_args()
     folder = args.output_dir or ROOT / "checkpoints" / ("smoke_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
-    report = run_smoke(json.loads(args.config.read_text()), folder, device=args.device)
+    report = run_smoke(json.loads(args.config.read_text()), folder, data_dir=args.data_dir, device=args.device)
     print("Report:", folder / "report.json")
     print("Checkpoint:", report["checkpoint"])
 

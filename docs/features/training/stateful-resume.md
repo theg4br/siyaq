@@ -1,11 +1,17 @@
 # Bounded training and stateful resume
 
 `scripts/train.py` continues the custom Transformer on varied pairs from the
-existing encoded UN corpus. It requires an explicit checkpoint, bounds both
+existing encoded UN corpus. Select explicit `--fresh`, `--init-checkpoint` or
+`--resume` mode. The runner bounds both
 optimizer updates and elapsed time, and never downloads or copies raw data.
 The notebook retains its safe two-pair, 20-update default.
 
 ## Starting and resuming
+
+For direct random initialization, use `python scripts/train.py --fresh --steps 1000`.
+The historical smoke warm-start route below remains supported. For accumulation,
+resource pilots, data-path selection and full/sampled evaluation, see the
+[resource-aware training guide](efficient-training.md).
 
 Run from the project root with the existing virtual environment. The initial
 warm start preserves model weights and AdamW moments from the smoke run, but
@@ -72,6 +78,12 @@ wall-time bound and logging interval may change. Stream reconstruction skips
 already consumed batches in the saved epoch; this costs reading time, but
 does not train those pairs twice. The DataLoader uses a separate seeded
 generator so its construction does not disturb restored model RNG state.
+
+Accumulation defaults to one for legacy runs. With multiple microbatches, an
+optimizer update weights losses by non-PAD token count, and saved offsets count
+consumed microbatches. New version-2 checkpoints also verify training engine
+and runner hashes. Version-1 checkpoints remain supported under their original
+configuration. Change batch/accumulation/save frequency only for a new experiment.
 
 Each invocation has a soft 900-second budget, checked after each completed
 update. Initialization, an individual batch, validation and checkpoint saving

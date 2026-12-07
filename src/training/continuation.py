@@ -15,6 +15,7 @@ from torch.utils.data import DataLoader
 
 from data.common import ROOT, sha256_file, write_json
 from data.dataset import EncodedTranslationDataset, collate_translation
+from models import Transformer
 from .checkpoints import load_model_checkpoint, save_checkpoint
 from .engine import evaluate_batches, seed_everything, train_batches
 
@@ -29,11 +30,17 @@ def validate_config(config):
     for key in ("peak_learning_rate", "max_grad_norm"):
         if not math.isfinite(config[key]) or config[key] <= 0:
             raise ValueError(f"Invalid {key}")
+    accumulation = config.get("accumulation_steps", 1)
+    if not isinstance(accumulation, int) or isinstance(accumulation, bool) or accumulation < 1:
+        raise ValueError("accumulation_steps must be a positive integer")
 
 
 def config_signature(config):
     critical = {key: value for key, value in config.items()
                 if key not in ("max_steps", "max_wall_seconds", "log_every")}
+    # Preserve legacy signatures when accumulation is explicitly disabled.
+    if critical.get("accumulation_steps") == 1:
+        critical.pop("accumulation_steps")
     return hashlib.sha256(json.dumps(critical, sort_keys=True).encode()).hexdigest()
 
 
@@ -76,10 +83,11 @@ def training_batches(dataset, batch_size, state, seed):
         state["batches_seen"] = 0
 
 
-def run_training(config, output_dir, *, init_checkpoint=None, resume=None, data_dir=None, device=None):
+def run_training(config, output_dir, *, init_checkpoint=None, resume=None, fresh=False,
+                 data_dir=None, device=None):
     validate_config(config)
-    if (init_checkpoint is None) == (resume is None):
-        raise ValueError("Select exactly one explicit init_checkpoint or resume checkpoint")
+    if sum((init_checkpoint is not None, resume is not None, bool(fresh))) != 1:
+        raise ValueError("Select exactly one of fresh, init_checkpoint or resume")
     started = time.perf_counter()
     device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
     if device.type == "cpu":
@@ -95,15 +103,24 @@ def run_training(config, output_dir, *, init_checkpoint=None, resume=None, data_
                   "data_reader_sha256": sha256_file(ROOT / "src/data/dataset.py")}
     if release["status"] != "ready" or identities["tokenizer_sha256"] != release["tokenizer_model_sha256"]:
         raise ValueError("An unchanged validated data release and tokenizer are required")
-    model, previous = load_model_checkpoint(resume or init_checkpoint, device)
-    for key in ("release_manifest_sha256", "tokenizer_sha256"):
-        if previous.get(key) != identities[key]:
-            raise ValueError(f"Checkpoint identity mismatch: {key}")
-    if previous["model_config"] != config["model"]:
-        raise ValueError("Model configuration differs from the selected checkpoint")
+    if (config["model"]["src_vocab_size"] != release["vocab_size"]
+            or config["model"]["trg_vocab_size"] != release["vocab_size"]
+            or config["model"]["src_pad_idx"] != release["special_ids"]["pad"]
+            or config["model"]["trg_pad_idx"] != release["special_ids"]["pad"]):
+        raise ValueError("Model vocabulary and PAD settings must match the release")
+    if fresh:
+        model, previous = Transformer(**config["model"]).to(device), {}
+    else:
+        model, previous = load_model_checkpoint(resume or init_checkpoint, device)
+        for key in ("release_manifest_sha256", "tokenizer_sha256"):
+            if previous.get(key) != identities[key]:
+                raise ValueError(f"Checkpoint identity mismatch: {key}")
+        if previous["model_config"] != config["model"]:
+            raise ValueError("Model configuration differs from the selected checkpoint")
     optimizer = torch.optim.AdamW(model.parameters(), lr=config["peak_learning_rate"],
                                   betas=(0.9, 0.98), eps=1e-9, weight_decay=config["weight_decay"])
-    optimizer.load_state_dict(previous["optimizer_state_dict"])
+    if not fresh:
+        optimizer.load_state_dict(previous["optimizer_state_dict"])
     for group in optimizer.param_groups:
         group.update(lr=config["peak_learning_rate"], initial_lr=config["peak_learning_rate"],
                      weight_decay=config["weight_decay"])
@@ -113,8 +130,13 @@ def run_training(config, output_dir, *, init_checkpoint=None, resume=None, data_
              "best_checkpoint": None}
     history, validation_history = [], []
     if resume:
-        if previous.get("training_state_version") != 1:
+        if previous.get("training_state_version") not in (1, 2):
             raise ValueError("This checkpoint only supports warm start, not stateful resume")
+        if previous["training_state_version"] == 2:
+            if previous.get("training_engine_sha256") != sha256_file(ROOT / "src/training/engine.py"):
+                raise ValueError("Training engine changed since checkpoint")
+            if previous.get("training_runner_sha256") != sha256_file(Path(__file__)):
+                raise ValueError("Training runner changed since checkpoint")
         if previous["config_signature"] != config_signature(config):
             raise ValueError("Resume training configuration differs from checkpoint")
         if previous["model_implementation_sha256"] != identities["model_implementation_sha256"]:
@@ -150,6 +172,9 @@ def run_training(config, output_dir, *, init_checkpoint=None, resume=None, data_
     last_checkpoint = None
     stop_reason = "max_steps"
     initial_step = state["step"]
+    initial_history_length = len(history)
+    engine_hash = sha256_file(ROOT / "src/training/engine.py")
+    runner_hash = sha256_file(Path(__file__))
 
     def after_step(record):
         nonlocal last_checkpoint, stop_reason
@@ -165,7 +190,8 @@ def run_training(config, output_dir, *, init_checkpoint=None, resume=None, data_
                 state["best_val_loss"] = metrics["loss"]
                 state["best_checkpoint"] = str(checkpoint.resolve())
             save_checkpoint(checkpoint, model, config["model"], optimizer,
-                            completed_steps=state["step"], smoke_only=False, training_state_version=1,
+                            completed_steps=state["step"], smoke_only=False, training_state_version=2,
+                            training_engine_sha256=engine_hash, training_runner_sha256=runner_hash,
                             training_state=dict(state), experiment_config=config,
                             config_signature=config_signature(config), device_type=device.type,
                             scheduler_state_dict=scheduler.state_dict(), scaler_state_dict=scaler.state_dict(),
@@ -187,28 +213,38 @@ def run_training(config, output_dir, *, init_checkpoint=None, resume=None, data_
                       optimizer, device, max_steps=config["max_steps"] - state["step"],
                       label_smoothing=config["label_smoothing"], max_grad_norm=config["max_grad_norm"],
                       use_amp=config["use_amp"], scaler=scaler, scheduler=scheduler,
-                      start_step=state["step"], on_step=after_step, log_every=config["log_every"])
+                      start_step=state["step"], on_step=after_step, log_every=config["log_every"],
+                      accumulation_steps=config.get("accumulation_steps", 1))
     except BaseException as error:
         write_json(folder / "failure.json", {"status": "interrupted" if isinstance(error, KeyboardInterrupt) else "failed",
                    "error": str(error), "last_complete_checkpoint": last_checkpoint})
         raise
     final_validation = evaluate_batches(model, val_batches, device, max_batches=len(val_batches))
+    elapsed = time.perf_counter() - started
+    new_tokens = sum(item["tokens"] for item in history[initial_history_length:])
     report = {"status": "completed" if state["step"] == config["max_steps"] else "time_limited",
               "stop_reason": stop_reason, "completed_steps": state["step"],
               "new_updates": state["step"] - initial_step,
               "training_examples_seen": sum(item["examples"] for item in history),
-              "initial_checkpoint": str(Path(resume or init_checkpoint).resolve()),
-              "mode": "stateful_resume" if resume else "warm_start_with_optimizer_moments",
+              "initial_checkpoint": None if fresh else str(Path(resume or init_checkpoint).resolve()),
+              "mode": "fresh" if fresh else ("stateful_resume" if resume else "warm_start_with_optimizer_moments"),
+              "accumulation_steps": config.get("accumulation_steps", 1),
+              "nominal_effective_batch_size": config["batch_size"] * config.get("accumulation_steps", 1),
+              "new_target_tokens": new_tokens,
+              "end_to_end_target_tokens_per_second": new_tokens / elapsed,
               "config": config, "initial_validation": baseline, "final_validation": final_validation,
               "validation_pairs": sum(len(b["pair_ids"]) for b in val_batches),
               "history": history, "validation_history": validation_history,
               "state": state, "last_checkpoint": last_checkpoint,
-              "elapsed_seconds": time.perf_counter() - started,
+              "elapsed_seconds": elapsed,
               "cuda_peak_allocated_mb": torch.cuda.max_memory_allocated(device) / 1024**2 if device.type == "cuda" else 0,
+              "cuda_peak_reserved_mb": torch.cuda.max_memory_reserved(device) / 1024**2 if device.type == "cuda" else 0,
+              "training_engine_sha256": engine_hash, "training_runner_sha256": runner_hash,
               "device": str(device), "torch_version": str(torch.__version__), **identities,
-              "limitations": ["Short bounded run, not a full epoch", "Fixed small validation subset, no test data",
+              "limitations": ["Step/time bounded run; inspect epoch and exposure counts", "Fixed validation subset, no test data",
                               "Training loss includes label smoothing; validation is unsmoothed NLL",
-                              "Warm start from smoke is not exact resume of the old smoke run"]}
+                              "Warm start is not exact resume; accumulation changes the effective batch",
+                              "Throughput includes startup, I/O, validation and saving; not kernel-only speed"]}
     write_json(folder / "report.json", report)
     print(f"{report['status']}: {state['step']} steps; validation {baseline['loss']:.4f} -> {final_validation['loss']:.4f}", flush=True)
     return report

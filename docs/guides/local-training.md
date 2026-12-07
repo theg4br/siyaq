@@ -2,7 +2,7 @@
 
 This manual takes a fresh checkout through environment setup, data preparation, a small smoke run, bounded training and inference. Commands use Bash on Linux, run from the repository root. The current code also exposes CPU execution, but CPU training is much slower and the recorded environment is Linux/CUDA. No MPS or distributed-training route is provided.
 
-The research iteration is closed; following these commands starts **your own experiment**. Existing weights are not a usable general translator. Read [the architecture](../features/transformer/paper-to-code.md) and [recorded limitations](../phases/project-organization/research-handoff.md) before allocating a long training budget.
+Following these commands starts **your own experiment**. Direct fresh training, token-weighted gradient accumulation, pilots and standalone evaluation are now available; see [resource-aware training](../features/training/efficient-training.md). Existing weights are not a usable general translator. Read [the architecture](../features/transformer/paper-to-code.md) and [recorded limitations](../phases/project-organization/research-handoff.md) before allocating a long training budget.
 
 ## 1. What a checkout includes
 
@@ -109,7 +109,7 @@ Run these sequentially and stop if any command fails. They perform real full-cor
 
 The convenience forms `python scripts/prepare_data.py` and `python scripts/prepare_tokens.py` each run both of their stages. Separate commands make failures easier to locate. The pinned source must remain reachable; no automatic substitution to a different revision is performed.
 
-All preparation commands accept `--config path/to/config.json`. The training CLIs currently use the fixed default data location, **without a `--data-dir` option**. Therefore use the default output path for this end-to-end route. Preparing another output directory is supported by the data tools, but using it in training requires a deliberate Python-level runner call with `data_dir`; do not assume a preparation flag is inherited by training.
+All preparation commands accept `--config path/to/config.json`. Training, smoke, pilot, evaluation and inference CLIs now accept `--data-dir`, defaulting to `data/processed/un_pc_en_ar`. If preparing a different output directory, pass it explicitly to every later command; a preparation flag is not inherited automatically. Keep each checkpoint with its original tokenizer and release identity.
 
 Once validation succeeds, freeze the release before creating checkpoints. Fresh preparation on another environment can produce different artifact hashes; do not assume it is interchangeable with the original checkpoint even if row counts match.
 
@@ -166,9 +166,9 @@ Source and target are already tokenized with BOS/EOS. The collator makes `tgt_in
 
 For a custom loop call `dataset.set_epoch(epoch)` before each new epoch. The provided continuation runner handles this itself. Start with zero DataLoader workers; the reader has multiworker file partitioning, but no DDP rank sharding.
 
-## 6. Create an initial checkpoint on your machine
+## 6. Optional smoke check on your machine
 
-The CLI workflow starts from a small fresh smoke run. It creates random model weights, trains on two short pairs for 20 updates, checks serialization/reloading and writes a report. A passing smoke report is a pipeline check, not proof of successful translation or tiny-set convergence.
+An optional smoke run creates random model weights, trains on two short pairs for 20 updates, checks serialization/reloading and writes a report. A passing smoke report is a pipeline check, not proof of successful translation or tiny-set convergence. Direct `--fresh` training does not require this checkpoint.
 
 ```bash
 python scripts/train_smoke.py --device cuda --output-dir checkpoints/local_smoke_01
@@ -180,6 +180,16 @@ The smoke and continuation configurations must agree on the model. Both checked-
 
 ## 7. Start bounded real-data training
 
+For direct random initialization, with no smoke checkpoint prerequisite:
+
+```bash
+python scripts/train.py --fresh \
+  --steps 1000 --max-wall-seconds 900 \
+  --device cuda --output-dir checkpoints/local_train_01
+```
+
+Or use the following **instead** to reproduce the historical smoke-initialized workflow. Both examples need an unused output directory:
+
 ```bash
 python scripts/train.py \
   --init-checkpoint checkpoints/local_smoke_01/model.pt \
@@ -190,7 +200,9 @@ python scripts/train.py \
 
 Again, substitute CPU consistently if needed. `--init-checkpoint` retains model weights and AdamW moments from the smoke checkpoint but starts a new data stream, schedule, scaler and random state. It is not a weights-only initialization or an exact smoke resume. The 1,000-step counter excludes the 20 smoke updates.
 
-The default recipe is intentionally bounded: batch size 8, peak LR 0.0003, 100-step warmup, inverse-square-root decay, label smoothing 0.1, gradient clipping 1.0 and CUDA AMP. It has a **soft 900-second wall-time limit** and saves every 200 steps. `--steps` alone does not remove that time limit.
+The default recipe is intentionally bounded: batch size 8, peak LR 0.0003, 100-step warmup, inverse-square-root decay, label smoothing 0.1, gradient clipping 1.0 and CUDA AMP. It has a **soft 900-second wall-time limit** and saves every 200 steps. `--steps` alone does not remove that time limit. `--fresh`, `--init-checkpoint` and `--resume` are mutually exclusive; fresh mode creates a new optimizer as well as random weights.
+
+`--batch-size` is the device microbatch; `--accumulation-steps` combines token-weighted gradients before one update. `--validate-every` controls validation/checkpoint frequency. The separate `configs/efficient_training.json` illustrates microbatch 4 × accumulation 4 and less frequent saves. It is an un-tuned new experiment configuration, not a replacement config for exact resume of historical weights.
 
 | Artifact | Meaning |
 | --- | --- |
@@ -210,6 +222,7 @@ The following example assumes the previous report actually reached step 1,000. O
 
 ```bash
 python scripts/train.py \
+  --config checkpoints/local_train_01/config.json \
   --resume checkpoints/local_train_01/step_0001000.pt \
   --steps 2000 \
   --device cuda \
@@ -218,7 +231,7 @@ python scripts/train.py \
 
 This requests **2,000 total continuation updates**, not 2,000 additional ones. The target must exceed the saved completed step. Stateful resume restores optimizer/scheduler/scaler, RNG, epoch and consumed-batch offset. It reconstructs the stream by reading past consumed batches, so a late-epoch resume can spend time scanning before its next update.
 
-The release, tokenizer, model source, reader source, critical configuration and device type must match. Only the step target, wall-time bound and logging interval are excluded from the configuration signature. Even changing `validate_every` or batch size is rejected for exact resume. Keep earlier best checkpoint files if their paths appear in the restored state. A report copied from another machine can contain absolute historical paths; use the actual transferred file locations for CLI arguments.
+The release, tokenizer, model source, reader source, critical configuration and device type must match. New version-2 checkpoints additionally check training engine/runner hashes; legacy version-1 checkpoints remain supported with accumulation=1. Only the step target, wall-time bound and logging interval are excluded from the configuration signature. Changing accumulation, `validate_every` or batch size is rejected for exact resume. Use the saved `config.json` to retain CLI overrides. Keep earlier best checkpoint files if their paths appear in the restored state. A report copied from another machine can contain absolute historical paths; use the actual transferred file locations for CLI arguments.
 
 A supplemental-adaptation checkpoint is not a stateful continuation checkpoint. Use the [separate adaptation guide](../features/supplemental-data/general-domain-support.md) for that optional experiment; it is not part of the main route.
 
@@ -228,11 +241,32 @@ For a new experiment, copy `configs/training.json` to a separately named local c
 
 For example, the following configuration changes are an operational illustration, **not a quality-tuned recipe**: `max_wall_seconds: 3600`, `validate_every: 1000`. Start it with a new `--init-checkpoint` workflow and new output directory. For exact resume of an existing run, change only allowed fields instead; checkpoint frequency cannot be changed under the current resume contract.
 
-There is no gradient-accumulation CLI, token-budget batching, distributed training or automatic retention policy. A larger batch changes training behavior and memory demand; it is not an automatic quality fix. With the recorded batch size, 50,000 steps covered only 400,000 examples out of 13.9 million training pairs. No fixed step count here promises adequate convergence.
+Gradient accumulation is available; token-budget batching, distributed training and automatic retention are not. A larger effective batch changes optimization; it is not an automatic quality fix. With the historical batch size, 50,000 steps covered only 400,000 examples out of 13.9 million training pairs. No fixed step count here promises adequate convergence.
+
+Before a long run, measure a bounded fresh resource pilot:
+
+```bash
+python scripts/benchmark_training.py \
+  --batch-size 4 --accumulation-steps 4 --steps 20 \
+  --max-wall-seconds 120 --device cuda \
+  --output-dir checkpoints/local_resource_pilot
+```
+
+This trains separate random weights, not your selected model. `benchmark.json` includes end-to-end tokens/second and CUDA allocated/reserved peaks. Startup, checksum scans, validation and saving are included; this is not steady-state GPU throughput. Compare settings with the same effective example budget and data order. Accumulation may save memory without increasing speed.
 
 Each full stateful checkpoint is roughly 0.34 GiB in the recorded run. Saving 100 checkpoints used about 34 GiB. Plan disk space and a save interval **before a new run**. Preserve last-resumable and selected-best artifacts; this manual performs no automatic deletion. Do not remove the earlier best checkpoint while later reports still reference it.
 
-Use validation to choose a candidate and keep the test split for final evaluation. The current runner uses 16 validation batches by default: 128 pairs, not full validation. Its token NLL and teacher-forced accuracy are not BLEU/chrF or a guarantee of meaningful generation. The historical full-validation comparison was a separate evaluation; there is no dedicated full-corpus generation-metrics CLI in this release.
+Use validation to choose a candidate and keep the test split for final evaluation. The original config uses 16 validation batches by default: 128 pairs, not full validation. Its token NLL and teacher-forced accuracy are not BLEU/chrF or a guarantee of meaningful generation. Standalone full/sampled evaluation is now available:
+
+```bash
+python scripts/evaluate.py \
+  --checkpoint checkpoints/local_train_01/step_0001000.pt \
+  --full-split --batch-size 8 --generate-examples 8 \
+  --max-new-tokens 64 --device cuda \
+  --output-dir logs/local_train_01_validation
+```
+
+Replace the checkpoint with a real saved path. Without `--full-split`, the default is 16 batches; `--max-batches` changes that cap. `--generate-examples 0` skips greedy examples. Reports record exact scope, hashes and actual outputs. `--split test` is opt-in for final evaluation. This computes NLL/teacher-forced accuracy and qualitative generation, not corpus BLEU/chrF, and never trains, rewrites the release or promotes a model.
 
 ## 10. Translate with your checkpoint
 
@@ -280,7 +314,7 @@ The runner registers a local `siyaq` kernel and writes actual cell outputs back 
 python scripts/execute_notebooks.py notebooks/01_data_exploration.ipynb notebooks/03_transformer.ipynb notebooks/04_inference.ipynb
 ```
 
-Render the standalone diagrams with `python scripts/render_notebook_figures.py`; this does not load weights. Do not refresh historical evidence unless its original measured reports are present and you intend to update the record.
+Render SIYAQ schematics with `python scripts/render_notebook_figures.py`; this does not load weights. Original paper figures are extracted separately with `scripts/extract_paper_figures.py`; see [attribution and reproduction](../../notebooks/assets/paper/README.md). Do not refresh historical evidence unless its original measured reports are present and you intend to update the record.
 
 ## 12. Check the implementation and diagnose setup failures
 
