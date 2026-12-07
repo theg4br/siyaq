@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="856.8pt" height="640.754489pt" viewBox="0 0 856.8 640.754489" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 640.754489
+L 856.8 640.754489
+L 856.8 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 41.72459 116.481461
+L 414.590164 116.481461
+Q 419.423607 116.481461 419.423607 112.157075
+L 419.423607 67.677675
+Q 419.423607 63.353289 414.590164 63.353289
+L 41.72459 63.353289
+Q 36.891148 63.353289 36.891148 67.677675
+L 36.891148 112.157075
+Q 36.891148 116.481461 41.72459 116.481461
+z
+" clip-path="url(#p9c23560445)" style="fill: #236b8e; opacity: 0.1"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 41.72459 209.146879
+L 414.590164 209.146879
+Q 419.423607 209.146879 419.423607 204.822492
+L 419.423607 160.343092
+Q 419.423607 156.018706 414.590164 156.018706
+L 41.72459 156.018706
+Q 36.891148 156.018706 36.891148 160.343092
+L 36.891148 204.822492
+Q 36.891148 209.146879 41.72459 209.146879
+z
+" clip-path="url(#p9c23560445)" style="fill: #236b8e; opacity: 0.1"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 41.72459 301.812296
+L 414.590164 301.812296
+Q 419.423607 301.812296 419.423607 297.487909
+L 419.423607 253.008509
+Q 419.423607 248.684123 414.590164 248.684123
+L 41.72459 248.684123
+Q 36.891148 248.684123 36.891148 253.008509
+L 36.891148 297.487909
+Q 36.891148 301.812296 41.72459 301.812296
+z
+" clip-path="url(#p9c23560445)" style="fill: #236b8e; opacity: 0.1"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 41.72459 394.477713
+L 414.590164 394.477713
+Q 419.423607 394.477713 419.423607 390.153326
+L 419.423607 345.673926
+Q 419.423607 341.34954 414.590164 341.34954
+L 41.72459 341.34954
+Q 36.891148 341.34954 36.891148 345.673926
+L 36.891148 390.153326
+Q 36.891148 394.477713 41.72459 394.477713
+z
+" clip-path="url(#p9c23560445)" style="fill: #236b8e; opacity: 0.1"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 41.72459 487.14313
+L 414.590164 487.14313
+Q 419.423607 487.14313 419.423607 482.818744
+L 419.423607 438.339343
+Q 419.423607 434.014957 414.590164 434.014957
+L 41.72459 434.014957
+Q 36.891148 434.014957 36.891148 438.339343
+L 36.891148 482.818744
+Q 36.891148 487.14313 41.72459 487.14313
+z
+" clip-path="url(#p9c23560445)" style="fill: #236b8e; opacity: 0.1"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 41.72459 579.808547
+L 414.590164 579.808547
+Q 419.423607 579.808547 419.423607 575.484161
+L 419.423607 531.00476
+Q 419.423607 526.680374 414.590164 526.680374
+L 41.72459 526.680374
+Q 36.891148 526.680374 36.891148 531.00476
+L 36.891148 575.484161
+Q 36.891148 579.808547 41.72459 579.808547
+z
+" clip-path="url(#p9c23560445)" style="fill: #236b8e; opacity: 0.1"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 228.157377 119.721433
+Q 228.157377 136.252921 228.157377 151.442768
+" clip-path="url(#p9c23560445)" style="fill: none; stroke: #236b8e; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 230.557377 146.642768
+L 228.157377 151.442768
+L 225.757377 146.642768
+z
+" clip-path="url(#p9c23560445)" style="fill: #236b8e; stroke: #236b8e; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 228.157377 212.38685
+Q 228.157377 228.918338 228.157377 244.108185
+" clip-path="url(#p9c23560445)" style="fill: none; stroke: #236b8e; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 230.557377 239.308185
+L 228.157377 244.108185
+L 225.757377 239.308185
+z
+" clip-path="url(#p9c23560445)" style="fill: #236b8e; stroke: #236b8e; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 228.157377 305.052267
+Q 228.157377 321.583755 228.157377 336.773602
+" clip-path="url(#p9c23560445)" style="fill: none; stroke: #236b8e; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 230.557377 331.973602
+L 228.157377 336.773602
+L 225.757377 331.973602
+z
+" clip-path="url(#p9c23560445)" style="fill: #236b8e; stroke: #236b8e; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 228.157377 397.717684
+Q 228.157377 414.249172 228.157377 429.439019
+" clip-path="url(#p9c23560445)" style="fill: none; stroke: #236b8e; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 230.557377 424.639019
+L 228.157377 429.439019
+L 225.757377 424.639019
+z
+" clip-path="url(#p9c23560445)" style="fill: #236b8e; stroke: #236b8e; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 228.157377 490.383101
+Q 228.157377 506.914589 228.157377 522.104436
+" clip-path="url(#p9c23560445)" style="fill: none; stroke: #236b8e; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 230.557377 517.304436
+L 228.157377 522.104436
+L 225.757377 517.304436
+z
+" clip-path="url(#p9c23560445)" style="fill: #236b8e; stroke: #236b8e; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #233541" x="228.157377" y="92.515422" transform="rotate(-0 228.157377 92.515422)">Pinned remote UN Parquet</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #a45528" x="469.829508" y="72.619831" transform="rotate(-0 469.829508 72.619831)">NETWORK</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(469.829508 104.618906)">17 shards / 20,044,478 pairs</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(469.829508 118.618906)">Source shards are not retained locally</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #233541" x="228.157377" y="185.180839" transform="rotate(-0 228.157377 185.180839)">HTTPS ranges → Arrow batches</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #a45528" x="469.829508" y="165.285248" transform="rotate(-0 469.829508 165.285248)">RAM</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(469.829508 197.284323)">2 MiB blocks × 4 per file; 3 fetch workers</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(469.829508 211.284323)">16,384 rows per batch; queue of 6 events</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #233541" x="228.157377" y="277.846256" transform="rotate(-0 228.157377 277.846256)">Normalize and filter</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #a45528" x="469.829508" y="257.950665" transform="rotate(-0 469.829508 257.950665)">LOCAL DISK</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(469.829508 289.94974)">Compressed candidates + quarantine</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(469.829508 303.94974)">Completed shard receipts and hashes</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #233541" x="228.157377" y="370.511673" transform="rotate(-0 228.157377 370.511673)">Global deduplication → clean splits</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #a45528" x="469.829508" y="350.616082" transform="rotate(-0 469.829508 350.616082)">DISK + WORKING RAM</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(469.829508 382.615157)">DuckDB: configured 512 MB / 2 threads</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(469.829508 396.615157)">Disk-backed tables and spill workspace</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #233541" x="228.157377" y="463.17709" transform="rotate(-0 228.157377 463.17709)">Train-only BPE → encoded parts</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #a45528" x="469.829508" y="443.281499" transform="rotate(-0 469.829508 443.281499)">LOCAL DISK</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(469.829508 475.280574)">250,000 fit pairs; variable-length token lists</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(469.829508 489.280574)">2,048-pair batches; 100,000 rows per part</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #233541" x="228.157377" y="555.842507" transform="rotate(-0 228.157377 555.842507)">Verified loader → padded batch</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #a45528" x="469.829508" y="535.946916" transform="rotate(-0 469.829508 535.946916)">RAM → MODEL DEVICE</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(469.829508 567.945991)">4,096-example shuffle buffer; length buckets</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(469.829508 581.945991)">Dynamic padding; no full-split materialization</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #526675" x="435.304918" y="618.110252" transform="rotate(-0 435.304918 618.110252)">Component limits are not a total process-memory bound. Local intermediates and spill space are required.</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="428.4" y="16.318125" transform="rotate(-0 428.4 16.318125)">From remote parallel text to local model batches</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9c23560445">
+   <rect x="7.2" y="34.318125" width="842.4" height="599.236364"/>
+  </clipPath>
+ </defs>
+</svg>

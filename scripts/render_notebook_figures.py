@@ -10,7 +10,8 @@ sys.path.insert(0, str(ROOT / "notebooks"))
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from _support import process_flow, residual_path, style_plots, transformer_overview
+from _support import (attention_mechanics, data_resource_flow, process_flow,
+                      residual_path, style_plots, transformer_overview)
 
 
 def main():
@@ -20,7 +21,9 @@ def main():
     figures = [("transformer-overview", transformer_overview()),
                ("project-flow", process_flow("project")),
                ("inference-flow", process_flow("inference")),
-               ("post-norm-residual", residual_path())]
+               ("post-norm-residual", residual_path()),
+               ("attention-mechanics", attention_mechanics()),
+               ("data-resource-flow", data_resource_flow())]
     for name, figure in figures:
         for extension in ("svg", "png"):
             path = folder / f"{name}.{extension}"
