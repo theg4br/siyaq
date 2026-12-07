@@ -2,13 +2,15 @@
 
 An English-to-Arabic research implementation of *Attention Is All You Need* (Vaswani et al., 2017), using PyTorch tensor operations and basic layers. The project connects a memory-bounded parallel-text pipeline to explicit attention, an encoder–decoder, checkpointed training and autoregressive inference.
 
-**This research iteration is closed as an implementation and learning project.** Its main deliverables are the paper walkthrough, reproducible data preparation and local training workflow. The saved model is experimental and still produces poor translations; it is not a finished translation product.
+**Research deliverable: an implementation and learning project.** Its main deliverables are the paper walkthrough, reproducible data preparation and local training workflow. Follow-up resource tooling supports new experiments; the saved model is experimental and still produces poor translations, not a finished translation product.
 
 ## Read the implementation
 
-![SIYAQ encoder–decoder architecture](notebooks/assets/transformer-overview.png)
+![Original Figure 1 from Attention Is All You Need](notebooks/assets/paper/figure-1-transformer.png)
 
-The diagram shows the configured model: three encoder and three decoder blocks, width 256, eight heads and a shared 32,000-token BPE vocabulary. Embedding matrices and the output projection are separate. This is a smaller implementation of the paper's architecture, not a reproduction of Transformer Base or its benchmark results.
+Figure 1 reproduced from Vaswani et al., [Attention Is All You Need](https://arxiv.org/pdf/1706.03762v7), page 3. [Attribution and extraction details](notebooks/assets/paper/README.md).
+
+We implement its embedding/position inputs, attention blocks, Add & Norm, FFN and vocabulary projection explicitly. SIYAQ's configured model uses **three** encoder and decoder blocks, width **256**, eight heads and a shared 32,000-token BPE vocabulary. Embedding matrices and the output projection are separate. This is a smaller implementation of the paper's architecture, not a reproduction of Transformer Base or its benchmark results. The [paper-to-code map](docs/features/transformer/paper-to-code.md) identifies each original diagram block in our classes.
 
 | Start here | What you will find |
 | --- | --- |
@@ -34,7 +36,9 @@ Default notebook execution does not download data or start training. Notebook 02
 
 PyTorch supplies autograd, optimizers and GPU execution. SentencePiece supplies BPE; PyArrow, DuckDB and fsspec support data processing. “From scratch” describes the Transformer implementation, not a reimplementation of these libraries.
 
-![Explicit attention computation](notebooks/assets/attention-mechanics.png)
+![Original Figure 2: scaled dot-product attention and multi-head attention](notebooks/assets/paper/figure-2-attention.png)
+
+Figure 2 reproduced from Vaswani et al., [Attention Is All You Need](https://arxiv.org/pdf/1706.03762v7), page 4. The MatMul, Scale, Mask, SoftMax, head concatenation and Linear boxes correspond to operations in `SelfAttention.forward`.
 
 Attention weights are computed from `QKᵀ / sqrt(d_head)`, with blocked positions masked before softmax. In cross-attention, the decoder supplies Q and encoder memory supplies K/V. The [architecture guide](docs/features/transformer/paper-to-code.md) follows these operations into the actual classes.
 
@@ -69,6 +73,8 @@ The selected candidate was not deployed over the earlier development checkpoint.
 Use Python 3.12 with `venv` and `pip`. Check the official [PyTorch installation selector](https://pytorch.org/get-started/locally/) against your OS and driver before installing: the tracked dependency files record the original Linux CUDA environment and are not universal CPU/macOS lockfiles.
 
 Follow the [local training manual](docs/guides/local-training.md) in order. It distinguishes a fresh preparation from reusing an existing checkpoint-bound release, then shows how to load a batch, create your own initial checkpoint and train without relying on this machine's untracked files. Datasets, tokenizer artifacts and checkpoints are not included in a Git checkout.
+
+The [resource-aware training guide](docs/features/training/efficient-training.md) documents direct `--fresh` training, token-weighted gradient accumulation, wall-time/checkpoint controls, a bounded resource pilot and standalone evaluation. These tools do not imply a measured speedup or improved translation quality. Existing defaults remain accumulation=1; legacy stateful checkpoints remain supported under their original configuration.
 
 ## Repository map
 

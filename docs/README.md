@@ -1,6 +1,6 @@
 # Documentation map
 
-SIYAQ is closed for this research iteration as a from-scratch Transformer implementation and data-engineering walkthrough. Begin with the current guides below; phase reports preserve what was measured at the time, including earlier test counts and checkpoint selections.
+SIYAQ is a from-scratch Transformer research implementation and data-engineering walkthrough. The latest follow-up adds original paper figures and resource-aware training tools. Begin with the current guides below; phase reports preserve what was measured at the time, including earlier test counts and checkpoint selections.
 
 ## Learn and reproduce
 
@@ -9,6 +9,7 @@ SIYAQ is closed for this research iteration as a from-scratch Transformer implem
 | [Paper to code](features/transformer/paper-to-code.md) | Component mapping, equations, shapes and architectural differences |
 | [Local training manual](guides/local-training.md) | Fresh machine setup, data preparation/reuse, batching, training and inference |
 | [Resource-efficient preparation](features/un-corpus/resource-efficient-pipeline.md) | Memory/storage decisions, data flow and corpus accounting |
+| [Resource-aware training](features/training/efficient-training.md) | Fresh initialization, gradient accumulation, bounded pilots and independent evaluation |
 | [Notebook route](../notebooks/README.md) | Four real notebooks with explanations and saved outputs |
 
 ## Reference contracts

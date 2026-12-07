@@ -2,11 +2,25 @@
 
 SIYAQ implements the encoder–decoder computation with explicit PyTorch operations. This guide explains the path from token IDs to next-token logits, then separates architectural fidelity from the smaller experiment actually trained. The executable companion is [notebook 03](../../../notebooks/03_transformer.ipynb); all classes below live in [transformer.py](../../../src/models/transformer.py).
 
-The reference is Vaswani et al., [Attention Is All You Need, sections 3 and 5](https://arxiv.org/abs/1706.03762). SIYAQ's diagrams are original schematics of this code, not copied figures or measured attention alignments.
+The reference is Vaswani et al., [Attention Is All You Need, sections 3 and 5](https://arxiv.org/abs/1706.03762). Figures 1 and 2 below are cropped directly from the original paper, with their captions intact; see [source, permission and extraction provenance](../../../notebooks/assets/paper/README.md). The residual and inference diagrams are separately authored SIYAQ schematics. None are measurements of learned SIYAQ alignments.
 
 ## 1. The full path
 
-![Configured encoder–decoder](../../../notebooks/assets/transformer-overview.png)
+![Original Figure 1: Transformer model architecture](../../../notebooks/assets/paper/figure-1-transformer.png)
+
+Figure 1, Vaswani et al. (2017), [arXiv v7, page 3](https://arxiv.org/pdf/1706.03762v7). Read the original boxes against this implementation map:
+
+| Original diagram label | SIYAQ implementation | Interpretation |
+| --- | --- | --- |
+| Input / Output Embedding | `Encoder.word_embedding`, `Decoder.word_embedding` | Separate trainable lookups, scaled by the square root of width |
+| Positional Encoding | `SinusoidalPositionalEncoding` | Fixed sine/cosine table added to token vectors |
+| Encoder Multi-Head Attention | `EncoderBlock.attention` | Q/K/V all come from the source |
+| Masked Multi-Head Attention | `DecoderBlock.self_attention` | Blocks future target positions and PAD |
+| Decoder middle Multi-Head Attention | `DecoderBlock.cross_attention` | Q from decoder; K/V from encoder memory |
+| Add & Norm | `norm1`, `norm2`, `norm3` around residual sums | Post-norm with dropout on the sublayer branch |
+| Feed Forward | Each block's `feed_forward` | Position-wise Linear → ReLU → Linear |
+| N× | `Encoder.layers`, `Decoder.layers` | Three repeats in our saved configuration rather than six |
+| Linear / Softmax | `Decoder.fc_out` / cross entropy or argmax downstream | Model returns raw logits; cross entropy includes log-softmax, and greedy argmax needs no separate softmax |
 
 English IDs enter an encoder that can attend across the whole non-padding source. Its output is a sequence of contextual vectors called memory. The decoder uses an Arabic prefix, attends only to its past and current input positions, and reads that English memory through cross-attention. A final linear layer produces scores over the vocabulary at every decoder position.
 
@@ -39,7 +53,9 @@ Sharing a BPE vocabulary does not mean sharing weights. SIYAQ has separate sourc
 
 ## 3. Attention without a packaged attention layer
 
-![Projection, attention and merge](../../../notebooks/assets/attention-mechanics.png)
+![Original Figure 2: attention operations and heads](../../../notebooks/assets/paper/figure-2-attention.png)
+
+Figure 2, Vaswani et al. (2017), [arXiv v7, page 4](https://arxiv.org/pdf/1706.03762v7). In the left panel, the lower MatMul is `queries @ keys.transpose(-2,-1)`, Scale divides by `sqrt(head_dim)`, Mask is `masked_fill`, SoftMax is `torch.softmax`, and the upper MatMul combines weights with values. In the right panel, the three input Linear boxes are our Q/K/V projections; head reshaping implements parallel heads, `transpose(...).reshape(...)` performs Concat, and `fc_out` is the final Linear.
 
 `SelfAttention` is also used for cross-attention despite its name. Three bias-free linear projections compute Q, K and V over the full model width. Reshaping and transposing split that width into heads; this is not a separate shared projection applied to each pre-sliced head.
 

@@ -24,9 +24,9 @@ All four notebooks retain executed outputs. Explanations and graph labels are En
 
 ## Know what a figure represents
 
-`assets/` contains schematics, not measurements. Positional vectors come from the actual class. Attention heatmaps use random weights and synthetic features, not learned bilingual alignments. The memory graph is an analytical tensor-size estimate, not measured peak GPU usage.
+`assets/` contains SIYAQ schematics and, under `paper/`, attributed original paper figures. Positional vectors come from the actual class. Attention heatmaps use random weights and synthetic features, not learned bilingual alignments. The memory graph is an analytical tensor-size estimate, not measured peak GPU usage.
 
-The standalone attention and resource-flow diagrams also appear in the README and guides. They show tensor routing and component resource bounds, not trained attention maps or measured speedups.
+The README and architecture guide now lead with original Figures 1 and 2 from the paper, also included in notebook 03. Their [attribution and crop provenance](assets/paper/README.md) distinguish them from our supplementary schematics. The original paper images are regenerated with `scripts/extract_paper_figures.py`, not the schematic renderer. Data-flow images describe our pipeline, not the paper's experimental infrastructure.
 
 Training and generation plots use the small JSON snapshots in `evidence/`. Each records its historical role and source-report hashes. Downsampled training points, small validation samples, full validation and synthetic test outputs are labeled separately. Snapshots do not replace original reports or change model identity.
 
