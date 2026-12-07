@@ -1,91 +1,114 @@
-# SIYAQ
+# SIYAQ — the Transformer, built from scratch
 
-An English-to-Arabic translation research project with a Transformer implemented from PyTorch primitives. The configured model has three encoder blocks, three decoder blocks and width 256. It follows the original encoder–decoder design but is not an exact reproduction of Transformer Base.
+An English-to-Arabic research implementation of *Attention Is All You Need* (Vaswani et al., 2017), using PyTorch tensor operations and basic layers. The project connects a memory-bounded parallel-text pipeline to explicit attention, an encoder–decoder, checkpointed training and autoregressive inference.
 
-**Research status:** data preparation, custom attention, bounded training, checkpoints and a separate FastAPI worker are implemented. Generated translations remain poor. Successful API responses do not establish translation quality.
+**This research iteration is closed as an implementation and learning project.** Its main deliverables are the paper walkthrough, reproducible data preparation and local training workflow. The saved model is experimental and still produces poor translations; it is not a finished translation product.
 
-## Start with the notebooks
+## Read the implementation
 
-These are the primary walkthrough: real `.ipynb` files with explanations, executed cells, diagrams and results.
+![SIYAQ encoder–decoder architecture](notebooks/assets/transformer-overview.png)
 
-| Order | Notebook | Main question |
+The diagram shows the configured model: three encoder and three decoder blocks, width 256, eight heads and a shared 32,000-token BPE vocabulary. Embedding matrices and the output projection are separate. This is a smaller implementation of the paper's architecture, not a reproduction of Transformer Base or its benchmark results.
+
+| Start here | What you will find |
+| --- | --- |
+| [Paper → implementation](docs/features/transformer/paper-to-code.md) | Equations, tensor shapes, component diagrams, code locations and deliberate differences from the paper |
+| [Local training manual](docs/guides/local-training.md) | Environment setup, obtaining/loading data, smoke training, continuation, resume and inference |
+| [Data pipeline engineering](docs/features/un-corpus/resource-efficient-pipeline.md) | How 20 million input pairs were processed without retaining a raw corpus or loading it all into RAM |
+| [Documentation index](docs/README.md) | Current guides, contracts and historical experiment reports |
+
+The primary interactive explanation is in actual Jupyter notebooks, with saved outputs:
+
+| Order | Notebook | Focus |
 | --- | --- | --- |
-| 01 | [Data exploration](notebooks/01_data_exploration.ipynb) | Why this corpus, what survived cleaning, and what remains uncertain? |
-| 02 | [Data preparation](notebooks/02_data_preparation.ipynb) | How do pairs become BPE IDs, shifted labels and masked batches? |
-| 03 | [Transformer architecture](notebooks/03_transformer.ipynb) | How do Q/K/V, heads, residuals and cross-attention produce logits? |
-| 04 | [Inference](notebooks/04_inference.ipynb) | How does a checkpoint generate Arabic, and what do the failures reveal? |
+| 01 | [Data exploration](notebooks/01_data_exploration.ipynb) | Source choice, corpus census, cleaning decisions and limitations |
+| 02 | [Data preparation](notebooks/02_data_preparation.ipynb) | BPE, token IDs, teacher forcing, padding and masks |
+| 03 | [Transformer architecture](notebooks/03_transformer.ipynb) | Q/K/V, positions, attention, residuals, FFN, dimensions and training curves |
+| 04 | [Inference](notebooks/04_inference.ipynb) | Checkpoint identity, greedy generation, separate API worker and actual failures |
 
-`Run All` does not download a corpus, refit BPE, load another GPU checkpoint or start training. Notebook 02 requires the processed local release. The others use tracked historical evidence and small CPU demonstrations. Optional training and live HTTP inference are off by default. See [notebook usage](notebooks/README.md).
+Default notebook execution does not download data or start training. Notebook 02 needs the processed release; saved outputs can be read without it. See [notebook usage](notebooks/README.md). These guides supplement the notebooks rather than replacing them with Markdown copies.
 
-## Project structure
+## What “from scratch” means here
+
+[`src/models/transformer.py`](src/models/transformer.py) implements scaled dot-product attention, head splitting/concatenation, sinusoidal positions, post-norm residual blocks, encoder self-attention, masked decoder self-attention and encoder–decoder cross-attention. It uses `nn.Linear`, `nn.Embedding`, `nn.LayerNorm`, dropout and tensor operations; it does not use `nn.Transformer`, `nn.MultiheadAttention`, pretrained weights or a translation service.
+
+PyTorch supplies autograd, optimizers and GPU execution. SentencePiece supplies BPE; PyArrow, DuckDB and fsspec support data processing. “From scratch” describes the Transformer implementation, not a reimplementation of these libraries.
+
+![Explicit attention computation](notebooks/assets/attention-mechanics.png)
+
+Attention weights are computed from `QKᵀ / sqrt(d_head)`, with blocked positions masked before softmax. In cross-attention, the decoder supplies Q and encoder memory supplies K/V. The [architecture guide](docs/features/transformer/paper-to-code.md) follows these operations into the actual classes.
+
+## Processing the corpus within a local resource budget
+
+![Streaming data preparation and local storage boundaries](notebooks/assets/data-resource-flow.png)
+
+The pinned UN Parallel Corpus release contained **20,044,478 pairs in 17 shards**. HTTPS range reads, bounded in-memory queues, batch processing, disk-backed global deduplication and sharded Parquet outputs made processing possible without a retained raw copy. Train-only BPE and variable-length token storage feed a streaming, dynamically padded PyTorch loader.
+
+| Recorded stage | Pairs |
+| --- | ---: |
+| Remote input census | 20,044,478 |
+| Accepted normalized candidates | 17,502,849 |
+| After global pair/source/target deduplication | 13,951,991 |
+| Encoded training split | 13,922,872 |
+| Encoded validation / test | 13,874 / 13,882 |
+
+The release passed 537 structural and artifact checks. This does not certify translation alignment or document-level holdout independence. No before/after speed benchmark was run: the engineering claim is bounded-memory processing and recoverability, not an unmeasured speedup. See [mechanisms, tradeoffs and evidence](docs/features/un-corpus/resource-efficient-pipeline.md).
+
+## Computational resources and research limitations
+
+The experiments were constrained by the available **RTX 3060 Laptop GPU (6 GiB VRAM), roughly 13 GiB system RAM and a limited training-time budget**. We used a 30,130,688-parameter model, batches of eight, CUDA mixed precision and short bounded runs. These constraints limited the scale of experiments; they are **not a proven sole cause** of poor translation quality.
+
+The main UN run stopped at 50,000 updates: 400,000 example presentations, approximately **2.87% of one training epoch**. The selected step-49,800 checkpoint achieved full-validation NLL **6.1951** and teacher-forced token accuracy **20.02%** over 13,874 pairs. All seven reviewed basic diagnostic prompts still produced incorrect translations. Lower loss does not establish usable autoregressive translation. The separate 300-pair synthetic support experiment did not resolve the failures either.
+
+The final 20,000-update session took about 14 minutes and peaked at about 1.55 GiB of allocated CUDA tensor memory. That is not total GPU/process memory or a full-corpus runtime estimate. It also shows that the configured model did not simply exhaust all 6 GiB of VRAM. Domain mismatch, optimization choices, source conditioning and broader translation evaluation remain unresolved. No corpus BLEU/chrF result or successful paper-quality reproduction is claimed.
+
+The selected candidate was not deployed over the earlier development checkpoint. Historical service checks do not imply that a server is currently running. See the [measured training report](docs/phases/model-development/extended-training-results.md) and [closure record](docs/phases/project-organization/research-handoff.md).
+
+## Run it on your machine
+
+Use Python 3.12 with `venv` and `pip`. Check the official [PyTorch installation selector](https://pytorch.org/get-started/locally/) against your OS and driver before installing: the tracked dependency files record the original Linux CUDA environment and are not universal CPU/macOS lockfiles.
+
+Follow the [local training manual](docs/guides/local-training.md) in order. It distinguishes a fresh preparation from reusing an existing checkpoint-bound release, then shows how to load a batch, create your own initial checkpoint and train without relying on this machine's untracked files. Datasets, tokenizer artifacts and checkpoints are not included in a Git checkout.
+
+## Repository map
 
 ```text
 siyaq/
-├── configs/                 # Data, smoke and continuation settings
+├── configs/                 # Preparation, smoke and continuation settings
 ├── data/
-│   ├── raw/                 # No downloaded raw corpus retained
-│   ├── processed/           # Ignored frozen releases and support data
-│   └── supplemental/        # Small tracked assistant-authored pairs
-├── notebooks/
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_data_preparation.ipynb
-│   ├── 03_transformer.ipynb
-│   ├── 04_inference.ipynb
-│   ├── _support.py          # Presentation helpers only
-│   ├── assets/              # Offline schematics
-│   └── evidence/            # Historical report snapshots and source hashes
+│   ├── raw/                 # Empty; no retained source shards
+│   ├── processed/           # Ignored manifests, tokenizer and processed shards
+│   └── supplemental/        # Tracked authored pairs; separate experiment
+├── notebooks/               # Four executed lessons, presentation helpers
+│   ├── assets/              # Locally rendered PNG/SVG diagrams
+│   └── evidence/            # Historical measurements with source hashes
 ├── src/
-│   ├── data/                # Reading, cleaning, BPE, validation and batching
-│   ├── models/              # Explicit attention and encoder–decoder
-│   ├── training/            # Engine, checkpoints and bounded experiments
-│   ├── evaluation/          # Greedy decoding and model-owning worker
-│   ├── webapp/              # Model-free FastAPI app and HTTP contracts
-│   └── utils/               # Reserved; avoid an unstructured helper dumping ground
-├── scripts/                 # CLI entry points
-├── tests/                   # Data, model, API and notebook regressions
-├── checkpoints/             # Ignored local weights and experiment reports
-├── logs/                    # Ignored runtime artifacts
+│   ├── data/                # Streaming, cleaning, BPE and input contracts
+│   ├── models/              # Transformer implementation
+│   ├── training/            # Engine, checkpoints and experiment runners
+│   ├── evaluation/          # Decoding and model-owning FastAPI worker
+│   ├── webapp/              # Model-free FastAPI gateway
+│   └── utils/               # Reserved; currently empty
+├── scripts/                 # CLI entry points, not duplicate models
+├── tests/                   # Data, model, training, API and notebook checks
+├── checkpoints/             # Ignored weights and experiment reports
+├── logs/                    # Ignored runtime output
 ├── docs/
-│   ├── features/            # Contracts and operational guides
-│   └── phases/              # Measured results and decisions
-├── requirements.txt         # Runtime and data dependencies
+│   ├── guides/              # End-to-end local operation manual
+│   ├── features/            # Architecture and data/serving contracts
+│   └── phases/              # Historical measurements and closure decisions
+├── requirements.txt         # Runtime; original CUDA build pinned
 ├── requirements-notebooks.txt
-└── requirements-dev.txt
+├── requirements-dev.txt
+├── .python-version
+└── .gitignore
 ```
 
-The direct `src/data`, `src/models` and related layout is retained as requested. This is not an installable `src/siyaq` package yet. Entry points add `src` to their import path; no compatibility aliases or package migration were introduced.
+The direct `src/data`, `src/models`, etc. layout is intentional. This repository is not an installable `src/siyaq` package; run scripts from the repository root. Ignored and empty directories may not exist in a fresh checkout. Import paths and hashed research implementations are preserved to avoid invalidating existing checkpoint identities.
 
-## Environment and checks
+## Attribution
 
-Use Python 3.12 and the existing project-local `.venv`. Dependency groups are pinned. On another machine, install `requirements-notebooks.txt` for notebook work or `requirements-dev.txt` for the full test environment, after checking the CUDA build against the driver.
+- Vaswani et al. (2017), [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762).
+- Ziemski, Junczys-Dowmunt and Pouliquen (2016), *The United Nations Parallel Corpus v1.0*. The United Nations is the information source; see the [source and preparation record](docs/phases/data-preparation/overview.md).
 
-```bash
-source .venv/bin/activate
-python -m pip check
-python -m unittest discover -s tests -v
-python scripts/execute_notebooks.py
-```
-
-Processed data, tokenizer files and checkpoints are not committed. The local release manifest establishes their identity; notebooks do not prepare missing data automatically.
-
-## Run the development API
-
-Start the worker and app in separate terminals, using the actual local checkpoint:
-
-```bash
-source .venv/bin/activate
-taskset -c 0 python scripts/serve_model.py \
-  --checkpoint checkpoints/training_20261206T130814946135Z/step_0029600.pt \
-  --port 8766
-```
-
-```bash
-source .venv/bin/activate
-python scripts/serve.py --port 8765 --model-port 8766
-```
-
-Open [Swagger](http://127.0.0.1:8765/docs). See [the API guide](docs/features/inference/local-api.md) for `/health`, `/model`, `/translate`, validation limits and error behavior.
-
-## Results and improvement priorities
-
-The [extended training report](docs/phases/model-development/extended-training-results.md) and [mixed-adaptation report](docs/phases/model-development/supplemental-adaptation-results.md) record actual measurements and remaining failures. The synthetic candidate was not promoted. The [organization review](docs/phases/project-organization/review.md) separates completed organization work from quality diagnostics, broader evaluation and optional packaging follow-ups.
+The code, executed explanations and measured limitations are the deliverable of this iteration. Further training is an explicit follow-up experiment, not work running automatically in the background.

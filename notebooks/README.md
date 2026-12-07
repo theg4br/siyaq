@@ -2,6 +2,8 @@
 
 Read the four `.ipynb` files in numerical order. Code cells have explanatory context, and the implementation remains in `src/`, not copied into a second notebook-only model.
 
+This research iteration is closed as an implementation study. The [paper-to-code guide](../docs/features/transformer/paper-to-code.md) and [data engineering guide](../docs/features/un-corpus/resource-efficient-pipeline.md) provide reference maps; the [local manual](../docs/guides/local-training.md) explains how to reproduce the workflow on another machine. These are companion guides, not Markdown replacements for the notebooks.
+
 | Notebook | Prerequisites | Default behavior |
 | --- | --- | --- |
 | `01_data_exploration.ipynb` | Tracked evidence; optional existing candidate shards | Historical plots and a bounded local sample; no remote requests |
@@ -23,6 +25,8 @@ All four notebooks retain executed outputs. Explanations and graph labels are En
 ## Know what a figure represents
 
 `assets/` contains schematics, not measurements. Positional vectors come from the actual class. Attention heatmaps use random weights and synthetic features, not learned bilingual alignments. The memory graph is an analytical tensor-size estimate, not measured peak GPU usage.
+
+The standalone attention and resource-flow diagrams also appear in the README and guides. They show tensor routing and component resource bounds, not trained attention maps or measured speedups.
 
 Training and generation plots use the small JSON snapshots in `evidence/`. Each records its historical role and source-report hashes. Downsampled training points, small validation samples, full validation and synthetic test outputs are labeled separately. Snapshots do not replace original reports or change model identity.
 

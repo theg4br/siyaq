@@ -43,7 +43,9 @@ removed from the project using the desktop Trash and remain recoverable there.
   teacher-forcing targets and Boolean masks with True = blocked.
 
 Read `docs/features/un-corpus/model-input-contract.md` before using the loader.
-No Transformer, attention layer, optimizer or training loop was implemented.
+At that data-preparation milestone, no Transformer, attention layer, optimizer
+or training loop had yet been implemented. Those were added in the later
+[model-development phase](../model-development/overview.md).
 
 ## Delivered files
 

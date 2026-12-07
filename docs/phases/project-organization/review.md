@@ -1,5 +1,7 @@
 # Project organization and notebook review
 
+This is the historical notebook-organization review. The subsequent [research handoff](research-handoff.md) closes the iteration, adds current operating guides and records the final presentation review. Improvement ideas below are deferred follow-ups, not active work.
+
 The project now has a four-stage notebook route from source selection to inference. Reusable implementation code stays separate, and the existing direct `src` layout is preserved. This reorganization does not alter Transformer weights, data releases or training algorithms.
 
 ## Findings and changes
