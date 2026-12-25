@@ -11,12 +11,12 @@ From-scratch PyTorch implementation of the Transformer architecture from [*Atten
 Multi-head scaled dot-product attention, sinusoidal positional encodings, residual connections, encoder/decoder stacks, and beam search are implemented explicitly in [`src/models/transformer.py`](src/models/transformer.py) and [`src/evaluation/decoding.py`](src/evaluation/decoding.py) — with **no `nn.Transformer`, no `nn.MultiheadAttention`, and no pretrained weights**.
 
 <p align="center">
-  <a href="notebooks/assets/paper/figure-1-transformer.png">
-    <img src="notebooks/assets/paper/figure-1-transformer.png" alt="Original Transformer encoder-decoder architecture from Attention Is All You Need, Figure 1" width="340">
+  <a href="docs/assets/transformer-dflash-architecture.png">
+    <img src="docs/assets/transformer-dflash-architecture.png" alt="Unified architecture showing the Encoder-Decoder Transformer target model and the DFlash Block Diffusion Drafter" width="720">
   </a>
 </p>
 
-<p align="center"><sub>Vaswani et al. (2017), Figure 1. <a href="notebooks/assets/paper/README.md">Source and attribution</a> · Click to enlarge.</sub></p>
+<p align="center"><sub>Unified Transformer + DFlash architecture (adapted from Vaswani et al., 2017, Figure 1). From the <a href="docs/Transformer_and_DFlash_Paper_Summary.pdf">Paper Summary PDF</a> · Original <a href="notebooks/assets/paper/figure-1-transformer.png">Transformer Figure 1</a> · Click to enlarge.</sub></p>
 
 Our upgraded **Transformer Base** configuration (`configs/colab_pro_prenorm.json`) uses **6 encoder + 6 decoder blocks**, model width **512**, **8 attention heads** (`d_head = 64`), a **2,048-unit FFN** with dropout `0.1`, **Pre-Norm residuals** with final LayerNorm, **Xavier + scaled-embedding initialization**, and **tied weights** (Section 3.4) over a shared **24,000-token SentencePiece BPE** vocabulary (**56.4M parameters**). The constructor defaults (`tie_weights=False, pre_norm=False`) remain fully backward-compatible with the original post-norm checkpoints and regression suite.
 
