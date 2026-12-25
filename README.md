@@ -57,9 +57,23 @@ Diagnosing and fixing the root causes — embedding initialization scaling (`N(0
 
 All seven diagnostic prompts — covering greetings, questions, informal slang (`"how are u"`), and formal institutional sentences (`"The committee approved the resolution."`, `"The meeting will begin tomorrow."`) — now produce accurate, fluent Arabic translations. Full ablation details and exact Arabic outputs are recorded in the [Colab Pro Pre-Norm results report](docs/phases/model-development/colab-pro-prenorm-results.md) and [`colab_pro_run2_evidence.json`](docs/phases/model-development/colab_pro_run2_evidence.json). Historical baseline measurements remain archived in [extended results](docs/phases/model-development/extended-training-results.md).
 
+### DFlash Speculative Decoding (Experimental)
+
+On top of the frozen **56.4M** SIYAQ target model, [`colab/siyaq_dflash_colab.ipynb`](colab/siyaq_dflash_colab.ipynb) implements **DFlash** (*Block Diffusion for Flash Speculative Decoding*) from scratch: a lightweight 2-layer **9.2M** drafter that shares the target's embeddings and output projection, injects multi-layer target decoder hidden states (`layers [1, 3, 5]`) as Key/Value context, and predicts `block_size - 1` future tokens in parallel with non-causal block attention.
+
+<p align="center">
+  <img src="docs/assets/dflash-benchmark.png" alt="DFlash speculative decoding benchmark comparing target forward passes and GPU speedup against standard autoregressive greedy decoding" width="760">
+</p>
+
+Verification accepts every matching prefix token plus one bonus token, keeping outputs **100% lossless** against standard greedy decoding while delivering **1.71x fewer target forward passes** and a **1.61x GPU speedup**. For an overview of both architectures, see the [Transformer + DFlash Paper Summary PDF](docs/Transformer_and_DFlash_Paper_Summary.pdf).
+
 ---
 
 ## Quick Start
+
+### Public Model Weights (Hugging Face)
+
+The trained **56.4M Pre-Norm Transformer Base** checkpoint (`model_weights.pt`) and shared 24K SentencePiece tokenizer (`shared_bpe.model`) are publicly available on Hugging Face: [`rassmos/siyaq-transformer-en-ar`](https://huggingface.co/rassmos/siyaq-transformer-en-ar).
 
 ### Option A: Train & Evaluate on Google Colab Pro (Recommended)
 
@@ -101,7 +115,7 @@ Saved outputs are preserved in `notebooks/`; see [notebook requirements](noteboo
 
 ```text
 app/          FastAPI gateway, model worker, routes, and HTTP contracts
-colab/        End-to-end Google Colab Pro training and evaluation notebook
+colab/        Google Colab Pro training/evaluation and DFlash speculative decoding notebooks
 configs/      Data preparation, local training, and Colab Pro Pre-Norm configs
 src/
   data/       Streaming, cleaning, tokenization, and dynamic-padded batching
@@ -111,7 +125,7 @@ src/
 scripts/      Runnable CLI entry points
 notebooks/    Narrated walkthroughs, diagrams, and historical evidence snapshots
 tests/        Regression and contract test suite
-docs/         Guides, paper-to-code map, and experiment reports
+docs/         Guides, paper-to-code map, experiment reports, and Transformer + DFlash PDF summary
 ```
 
 Run commands from the repository root. Local datasets, checkpoints, logs, and `.venv/` are Git-ignored.
